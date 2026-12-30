@@ -241,7 +241,7 @@
     }
   },
   "exp6c_large_real_codebase": {
-    "repo": "openai_bounty_lab",
+    "repo": "large_python_monorepo",
     "n_nodes": 3200,
     "n_edges": 9086,
     "parse_s": 49.75,

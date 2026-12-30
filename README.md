@@ -4,7 +4,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/Code-Apache%202.0-blue.svg)](LICENSE)
 [![License: CC BY 4.0](https://img.shields.io/badge/Paper-CC%20BY%204.0-lightgrey.svg)](paper/LICENSE-CC-BY-4.0.txt)
 
-**Author:** Jacob Dishongh (Independent Researcher, `jwdishongh@gmail.com`)  
+**Author:** Jacob Dishongh (Independent Researcher, `jdishongh@gmail.com`)  
 **Permanent DOI (Zenodo v0.2.0):** [`10.5281/zenodo.25783455`](https://doi.org/10.5281/zenodo.25783455) *(Concept DOI: [`10.5281/zenodo.25783454`](https://doi.org/10.5281/zenodo.25783454))*  
 **Live Interactive Simulator (GitHub Pages):** https://jdishongh3.github.io/pomacanthus-protocol/  
 **Licenses:** Code & formal proofs under **Apache-2.0** ([LICENSE](LICENSE)); manuscript under **CC BY 4.0** ([paper/LICENSE-CC-BY-4.0.txt](paper/LICENSE-CC-BY-4.0.txt))  

@@ -1,6 +1,7 @@
 """Automated tests for Theorem 6 (Async Flux-Ledger CRDT), Mitosis, and Lean 4 kernel proofs."""
 
 from __future__ import annotations
+import os
 
 import asyncio
 import shutil
@@ -89,7 +90,7 @@ def test_theorem6_async_reactive_morphogenesis_under_30pct_drops() -> None:
 
 def test_conservative_graph_mitosis_resolves_coarse_atomic_overload() -> None:
     """Graph mitosis preserves exact total mass and resolves 2-slice atomic hotspot floor."""
-    repo = Path("/home/jacob/.gemini/antigravity/scratch/angelfish-swarm")
+    repo = Path(os.environ.get("POMACANTHUS_BENCH_REPO", str(Path(__file__).resolve().parents[2] / "angelfish-swarm")))
     if not repo.is_dir():
         pytest.skip("angelfish-swarm repo not present")
     g = build_python_repo_graph(repo, keep_largest_component=True)

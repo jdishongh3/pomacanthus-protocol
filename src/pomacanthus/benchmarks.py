@@ -1,6 +1,7 @@
 """Reproducible 5-experiment benchmark harness for POMACANTHUS GDMO."""
 
 from __future__ import annotations
+import os
 
 import json
 import math
@@ -489,7 +490,7 @@ def experiment4_scaling_decentralization() -> dict[str, Any]:
 def experiment5_real_codebases() -> dict[str, Any]:
     """Experiment 5: Read-only AST/dependency graphs of real Python repositories."""
     print("[Exp 5] Running Real Python Repository AST Benchmarks (Strictly Read-Only)...")
-    scratch = Path("/home/jacob/.gemini/antigravity/scratch")
+    scratch = Path(os.environ.get("POMACANTHUS_WORKSPACE_DIR", str(Path(__file__).resolve().parents[3])))
     targets = [
         ("angelfish-swarm", "pde.py"),
         ("verievolve", "verifier.py"),

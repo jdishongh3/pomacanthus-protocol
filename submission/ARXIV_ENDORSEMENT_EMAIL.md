@@ -2,7 +2,7 @@
 
 **Draft Submission ID:** `8608148` (`https://arxiv.org/submit/8608148/start`)  
 **Unique Endorsement Code:** `4HFJUG`  
-**Direct arXiv Endorsement Link:** `https://arxiv.org/auth/endorse?x=4HFJUG` *(also verify exact link inside the email arXiv sent to `jwdishongh@gmail.com`)*  
+**Direct arXiv Endorsement Link:** `https://arxiv.org/auth/endorse?x=4HFJUG` *(also verify exact link inside the email arXiv sent to `jdishongh@gmail.com`)*  
 **Live Links to Include for Instant Credibility:**
 - **Zenodo Preprint & Permanent DOI (v0.2.0):** https://doi.org/10.5281/zenodo.25783455
 - **GitHub Repository & Release:** https://github.com/jdishongh3/pomacanthus-protocol
@@ -25,7 +25,7 @@
 
 ---
 
-## Ready-to-Send Email Template (Send from `jwdishongh@gmail.com`)
+## Ready-to-Send Email Template (Send from `jdishongh@gmail.com`)
 
 **Subject:** `arXiv cs.DC endorsement request — Growing-Domain Turing Morphogenesis for Decentralized Orchestration (Zenodo DOI included)`
 
@@ -56,5 +56,5 @@ Thank you very much for your time and consideration, and no worries at all if yo
 Best regards,
 Jacob Dishongh
 Independent Researcher
-jwdishongh@gmail.com
+jdishongh@gmail.com
 ```

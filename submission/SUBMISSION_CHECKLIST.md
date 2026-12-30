@@ -1,6 +1,6 @@
 # Submission Checklist: POMACANTHUS (GDMO) v0.2.0
 
-**Author:** Jacob Dishongh (Independent Researcher, `jwdishongh@gmail.com`)  
+**Author:** Jacob Dishongh (Independent Researcher, `jdishongh@gmail.com`)  
 **Licenses:** Code & Formal Proofs = **Apache-2.0** (`LICENSE`); Manuscript & Figures = **CC BY 4.0** (`paper/LICENSE-CC-BY-4.0.txt`)  
 **Generated Artifacts (Local Only — Not Yet Pushed/Uploaded):**
 - arXiv LaTeX source bundle: `dist/arxiv_submission_pomacanthus_gdmo.tar.gz`
@@ -45,7 +45,7 @@
 ## 2. GitHub Repository & Release Commands (Run Manually When Ready)
 
 ```bash
-cd /home/jacob/.gemini/antigravity/scratch/pomacanthus-protocol
+cd <REPO_ROOT>/pomacanthus-protocol
 
 # 1. Create the public GitHub repository and push main
 gh repo create jdishongh3/pomacanthus-protocol --public \

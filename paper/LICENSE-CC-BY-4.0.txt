@@ -1,7 +1,7 @@
 Creative Commons Attribution 4.0 International (CC BY 4.0)
 ==========================================================
 
-Copyright (c) 2026 Jacob Dishongh (Independent Researcher, jwdishongh@gmail.com)
+Copyright (c) 2026 Jacob Dishongh (Independent Researcher, jdishongh@gmail.com)
 
 The manuscript (`paper/pomacanthus_gdmo.tex`, `paper/pomacanthus_gdmo.pdf`) and
 associated figures (`paper/figures/*`) in this directory are licensed under the

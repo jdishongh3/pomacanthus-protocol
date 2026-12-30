@@ -1,6 +1,7 @@
 """Experiment 6: Frontier Stress Tests — Async Packet-Loss CRDT, Cell Mitosis & 3,200-Node Real Codebase."""
 
 from __future__ import annotations
+import os
 
 import asyncio
 import json
@@ -68,7 +69,7 @@ def run_exp6a_async_network() -> dict[str, Any]:
 def run_exp6b_mitosis_real_repos() -> dict[str, Any]:
     """6B: Conservative Graph Mitosis (Cell Division) on coarse-atomic real repositories."""
     print("[Exp 6B] Running Conservative Graph Mitosis on real repos (angelfish-swarm, trajectorygate)...")
-    scratch = Path("/home/jacob/.gemini/antigravity/scratch")
+    scratch = Path(os.environ.get("POMACANTHUS_WORKSPACE_DIR", str(Path(__file__).resolve().parents[3])))
     out: dict[str, Any] = {}
 
     for repo_name, hint in [
@@ -184,9 +185,9 @@ def run_exp6b_mitosis_real_repos() -> dict[str, Any]:
 
 
 def run_exp6c_large_real_codebase() -> dict[str, Any]:
-    """6C: Real-world 3,200-node Python codebase AST graph (`openai_bounty_lab`, read-only!)."""
-    print("[Exp 6C] Running Large-Scale Real Codebase Benchmark (openai_bounty_lab, N=3,200 LCC)...")
-    repo = Path("/home/jacob/.gemini/antigravity/scratch/openai_bounty_lab")
+    """6C: Real-world 3,200-node Python codebase AST graph (`large_python_monorepo`, read-only!)."""
+    print("[Exp 6C] Running Large-Scale Real Codebase Benchmark (large_python_monorepo, N=3,200 LCC)...")
+    repo = Path(os.environ.get("POMACANTHUS_LARGE_MONOREPO", ""))
     if not repo.is_dir():
         return {"skipped": True}
 
@@ -227,7 +228,7 @@ def run_exp6c_large_real_codebase() -> dict[str, Any]:
     max_deg = int(np.max(np.diff(g.weights.indptr)))
 
     res = {
-        "repo": "openai_bounty_lab",
+        "repo": "large_python_monorepo",
         "n_nodes": g.n,
         "n_edges": g.num_edges,
         "parse_s": round(parse_s, 2),
@@ -254,7 +255,7 @@ def run_exp6c_large_real_codebase() -> dict[str, Any]:
         "bottleneck_reduction_factor": round(g.n / max(1, max_deg), 1),
     }
     print(
-        f"  openai_bounty_lab (N={g.n}, E={g.num_edges}) | runtime={run_s:.2f}s "
+        f"  large_python_monorepo (N={g.n}, E={g.num_edges}) | runtime={run_s:.2f}s "
         f"| K:{st0.num_agents}->{st1.num_agents} | HotAg={hot_ag} | MedLoad={med_load:.2f}x "
         f"| Cut={100*cut:.1f}% | Conn={conn:.0f}% | CleanChurn={churn:.3f} "
         f"| MeanDeg={mean_deg:.1f} vs Central={g.n}"

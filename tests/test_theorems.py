@@ -1,6 +1,7 @@
 """Automated numerical verification of Theorems 1-5 for POMACANTHUS GDMO."""
 
 from __future__ import annotations
+import os
 
 import math
 from pathlib import Path
@@ -270,7 +271,7 @@ def test_theorem5_decentralized_1hop_exact_equivalence_and_self_healing() -> Non
 
 def test_real_repo_adapter_read_only() -> None:
     """Verify real Python repo AST adapter builds clean graphs with valid spectrum <= 4."""
-    repo = Path("/home/jacob/.gemini/antigravity/scratch/angelfish-swarm")
+    repo = Path(os.environ.get("POMACANTHUS_BENCH_REPO", str(Path(__file__).resolve().parents[2] / "angelfish-swarm")))
     if not repo.is_dir():
         pytest.skip("angelfish-swarm repo not present")
     g = build_python_repo_graph(repo, keep_largest_component=True)

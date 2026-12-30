@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "pomacanthus-protocol"
 version = "0.2.0"
 description = "POMACANTHUS: Growing-Domain Morphogenetic Orchestration (GDMO) for Decentralized Multi-Agent Systems"
-authors = [{ name = "Jacob Dishongh", email = "jwdishongh@gmail.com" }]
+authors = [{ name = "Jacob Dishongh", email = "jdishongh@gmail.com" }]
 license = "Apache-2.0"
 readme = "README.md"
 requires-python = ">=3.10"

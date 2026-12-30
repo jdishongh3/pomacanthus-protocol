@@ -16,7 +16,7 @@ identifiers:
 authors:
   - family-names: Dishongh
     given-names: Jacob
-    email: jwdishongh@gmail.com
+    email: jdishongh@gmail.com
     affiliation: "Independent Researcher"
 repository-code: "https://github.com/jdishongh3/pomacanthus-protocol"
 url: "https://github.com/jdishongh3/pomacanthus-protocol"
@@ -44,7 +44,7 @@ preferred-citation:
   authors:
     - family-names: Dishongh
       given-names: Jacob
-      email: jwdishongh@gmail.com
+      email: jdishongh@gmail.com
       affiliation: "Independent Researcher"
   year: 2026
   month: 12
