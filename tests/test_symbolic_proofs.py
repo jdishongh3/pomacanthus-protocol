@@ -26,3 +26,16 @@ def test_symbolic_proof_theorem2() -> None:
 def test_symbolic_proof_theorems_3_and_4() -> None:
     res = prove_theorem3_and_4_symbolic()
     assert all(res.values())
+
+
+def test_z3_nlsat_real_arithmetic_proofs() -> None:
+    """Verify all 7 continuous real-arithmetic SMT proofs via Z3 nlsat (if z3 installed)."""
+    import pytest
+
+    try:
+        import z3  # noqa: F401
+    except ImportError:
+        pytest.skip("z3-solver not installed in active interpreter")
+    from verify_theorems_z3 import run_all_z3_proofs  # noqa: E402
+
+    run_all_z3_proofs()

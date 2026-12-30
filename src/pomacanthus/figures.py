@@ -413,6 +413,77 @@ def plot_fig5_real_repos(data: dict[str, Any], out_dir: Path) -> None:
     _save(fig, out_dir, "fig5_real_repos")
 
 
+def plot_fig6_frontier(exp6_path: Path, out_dir: Path) -> None:
+    """Fig 6: Theorem 6 Async Flux-Ledger CRDT under 0-45% packet loss + Conservative Cell Mitosis."""
+    if not exp6_path.is_file():
+        return
+    e6 = json.loads(exp6_path.read_text(encoding="utf-8"))
+    sweep = e6["exp6a_async_network"]["drop_sweep"]
+    mit = e6["exp6b_mitosis"]
+
+    fig, axes = plt.subplots(1, 3, figsize=(12.2, 3.6))
+
+    # Panel A: Log-scale conservation error vs packet drop rate (CRDT vs Naive Async)
+    ax = axes[0]
+    drops = [100 * r["drop_prob"] for r in sweep]
+    crdt_err = [max(1e-16, r["flux_ledger_max_inflight_rel_err"]) for r in sweep]
+    naive_err = [max(1e-16, r["naive_async_mass_drift"]) for r in sweep]
+    ax.semilogy(drops, naive_err, marker="^", color="#D55E00", linewidth=2.0, linestyle="--", label="Naive Async Stencil (Mass Leak)")
+    ax.semilogy(drops, crdt_err, marker="o", color="#0072B2", linewidth=2.3, label="GDMO Flux-Ledger CRDT (Thm. 6)")
+    ax.axhline(1e-15, color="#009E73", linestyle=":", linewidth=1.1, label="IEEE-754 Machine Precision")
+    ax.set_ylim(1e-17, 1.0)
+    ax.set_title("(a) Async Conservation vs. Packet Loss")
+    ax.set_xlabel("Transient Packet Drop Rate (%)")
+    ax.set_ylabel("Relative Mass Conservation Error")
+    ax.legend(loc="center right", fontsize=7.2, framealpha=0.92)
+
+    # Panel B: Async Reactive Morphogenesis Quality across 0%-45% packet drops
+    ax2 = axes[1]
+    ax2_r = ax2.twinx()
+    ax2_r.spines["top"].set_visible(False)
+    ovs = [r["async_peak_overload"] for r in sweep]
+    conns = [r["async_connected_pct"] for r in sweep]
+    l1 = ax2.plot(drops, ovs, marker="o", color="#0072B2", linewidth=2.1, label="Async Peak Overload Ratio")
+    l2 = ax2_r.plot(drops, conns, marker="s", color="#009E73", linewidth=1.9, linestyle="-.", label="Connected Territories (%)")
+    ax2.axhline(1.0, color="#444444", linestyle=":", linewidth=1.0)
+    ax2.set_ylim(0.5, max(ovs) * 1.35)
+    ax2_r.set_ylim(0, 115)
+    ax2.set_title("(b) Async Morphogenesis Under 0–45% Loss")
+    ax2.set_xlabel("Transient Packet Drop Rate (%)")
+    ax2.set_ylabel("Peak Overload Ratio", color="#0072B2")
+    ax2_r.set_ylabel("Connected Territories (%)", color="#009E73")
+    lines = l1 + l2
+    ax2.legend(lines, [ln.get_label() for ln in lines], loc="lower left", fontsize=7.2, framealpha=0.92)
+
+    # Panel C: Conservative Cell Mitosis on Coarse-Atomic Real Repositories
+    ax3 = axes[2]
+    repos = list(mit.keys())
+    short = [r.replace("trajectorygate-compaction-guard-workspace", "trajectorygate") for r in repos]
+    before_ov = [mit[r]["metric_only"]["peak_overload_ratio"] for r in repos]
+    after_ov = [mit[r]["with_mitosis"]["peak_overload_ratio"] for r in repos]
+    x = np.arange(len(repos))
+    w = 0.34
+    b1 = ax3.bar(x - w / 2, before_ov, w, color="#999999", alpha=0.9, label="GDMO (Metric Only)")
+    b2 = ax3.bar(x + w / 2, after_ov, w, color="#0072B2", edgecolor="#111111", linewidth=1.0, label="GDMO + Cell Mitosis")
+    for bars in (b1, b2):
+        for bar in bars:
+            h = bar.get_height()
+            ax3.text(bar.get_x() + bar.get_width() / 2, h + 0.12, f"{h:.2f}x", ha="center", va="bottom", fontsize=8)
+    ax3.axhline(1.0, color="#444444", linestyle=":", linewidth=1.0)
+    ax3.set_ylim(0, max(before_ov) * 1.25)
+    ax3.set_xticks(x)
+    ax3.set_xticklabels(
+        [f"{sr}\n($N$:{mit[r]['n_before']}$\\to${mit[r]['n_after_mitosis']})" for sr, r in zip(short, repos)],
+        fontsize=8.2,
+    )
+    ax3.set_title("(c) Conservative Cell Mitosis on Real Repos")
+    ax3.set_ylabel("Peak Overload Ratio (Lower = Better)")
+    ax3.legend(loc="upper right", fontsize=7.5, framealpha=0.92)
+
+    fig.tight_layout()
+    _save(fig, out_dir, "fig6_async_and_mitosis")
+
+
 def generate_all_figures(results_path: Path, out_dir: Path) -> list[Path]:
     _configure_style()
     data = json.loads(results_path.read_text(encoding="utf-8"))
@@ -421,6 +492,7 @@ def generate_all_figures(results_path: Path, out_dir: Path) -> list[Path]:
     plot_fig3_hotspot_benchmarks(data, out_dir)
     plot_fig4_healing_and_scaling(data, out_dir)
     plot_fig5_real_repos(data, out_dir)
+    plot_fig6_frontier(results_path.parent / "exp6_frontier_results.json", out_dir)
     generated = sorted(out_dir.glob("fig*.png"))
     print(f"[Figures] Generated {len(generated)} figure pairs (PDF + PNG) in {out_dir}")
     return generated
