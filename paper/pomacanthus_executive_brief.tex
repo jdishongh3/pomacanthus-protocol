@@ -1,0 +1,195 @@
+\pdfoutput=1
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[top=0.58in, bottom=0.64in, left=0.68in, right=0.68in]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{fancyhdr}
+
+\definecolor{ocean}{HTML}{005A8D}
+\definecolor{oceanlight}{HTML}{EAF3F9}
+\definecolor{slate}{HTML}{1E293B}
+\definecolor{muted}{HTML}{475569}
+\definecolor{accent}{HTML}{C2410C}
+\definecolor{accentbg}{HTML}{FFF7ED}
+\definecolor{teal}{HTML}{007A5A}
+\definecolor{bordergray}{HTML}{CBD5E1}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=ocean,
+  urlcolor=ocean,
+  pdftitle={POMACANTHUS (GDMO): Real-World Usage and Economic Impact - Executive Brief},
+  pdfauthor={Jacob Dishongh}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\color{slate}
+
+% Subtle footer with page numbers
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{bordergray}\leaders\hrule height \footrulewidth\hfill}}
+\fancyfoot[L]{\footnotesize\color{muted}POMACANTHUS (GDMO) --- Plain-English Executive Brief $\cdot$ Jacob Dishongh}
+\fancyfoot[R]{\footnotesize\color{muted}Page \thepage\ of 2}
+\setlength{\footskip}{20pt}
+
+\newcommand{\secbar}[1]{%
+  \vspace{7pt}%
+  {\large\bfseries\color{ocean}#1}\\[-5pt]%
+  {\color{bordergray}\rule{\linewidth}{0.7pt}}\vspace{3pt}%
+}
+
+\newcommand{\metriccard}[3]{%
+  \begingroup
+  \setlength{\fboxsep}{4pt}%
+  \fcolorbox{bordergray}{oceanlight}{%
+    \begin{minipage}[c][1.12cm][c]{\dimexpr0.238\linewidth-2\fboxsep-2\fboxrule\relax}
+      \centering
+      {\large\bfseries\color{#1}#2}\\[2pt]
+      {\scriptsize\color{muted}\textbf{#3}}
+    \end{minipage}%
+  }%
+  \endgroup
+}
+
+\begin{document}
+
+% Header Banner
+\begingroup
+\setlength{\fboxsep}{12pt}%
+\noindent\colorbox{ocean}{%
+  \begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+    {\LARGE\bfseries\color{white} POMACANTHUS (GDMO)}\\[4pt]
+    {\large\color{oceanlight} Real-World Usage \& Economic Impact --- Plain-English Executive Brief}\\[8pt]
+    {\small\color{white}\textbf{Author:} Jacob Dishongh (Independent Researcher, \texttt{jwdishongh@gmail.com}) \quad$\cdot$\quad December 2026}\\[3pt]
+    {\footnotesize\color{oceanlight}%
+      Zenodo DOI: \href{https://doi.org/10.5281/zenodo.25783455}{\color{white}\underline{10.5281/zenodo.25783455}} \;\;$\cdot$\;\;
+      GitHub: \href{https://github.com/jdishongh3/pomacanthus-protocol}{\color{white}\underline{jdishongh3/pomacanthus-protocol}} \;\;$\cdot$\;\;
+      Live Demo: \href{https://jdishongh3.github.io/pomacanthus-protocol/}{\color{white}\underline{Interactive 60fps Simulator}}}
+  \end{minipage}%
+}%
+\endgroup
+
+\vspace{7pt}
+
+% Elevator Pitch Callout
+\begingroup
+\setlength{\fboxsep}{8pt}%
+\noindent\fcolorbox{ocean}{oceanlight}{%
+  \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+    \textbf{\color{ocean}One-Sentence Summary:} \color{slate}%
+    \emph{POMACANTHUS lets swarms of AI agents self-organize around hidden complexity hotspots like stripes on a growing emperor angelfish---cutting wasted AI token reloads and merge conflicts while surviving massive worker crashes with no central bottleneck.}
+  \end{minipage}%
+}%
+\endgroup
+
+\secbar{1. The Real-World Problem: Managing Swarms of AI Workers Without Chaos}
+
+Imagine a company deploys \textbf{50 AI software engineers} overnight to audit and modernize a 3,000-file enterprise codebase. Nobody knows in advance where the hidden landmines are---until an agent opens the authentication or billing module and discovers a tangled nest of security bugs, broken dependencies, and failing tests.
+
+Every conventional way of coordinating those 50 agents breaks down in an expensive way:
+
+\vspace{2pt}
+\noindent{\small
+\renewcommand{\arraystretch}{1.18}%
+\begin{tabularx}{\linewidth}{@{}
+  >{\raggedright\arraybackslash}p{3.08cm}
+  >{\raggedright\arraybackslash}p{3.72cm}
+  >{\raggedright\arraybackslash}X
+  >{\raggedright\arraybackslash}p{3.55cm}
+@{}}
+\toprule
+\textbf{Strategy} & \textbf{How It Works} & \textbf{What Breaks in Production} & \textbf{Business Cost} \\
+\midrule
+\textbf{Fixed Assignments} & Each agent owns a static slice of files forever. & One agent drowns (3--4$\times$ overloaded) when a hotspot erupts while others sit idle; crashes leave permanent gaps. & Hallucinations, missed bugs, stalled audits. \\
+\addlinespace[3pt]
+\textbf{Central Boss (Global Re-Sharding)} & One supervisor constantly re-slices the whole codebase. & Single point of failure; yanks \textbf{34\%--57\%} of agents on quiet modules off their work. & Heavy cloud API bills from dumping prompt caches. \\
+\addlinespace[3pt]
+\textbf{Free-for-All Work-Stealing} & Idle agents grab random tasks from busy agents. & Splits related subsystems across scattered workers (connectedness drops to \textbf{3\%--24\%}). & Endless merge conflicts \& broken interfaces. \\
+\addlinespace[3pt]
+\textbf{\color{ocean}POMACANTHUS (GDMO)} & \textbf{Neighbor-only local rules modeled on angelfish stripes.} & \textbf{Boundaries glide locally; overloaded agents fork in place; untouched modules stay undisturbed.} & \textbf{Low token churn, clean PRs, zero central SPOF.} \\
+\bottomrule
+\end{tabularx}}
+
+\secbar{2. How POMACANTHUS Works (The Emperor Angelfish Principle)}
+
+An emperor angelfish (\emph{Pomacanthus imperator}) has no central brain telling each skin cell where to draw a stripe. As the fish grows, neighboring cells exchange tiny local chemical signals: existing stripes glide smoothly to absorb minor changes, and whenever one region stretches too wide, \textbf{a single stripe spontaneously splits into two}---without disturbing stripes on the opposite side of the fish.
+
+\textbf{POMACANTHUS brings that exact self-organizing math to software and distributed systems:}
+\begin{itemize}\setlength{\itemsep}{3pt}\setlength{\topsep}{2pt}\setlength{\leftmargini}{1.4em}
+  \item \textbf{Local Splitting Right at the Fire:} When a module suddenly turns out to be 3$\times$ messier than expected, neighboring territory boundaries gently shift to share load. If the hotspot keeps expanding, \textbf{one AI agent splits into two right inside that hotspot}, while agents working on quiet modules stay completely undisturbed.
+  \item \textbf{100\% Contiguous Ownership:} Every agent always owns a single \textbf{100\% connected neighborhood} of closely related files or services---eliminating fragmented, scattered assignments.
+  \item \textbf{Automatic Self-Healing:} If 25\%--40\% of your AI workers crash, time out, or hit API rate limits mid-run, surviving neighbors immediately cover the gap and spawn replacements autonomously---with \textbf{no central boss to crash}.
+  \item \textbf{Exact Accounting on Unreliable Networks:} Even when network links lag, reorder packets, or drop up to \textbf{45\% of messages}, pairwise cumulative flux-ledger CRDTs keep diffusive accounting exact to machine precision ($1.52 \times 10^{-16}$).
+\end{itemize}
+
+\newpage
+
+% Page 2 Headline KPI Strip
+\noindent
+\metriccard{ocean}{5.5--13.5$\times$}{Lower Clean-Region Churn}\hfill
+\metriccard{teal}{100\%}{Connected Territories}\hfill
+\metriccard{ocean}{2.8--3.7$\times$}{Fewer Boundary Edge Cuts}\hfill
+\metriccard{teal}{$\mathbf{1.52\times 10^{-16}}$}{Error at 45\% Packet Loss}
+
+\vspace{1pt}
+
+\secbar{3. Concrete Real-World Applications}
+
+\begin{itemize}\setlength{\itemsep}{2.5pt}\setlength{\topsep}{1.5pt}\setlength{\leftmargini}{1.4em}
+  \item \textbf{Autonomous Enterprise Software Engineering \& Security Audits:} Running parallel AI coding agents across large corporate monorepos (as demonstrated in the companion \texttt{angelfish-swarm} v0.2 plugin) for security hardening, legacy migrations (COBOL, Java, Python), and automated test generation---concentrating extra agent capacity right on risky modules without triggering merge-conflict chaos.
+  \item \textbf{Autonomous Cloud / Microservice SRE \& Incident Response:} Assigning diagnostic agents across coupled microservices so that when a latency cascade or outage erupts in one cluster, agents dynamically multiply around the blast radius without reshuffling healthy regions.
+  \item \textbf{Formal Verification \& Scientific Proof Swarms:} Distributing automated theorem proving (Lean~4 / Coq) or large coupled simulation DAGs where specific sub-lemmas unexpectedly explode in search depth mid-execution.
+  \item \textbf{Edge, Drone \& Warehouse Robotics Swarms:} Coordinating physical or edge devices over lossy wireless links where no reliable central control tower exists and dropped packets are routine.
+\end{itemize}
+
+\secbar{4. The Economic Impact: Where Money Is Actually Saved}
+
+\begin{enumerate}\setlength{\itemsep}{3.5pt}\setlength{\topsep}{1.5pt}
+  \item \textbf{Slashing the ``Context-Reload Tax'' on AI Token Bills:}\\
+  In multi-agent AI, the single largest cloud expense is rarely writing a 20-line patch---it is \textbf{re-reading thousands of lines of code and losing prompt-cache (KV-cache) hits} every time a central orchestrator reshuffles agents onto brand-new files. By reducing unnecessary churn on untouched modules by \textbf{5.5--13.5$\times$} on modular graphs compared to global re-sharding, agents preserve warm context and organizations pay for \emph{problem-solving} instead of repeatedly re-reading the same codebase.
+
+  \item \textbf{Cutting Human Engineering \& Merge-Conflict Overhead:}\\
+  AI-generated code is only economical when senior engineers do not spend hours untangling conflicting pull requests. By keeping every agent's territory \textbf{100\% connected} with \textbf{2.8--3.7$\times$ fewer cross-boundary edge cuts} than work-stealing, edits stay cleanly isolated inside coherent modules---turning painful multi-PR collisions into fast, independent code reviews.
+
+  \item \textbf{Eliminating Costly Overnight Run Failures:}\\
+  Long autonomous AI jobs routinely stall at 3\,a.m.\ due to LLM API rate limits, preempted cloud GPUs, or a crashed orchestrator container. Eliminating the central single point of failure and enabling autonomous self-healing means overnight runs finish cleanly instead of wasting compute on half-completed batches that must be restarted from zero.
+
+  \item \textbf{Proven Mathematical Safety Guardrails:}\\
+  Core protocol bounds---including a sharp universal spectral ceiling ($\mu_{\max} \le 2$), exact discrete step stability (preventing runaway numerical blow-up on extreme file-size skew), and packet-loss-safe CRDT accounting---are machine-checked across \textbf{Lean~4.37.1} (11 zero-\texttt{sorry} theorems), \textbf{Z3~5.5.0} (11 \texttt{nlsat} real-arithmetic proofs), and \textbf{SymPy~1.14}.
+\end{enumerate}
+
+\vspace{4pt}
+
+% Honest Fit Box
+\begingroup
+\setlength{\fboxsep}{7pt}%
+\noindent\fcolorbox{accent}{accentbg}{%
+  \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+    \textbf{\color{accent}Honest Fit --- When \emph{Not} to Use It:} \color{slate}%
+    POMACANTHUS delivers its highest ROI on \textbf{large, coupled, modular systems} (microservices, modular monorepos, proof/build trees) running continuously or autonomously. If your tasks have \emph{zero} dependencies on each other (e.g., resizing 10,000 independent images), simple work-stealing is cheaper; and for small one-shot batch jobs with a single reliable server, a centralized splitter is faster to run once.
+  \end{minipage}%
+}%
+\endgroup
+
+\vspace{6pt}
+\begin{center}
+\footnotesize\color{muted}
+\textbf{Open-Access Archival Resources (Dual-Licensed: Code/Proofs Apache-2.0 $\cdot$ Manuscript CC BY 4.0)}\\[2pt]
+Full Technical Preprint \& Permanent DOI: \href{https://doi.org/10.5281/zenodo.25783455}{https://doi.org/10.5281/zenodo.25783455}\\
+Source Code, Lean 4 / Z3 / SymPy Proofs \& Benchmarks: \href{https://github.com/jdishongh3/pomacanthus-protocol}{https://github.com/jdishongh3/pomacanthus-protocol}\\
+Interactive 60fps Browser Simulator: \href{https://jdishongh3.github.io/pomacanthus-protocol/}{https://jdishongh3.github.io/pomacanthus-protocol/}
+\end{center}
+
+\end{document}

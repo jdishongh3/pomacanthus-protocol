@@ -7,6 +7,8 @@
 **Author:** Jacob Dishongh (Independent Researcher, `jdishongh@gmail.com`)  
 **Permanent DOI (Zenodo v0.2.0):** [`10.5281/zenodo.25783455`](https://doi.org/10.5281/zenodo.25783455) *(Concept DOI: [`10.5281/zenodo.25783454`](https://doi.org/10.5281/zenodo.25783454))*  
 **Live Interactive Simulator (GitHub Pages):** https://jdishongh3.github.io/pomacanthus-protocol/  
+**Plain-English Executive Brief (2-page PDF):** [`paper/pomacanthus_executive_brief.pdf`](paper/pomacanthus_executive_brief.pdf) *(LaTeX source: [`paper/pomacanthus_executive_brief.tex`](paper/pomacanthus_executive_brief.tex))*  
+**Full Technical Preprint (14-page PDF):** [`paper/pomacanthus_gdmo.pdf`](paper/pomacanthus_gdmo.pdf)  
 **Licenses:** Code & formal proofs under **Apache-2.0** ([LICENSE](LICENSE)); manuscript under **CC BY 4.0** ([paper/LICENSE-CC-BY-4.0.txt](paper/LICENSE-CC-BY-4.0.txt))  
 **Decentralized Reaction-Diffusion Task Allocation on Dynamically Expanding Computational Graphs**
 
