@@ -104,6 +104,12 @@ class PomacanthusGDMO:
             seed=self.config.seed,
         )
         self._adj = graph.adjacency_list()
+        deg = self.operator.deg
+        # Unified hub-debiased dimensionless affinity a_tilde_ij = w_ij / max(d_i, d_j)
+        self._adj_aff: list[list[tuple[int, float]]] = [
+            [(nb, w / max(float(deg[i]), float(deg[nb]), 1e-12)) for nb, w in self._adj[i]]
+            for i in range(graph.n)
+        ]
         self._components = graph.connected_components()
 
         # Universal CFL-safe timestep guaranteed by Theorem 1 (mu_max <= 4) & Theorem 4
@@ -201,10 +207,10 @@ class PomacanthusGDMO:
                     if cur != i and (self.u[cur] > self.u[i] or (self.u[cur] == self.u[i] and cur < i)):
                         is_max = False
                         break
-                    for nb, w in self._adj[cur]:
+                    for nb, aff in self._adj_aff[cur]:
                         if not alive[nb]:
                             continue
-                        nd = d + math.sqrt(float(self.g[cur] * self.g[nb])) / max(w, 1e-6)
+                        nd = d + math.sqrt(float(self.g[cur] * self.g[nb])) / max(aff, 1e-6)
                         if nd <= r_ref and nd < dist.get(nb, math.inf):
                             dist[nb] = nd
                             heapq.heappush(heap, (nd, nb))
@@ -259,12 +265,12 @@ class PomacanthusGDMO:
             d, src_peak, cur = heapq.heappop(heap)
             if d > dist[cur]:
                 continue
-            for nb, w in self._adj[cur]:
+            for nb, aff in self._adj_aff[cur]:
                 if not alive[nb]:
                     continue
                 g_edge = math.sqrt(float(self.g[cur] * self.g[nb]))
                 phi_bar = 0.5 * float(phi[cur] + phi[nb])
-                cost = (g_edge / max(w, 1e-6)) * math.exp(max(-4.0, min(4.0, -beta * phi_bar)))
+                cost = (g_edge / max(aff, 1e-6)) * math.exp(max(-4.0, min(4.0, -beta * phi_bar)))
                 nd = d + cost
                 if nd < dist[nb] - 1e-12 or (abs(nd - dist[nb]) <= 1e-12 and src_peak < owner[nb]):
                     dist[nb] = nd
@@ -537,13 +543,14 @@ class NodeActor:
         best_d = self.dist
         best_owner = self.owner
 
-        for nb_idx, w_ij, _, _ in self.neighbors:
+        for nb_idx, w_ij, _, nb_deg in self.neighbors:
             msg = inbox[nb_idx]
             if msg.owner < 0 or not math.isfinite(msg.dist):
                 continue
             phi_j = msg.u - gamma_phi * msg.v
             phi_bar = 0.5 * (phi_i + phi_j)
-            cost = (math.sqrt(self.g * msg.g) / max(w_ij, 1e-6)) * math.exp(
+            aff_ij = w_ij / max(self.deg, nb_deg, 1e-12)
+            cost = (math.sqrt(self.g * msg.g) / max(aff_ij, 1e-6)) * math.exp(
                 max(-4.0, min(4.0, -beta_action * phi_bar))
             )
             cand_d = msg.dist + cost
@@ -652,8 +659,9 @@ class DecentralizedActorSwarm:
             for actor in self.actors:
                 i = actor.node_idx
                 actor.messages_sent += len(actor.neighbors)
-                for nb_idx, w_ij, _, _ in actor.neighbors:
-                    edge_len = math.sqrt(actor.g * self.actors[nb_idx].g) / max(w_ij, 1e-6)
+                for nb_idx, w_ij, _, nb_deg in actor.neighbors:
+                    aff_ij = w_ij / max(actor.deg, nb_deg, 1e-12)
+                    edge_len = math.sqrt(actor.g * self.actors[nb_idx].g) / max(aff_ij, 1e-6)
                     for orig, (d_orig, u_orig) in outgoing[i].items():
                         nd = d_orig + edge_len
                         if nd <= r_ref + 1e-12:

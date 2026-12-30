@@ -365,16 +365,17 @@ function buildTopology(kind) {
     degW[b] += w;
   }
 
-  // Precompute base harmonic hub-debiased conductances c0_ij
+  // Precompute base harmonic hub-debiased conductances c0_ij and dimensionless affinities a_tilde_ij
   const c0Adj = Array.from({ length: n }, () => []);
   let meanKappa = 0, activeCnt = 0;
   for (let i = 0; i < n; i++) {
     let rowSum = 0;
     for (const [j, w] of adj[i]) {
       const dMax = Math.max(degW[i], degW[j], 1e-9);
+      const aff = w / dMax;
       const mHarm = (2 * masses[i] * masses[j]) / (masses[i] + masses[j]);
-      const c0 = (w / dMax) * mHarm;
-      c0Adj[i].push([j, c0, w]);
+      const c0 = aff * mHarm;
+      c0Adj[i].push([j, c0, aff]);
       rowSum += c0;
     }
     if (rowSum > 0) { meanKappa += rowSum / masses[i]; activeCnt++; }
@@ -396,7 +397,7 @@ function calibrateDiffusion() {
   let targetMu = graph.meanKappa * Math.pow(1.8 * density, 1.15);
   if (graph.kind === "ring") targetMu = 0.20;
   if (graph.kind === "grid") targetMu = 0.34;
-  if (graph.kind === "sbm") targetMu = 0.42;
+  if (graph.kind === "sbm") targetMu = 0.24;
   Du = muHat / Math.max(0.05, targetMu);
   Dv = rho * Du;
   dt = Math.min(0.045, 0.36 / (Dv * 4.0 + 3.0));
@@ -488,10 +489,10 @@ function updateTerritories() {
     let changed = false;
     for (let i = 0; i < n; i++) {
       if (!alive[i] || !isFinite(dist[i])) continue;
-      for (const [nb, w] of graph.adj[i]) {
+      for (const [nb, , aff] of graph.c0Adj[i]) {
         if (!alive[nb]) continue;
         const pBar = 0.5 * (phi[i] + phi[nb]);
-        const cost = (Math.sqrt(g[i] * g[nb]) / Math.max(w, 1e-6)) * Math.exp(Math.max(-4, Math.min(4, -1.25 * pBar)));
+        const cost = (Math.sqrt(g[i] * g[nb]) / Math.max(aff, 1e-6)) * Math.exp(Math.max(-4, Math.min(4, -1.25 * pBar)));
         const nd = dist[i] + cost;
         if (nd < dist[nb] - 1e-9 || (Math.abs(nd - dist[nb]) <= 1e-9 && owner[i] < owner[nb])) {
           dist[nb] = nd; owner[nb] = owner[i]; changed = true;

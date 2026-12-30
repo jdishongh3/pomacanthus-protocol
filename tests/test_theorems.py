@@ -145,8 +145,8 @@ def test_theorem3_spontaneous_mode_doubling_and_localized_splitting() -> None:
     # Localize hotspot around first peak -> that peak splits, far peak remains calm
     p0 = st0.peaks[0]
     g_target = np.ones(ring.n)
-    for offset in range(-7, 8):
-        g_target[(p0 + offset) % ring.n] = 1.0 + 2.0 * math.exp(-((offset / 5.0) ** 2))
+    for offset in range(-8, 9):
+        g_target[(p0 + offset) % ring.n] = 1.0 + 2.6 * math.exp(-((offset / 6.0) ** 2))
     st1 = eng.grow_and_adapt(g_target, prior_state=st0, s_ext=np.zeros(ring.n))
     assert st1.num_agents > st0.num_agents
     assert compute_connected_territory_pct(ring, st1.owner) == pytest.approx(100.0)

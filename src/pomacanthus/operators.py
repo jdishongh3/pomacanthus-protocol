@@ -248,15 +248,14 @@ def calibrate_diffusion(
     num_local_probes: int = 16,
     seed: int = 42,
 ) -> TuringPassband:
-    """Scale-invariant O(s0)-local spectral calibration (independent of global graph size N!).
+    """Scale-invariant O(s0)-local Dirichlet spectral calibration (independent of global N!).
 
-    Samples a small set of local weighted balls B_i of cumulative cognitive mass ~ lambda0
-    (each ball has size s0 = O(lambda0 / mean_m), strictly independent of N) and computes
-    their internal full-wave Neumann Laplacian eigenvalue mu_ball and territory radius r_ball.
-
-    Setting mu_star = median(mu_ball) places the Turing passband directly at the target
-    agent territory scale lambda0 on any graph topology (1D rings, 2D grids, modular SBMs,
-    trees, scale-free service meshes, or real codebase AST graphs) from N=20 to N=100,000+.
+    Samples local balls B_r of cumulative mass ~ lambda0 using the unified hub-debiased
+    Riemannian metric length l_ij = 1 / a_tilde_ij where a_tilde_ij = w_ij / max(d_i, d_j).
+    Evaluates the Theorem 3 Dirichlet restriction L_global[B_r, B_r] (which preserves true
+    boundary/hub conductances on small-world code graphs) and applies finite-size Weyl
+    mode selection q_ball = clip(2.4 / |pos|, 0.12, 0.78) so both tiny hub-dominated repos
+    (N ~ 20) and large modular graphs (N = 1,600+) tune accurately to lambda0.
     """
     rho = rho_margin * kinetics.rho_crit
     mu_hat = kinetics.mu_hat_star(rho)
@@ -265,14 +264,22 @@ def calibrate_diffusion(
 
     if n < 3:
         du = mu_hat / 0.35
-        return compute_passband(kinetics, du=du, dv=rho * du, refractory_radius=0.5)
+        return compute_passband(kinetics, du=du, dv=rho * du, refractory_radius=0.0)
 
+    l_global = operator.conductance_laplacian(np.ones(n, dtype=np.float64))
+    deg = operator.deg
     adj = graph.adjacency_list()
+    adj_aff = [
+        [(nb, w / max(float(deg[i]), float(deg[nb]), 1e-12)) for nb, w in adj[i]]
+        for i in range(n)
+    ]
+
     rng = np.random.default_rng(seed)
     probe_nodes = rng.choice(n, size=min(num_local_probes, n), replace=False)
 
     mu_samples: list[float] = []
     rad_samples: list[float] = []
+    size_samples: list[int] = []
 
     for p_seed in probe_nodes:
         s_node = int(p_seed)
@@ -280,37 +287,40 @@ def calibrate_diffusion(
         heap: list[tuple[float, int]] = [(0.0, s_node)]
         ball: list[int] = []
         cum_m = 0.0
-        # Grow local ball to target territory mass lambda0 (capped at 64 nodes for O(1) cost)
         while heap and cum_m < lambda0 * 1.10 and len(ball) < 64:
             d, cur = heapq.heappop(heap)
             if d > dist.get(cur, math.inf):
                 continue
             ball.append(cur)
             cum_m += float(graph.masses[cur])
-            for nb, w in adj[cur]:
-                nd = d + 1.0 / max(w, 1e-6)
+            for nb, aff in adj_aff[cur]:
+                nd = d + 1.0 / max(aff, 1e-6)
                 if nd < dist.get(nb, math.inf):
                     dist[nb] = nd
                     heapq.heappush(heap, (nd, nb))
 
         if len(ball) >= 3:
             idx = np.asarray(ball, dtype=np.int32)
-            c_sub = operator.c0_matrix[idx, :][:, idx].toarray()
-            l_sub = np.diag(c_sub.sum(axis=1)) - c_sub
+            # True Dirichlet restriction preserves global degree/hub boundary coupling
+            l_sub = l_global[idx, :][:, idx].toarray()
             ev = eigh(l_sub, np.diag(operator.m0[idx]), eigvals_only=True)
             pos = ev[ev > 1e-7]
             if pos.size >= 2:
-                # Scale-invariant 10%-quantile full-wave mode (pos[1] for B~15, pos[2] for B~25)
-                mode_idx = max(1, min(pos.size - 1, int(round(0.10 * pos.size))))
+                q_ball = min(0.78, max(0.12, 2.4 / pos.size))
+                mode_idx = max(1, min(pos.size - 1, int(round(q_ball * (pos.size - 1)))))
                 mu_samples.append(float(pos[mode_idx]))
             elif pos.size == 1:
                 mu_samples.append(float(pos[0]))
             rad_samples.append(max(dist[i] for i in ball))
+            size_samples.append(len(ball))
 
-    target_mu = float(np.median(mu_samples)) if mu_samples else 0.25
-    target_mu = max(0.08, min(0.90, target_mu))
-    r_ref = 0.55 * float(np.median(rad_samples)) if rad_samples else 1.0
-    r_ref = max(0.45, r_ref)
+    med_size = float(np.median(size_samples)) if size_samples else 10.0
+    target_mu = float(np.median(mu_samples)) if mu_samples else 0.35
+    target_mu = max(0.12, min(1.35, target_mu))
+    # Finite-size lateral-inhibition radius: pure 1-hop for compact territories (<= 11 nodes),
+    # bounded hub-debiased Riemannian radius for larger subgraphs to prevent leaf noise.
+    r_frac = 0.0 if med_size <= 11.0 else 0.42
+    r_ref = r_frac * (float(np.median(rad_samples)) if rad_samples else 3.0)
 
     du = mu_hat / target_mu
     dv = rho * du
