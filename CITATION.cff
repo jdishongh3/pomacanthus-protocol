@@ -4,7 +4,15 @@ type: software
 title: "POMACANTHUS: Growing-Domain Morphogenetic Orchestration for Decentralized Multi-Agent Systems"
 version: 0.2.0
 date-released: "2026-12-29"
+doi: "10.5281/zenodo.25783455"
 license: Apache-2.0
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25783455"
+    description: "Zenodo v0.2.0 versioned record (preprint + artifact)"
+  - type: doi
+    value: "10.5281/zenodo.25783454"
+    description: "Zenodo concept DOI (all versions)"
 authors:
   - family-names: Dishongh
     given-names: Jacob
@@ -40,4 +48,6 @@ preferred-citation:
       affiliation: "Independent Researcher"
   year: 2026
   month: 12
+  doi: "10.5281/zenodo.25783455"
+  url: "https://zenodo.org/records/25783455"
   notes: "Preprint manuscript (CC BY 4.0); accompanying code and formal proof artifacts under Apache-2.0."

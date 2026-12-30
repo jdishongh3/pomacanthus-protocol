@@ -68,13 +68,13 @@ gh release create v0.2.0 \
 
 ---
 
-## 3. Zenodo Permanent DOI Minting
+## 3. Zenodo Permanent DOI — PUBLISHED
 
-1. **Automated GitHub-Zenodo Bridge (Recommended):**
-   - Sign in at `https://zenodo.org` with GitHub (`jdishongh3`), flip **ON** `jdishongh3/pomacanthus-protocol` under **GitHub** settings, and publish the `v0.2.0` release above. Zenodo automatically reads `.zenodo.json` and `CITATION.cff` and mints a permanent DOI!
-2. **Or Manual Direct Upload:**
-   - Upload `dist/pomacanthus-protocol-v0.2.0-artifact.tar.gz` and `paper/pomacanthus_gdmo.pdf` at `https://zenodo.org/uploads/new` using the metadata in `.zenodo.json`.
-3. Once minted, add the Zenodo DOI + arXiv ID into `CITATION.cff`, `paper/pomacanthus_gdmo.bib`, and `README.md`.
+- **Record URL:** `https://zenodo.org/records/25783455`
+- **Version DOI (v0.2.0):** `10.5281/zenodo.25783455` (`https://doi.org/10.5281/zenodo.25783455`)
+- **Concept DOI (All Versions):** `10.5281/zenodo.25783454` (`https://doi.org/10.5281/zenodo.25783454`)
+- **Published Files:** `pomacanthus_gdmo.pdf`, `pomacanthus-protocol-v0.2.0-artifact.tar.gz`, `SHA256SUMS.txt`
+- **arXiv Draft Status:** Submission `8608148` (`https://arxiv.org/submit/8608148/start`) saved and waiting on `cs.DC` endorsement code **`4HFJUG`**.
 
 ---
 
