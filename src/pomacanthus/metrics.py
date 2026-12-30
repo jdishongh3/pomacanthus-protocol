@@ -20,6 +20,7 @@ class OrchestrationMetrics:
     num_agents_after: int
     peak_overload_ratio: float  # max_k (grown_mass(B_k) / lambda0)
     mean_load_ratio: float  # mean_k (grown_mass(B_k) / lambda0)
+    peak_to_mean_imbalance: float  # K1-controlled load imbalance: max_k L_k / mean_k L_k
     load_cv: float  # std / mean of territory grown masses
     edge_cut_ratio: float  # fraction of total edge weight crossing agent boundaries
     connected_territory_pct: float  # % of non-empty agent territories that are connected subgraphs
@@ -137,9 +138,10 @@ def evaluate_orchestration(
     if loads:
         peak_ov = max(loads) / max(lambda0, 1.0)
         mean_r = float(np.mean(loads)) / max(lambda0, 1.0)
+        peak_to_mean = max(loads) / max(float(np.mean(loads)), 1e-12)
         load_cv = float(np.std(loads) / max(float(np.mean(loads)), 1e-12))
     else:
-        peak_ov, mean_r, load_cv = 0.0, 0.0, 0.0
+        peak_ov, mean_r, peak_to_mean, load_cv = 0.0, 0.0, 0.0, 0.0
 
     cut_ratio = compute_edge_cut_ratio(graph, owner_after)
     conn_pct = compute_connected_territory_pct(graph, owner_after)
@@ -153,6 +155,7 @@ def evaluate_orchestration(
         num_agents_after=len(after_ids),
         peak_overload_ratio=round(peak_ov, 4),
         mean_load_ratio=round(mean_r, 4),
+        peak_to_mean_imbalance=round(peak_to_mean, 4),
         load_cv=round(load_cv, 4),
         edge_cut_ratio=round(cut_ratio, 4),
         connected_territory_pct=round(conn_pct, 2),

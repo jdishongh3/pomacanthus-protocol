@@ -227,7 +227,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       d(M<sub>i</sub>v<sub>i</sub>)/dt = &minus;D<sub>v</sub>(L<sub>c</sub>v)<sub>i</sub> + M<sub>i</sub>c(u<sub>i</sub> &minus; v<sub>i</sub>)
     </div>
     <p class="subtitle" style="margin-top:8px;">
-      Universal ceiling: &mu;<sub>max</sub> &le; 4.0 &middot; Exact 1-hop conservation &middot; Gold rings = emergent Turing agent peaks.
+      Sharp universal ceiling: &mu;<sub>max</sub> &le; 2.0 &middot; Exact 1-hop conservation &middot; Gold rings = emergent Turing agent peaks.
     </p>
   </div>
 </aside>
@@ -406,7 +406,7 @@ function calibrateDiffusion() {
   if (graph.kind === "sbm") targetMu = 0.24;
   Du = muHat / Math.max(0.05, targetMu);
   Dv = rho * Du;
-  dt = Math.min(0.045, 0.36 / (Dv * 4.0 + 3.0));
+  dt = Math.min(0.045, 0.5 / Math.max(Dv * 2.0 + 0.32, Du * 2.0 + 4.0));
 }
 
 function resetSimulation() {

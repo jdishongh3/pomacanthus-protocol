@@ -13,6 +13,7 @@ import numpy as np
 from pomacanthus.baselines import (
     run_centralized_resharder,
     run_heuristic_v01_angelfish,
+    run_incremental_local_resplitter,
     run_static_domain_rd,
     run_static_spectral,
     run_work_stealing,
@@ -88,6 +89,7 @@ def _run_all_protocols_once(
     for run in (
         run_static_spectral(graph, g_target, lambda0),
         run_centralized_resharder(graph, g_target, lambda0),
+        run_incremental_local_resplitter(graph, g_target, lambda0),
         run_work_stealing(graph, g_target, lambda0, seed=seed),
         run_static_domain_rd(graph, g_target, lambda0, config=cfg),
         run_heuristic_v01_angelfish(graph, g_target, lambda0),
@@ -121,6 +123,7 @@ def _aggregate_metrics(runs_by_seed: list[list[OrchestrationMetrics]]) -> list[d
         "num_agents_after",
         "peak_overload_ratio",
         "mean_load_ratio",
+        "peak_to_mean_imbalance",
         "load_cv",
         "edge_cut_ratio",
         "connected_territory_pct",
@@ -382,6 +385,21 @@ def experiment3_crash_self_healing() -> dict[str, Any]:
                 np.mean([int(o) not in spec_dead for o in st_spec.owner_before])
             )
 
+            # Decentralized Work-Stealing crash recovery: surviving workers steal orphaned tasks,
+            # restoring 100% coverage at the cost of shattered territory connectedness
+            ws_owner = st_spec.owner_before.copy()
+            ws_alive_agents = [a for a in spec_ids if a not in spec_dead]
+            ws_rng = np.random.default_rng(42)
+            for idx_n in range(graph.n):
+                if int(ws_owner[idx_n]) in spec_dead:
+                    ws_owner[idx_n] = int(ws_rng.choice(ws_alive_agents))
+            from pomacanthus.metrics import compute_connected_territory_pct, compute_edge_cut_ratio
+
+            ws_conn = compute_connected_territory_pct(graph, ws_owner)
+            ws_cut = compute_edge_cut_ratio(graph, ws_owner)
+            gdmo_conn = compute_connected_territory_pct(graph, heal["final_state"].owner)
+            gdmo_cut = compute_edge_cut_ratio(graph, heal["final_state"].owner)
+
             cases[frac_name] = {
                 "agents_before": st0.num_agents,
                 "agents_killed": k_kill,
@@ -389,11 +407,17 @@ def experiment3_crash_self_healing() -> dict[str, Any]:
                 "newly_nucleated": len(heal["newly_nucleated_peaks"]),
                 "gdmo_initial_coverage": round(heal["initial_coverage_after_crash"], 4),
                 "gdmo_final_coverage": round(heal["final_coverage"], 4),
+                "gdmo_final_connected_pct": round(gdmo_conn, 2),
+                "gdmo_final_cut": round(gdmo_cut, 4),
+                "gdmo_final_overload": round(heal["overload_curve"][-1], 3) if heal["overload_curve"] else 0.0,
                 "gdmo_healed_round": int(heal["healed_round"]),
                 "gdmo_coverage_curve": [round(x, 4) for x in heal["coverage_curve"][:41]],
                 "gdmo_agent_count_curve": heal["agent_count_curve"][:41],
                 "gdmo_overload_curve": [round(x, 3) for x in heal["overload_curve"][:40]],
                 "static_spectral_stuck_coverage": round(spec_surviving_cov, 4),
+                "work_stealing_final_coverage": 1.0,
+                "work_stealing_final_connected_pct": round(ws_conn, 2),
+                "work_stealing_final_cut": round(ws_cut, 4),
                 "centralized_spof_coverage_on_coord_crash": 0.0,
             }
         out[label] = cases
@@ -449,6 +473,8 @@ def experiment4_scaling_decentralization() -> dict[str, Any]:
                 "edges": g.num_edges,
                 "gdmo_max_msgs_per_node_round": max_deg,
                 "gdmo_mean_msgs_per_node_round": round(mean_deg, 2),
+                "gdmo_total_pde_rounds": int(st1.steps_taken),
+                "gdmo_total_edge_msgs": int(2 * g.num_edges * st1.steps_taken),
                 "centralized_coord_msgs_round": g.n,
                 "gdmo_total_s": round(gdmo_s, 4),
                 "gdmo_ms_per_round": round(gdmo_ms_per_step, 3),

@@ -17,6 +17,7 @@ COLORS = {
     "POMACANTHUS (GDMO)": "#0072B2",       # Deep ocean blue (emperor angelfish)
     "Static Spectral": "#999999",          # Neutral gray
     "Centralized Re-Sharder": "#E69F00",   # Amber gold
+    "Incremental Local Split": "#56B4E9",  # Sky blue
     "Work-Stealing": "#D55E00",            # Vermilion
     "Static-Domain RD (NM10)": "#CC79A7",  # Magenta/purple
     "Angelfish v0.1 (Heuristic)": "#009E73", # Teal green
@@ -26,6 +27,7 @@ MARKERS = {
     "POMACANTHUS (GDMO)": "o",
     "Static Spectral": "s",
     "Centralized Re-Sharder": "^",
+    "Incremental Local Split": "v",
     "Work-Stealing": "D",
     "Static-Domain RD (NM10)": "P",
     "Angelfish v0.1 (Heuristic)": "X",
@@ -175,8 +177,8 @@ def plot_fig2_spectral_theory(data: dict[str, Any], out_dir: Path) -> None:
     ratios = [r["mass_ratio"] for r in skew]
     mu_maxs = [r["mu_max"] for r in skew]
     ax2.semilogx(ratios, mu_maxs, marker="o", linewidth=2.0, color="#0072B2", label="Empirical $\\mu_{\\max}(\\Delta_{g})$ (BA Scale-Free)")
-    ax2.axhline(4.0, color="#D55E00", linestyle="--", linewidth=1.8, label="Theorem 1 Universal Ceiling ($\\mu_{\\max} \\leq 4.0$)")
-    ax2.set_ylim(0.0, 4.6)
+    ax2.axhline(2.0, color="#D55E00", linestyle="--", linewidth=1.8, label="Theorem 1 Sharp Ceiling ($\\mu_{\\max} \\leq 2.0$)")
+    ax2.set_ylim(0.0, 2.35)
     ax2.set_title("(b) Graph-Independent Spectral Bound Under Mass Skew")
     ax2.set_xlabel("Vertex Mass Skew Ratio $\\max_i m_i / \\min_i m_i$")
     ax2.set_ylabel("Maximum Eigenvalue $\\mu_{\\max}$")
@@ -198,6 +200,7 @@ def plot_fig3_hotspot_benchmarks(data: dict[str, Any], out_dir: Path) -> None:
     proto_order = [
         "POMACANTHUS (GDMO)",
         "Centralized Re-Sharder",
+        "Incremental Local Split",
         "Work-Stealing",
         "Static Spectral",
         "Static-Domain RD (NM10)",
@@ -235,7 +238,7 @@ def plot_fig3_hotspot_benchmarks(data: dict[str, Any], out_dir: Path) -> None:
     # Panel B: Clean-Region Churn across all 4 topologies
     ax = axes[0, 1]
     x_pos = np.arange(len(scenarios))
-    width = 0.13
+    width = 0.115
     for p_idx, proto in enumerate(proto_order):
         vals = [lookup(sk, proto)["clean_region_churn_mean"] for sk, _ in scenarios]
         errs = [lookup(sk, proto)["clean_region_churn_std"] for sk, _ in scenarios]
@@ -271,7 +274,7 @@ def plot_fig3_hotspot_benchmarks(data: dict[str, Any], out_dir: Path) -> None:
 
     # Panel D: Territory Connectedness (%) & Edge Cut Ratio summary (average across 4 topologies)
     ax = axes[1, 1]
-    short_names = ["GDMO\n(Ours)", "Central.\nRe-Shard", "Work-\nStealing", "Static\nSpectral", "Static RD\n(NM10)", "Angelfish\nv0.1"]
+    short_names = ["GDMO\n(Ours)", "Central.\nRe-Shard", "Incr.\nLocal", "Work-\nStealing", "Static\nSpectral", "Static RD\n(NM10)", "Angelfish\nv0.1"]
     conn_means = [
         float(np.mean([lookup(sk, p)["connected_territory_pct_mean"] for sk, _ in scenarios]))
         for p in proto_order
@@ -316,7 +319,7 @@ def plot_fig4_healing_and_scaling(data: dict[str, Any], out_dir: Path) -> None:
     l4 = ax_r.step(rounds40, c40["gdmo_agent_count_curve"], where="post", color="#009E73", linewidth=1.9, linestyle="-.", label="GDMO Active Agents $K(t)$")
     ax.set_ylim(-6, 112)
     ax_r.set_ylim(0, max(c40["gdmo_agent_count_curve"]) + 3)
-    ax.set_xlim(0, 20)
+    ax.set_xlim(0, len(rounds40) - 1)
     ax.set_title("(a) 2-Stage Crash Self-Healing (SBM-96, 40% Kill)")
     ax.set_xlabel("Decentralized Recovery Epoch")
     ax.set_ylabel("Alive Task Coverage (%)", color="#0072B2")
@@ -429,7 +432,7 @@ def plot_fig6_frontier(exp6_path: Path, out_dir: Path) -> None:
     crdt_err = [max(1e-16, r["flux_ledger_max_inflight_rel_err"]) for r in sweep]
     naive_err = [max(1e-16, r["naive_async_mass_drift"]) for r in sweep]
     ax.semilogy(drops, naive_err, marker="^", color="#D55E00", linewidth=2.0, linestyle="--", label="Naive Async Stencil (Mass Leak)")
-    ax.semilogy(drops, crdt_err, marker="o", color="#0072B2", linewidth=2.3, label="GDMO Flux-Ledger CRDT (Thm. 6)")
+    ax.semilogy(drops, crdt_err, marker="o", color="#0072B2", linewidth=2.3, label="GDMO Flux-Ledger CRDT (Thm. 5)")
     ax.axhline(1e-15, color="#009E73", linestyle=":", linewidth=1.1, label="IEEE-754 Machine Precision")
     ax.set_ylim(1e-17, 1.0)
     ax.set_title("(a) Async Conservation vs. Packet Loss")
@@ -464,7 +467,7 @@ def plot_fig6_frontier(exp6_path: Path, out_dir: Path) -> None:
     x = np.arange(len(repos))
     w = 0.34
     b1 = ax3.bar(x - w / 2, before_ov, w, color="#999999", alpha=0.9, label="GDMO (Metric Only)")
-    b2 = ax3.bar(x + w / 2, after_ov, w, color="#0072B2", edgecolor="#111111", linewidth=1.0, label="GDMO + Cell Mitosis")
+    b2 = ax3.bar(x + w / 2, after_ov, w, color="#0072B2", edgecolor="#111111", linewidth=1.0, label="GDMO + Online Mitosis")
     for bars in (b1, b2):
         for bar in bars:
             h = bar.get_height()

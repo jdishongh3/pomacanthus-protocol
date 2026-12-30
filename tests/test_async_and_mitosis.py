@@ -139,5 +139,8 @@ def test_lean4_kernel_zero_sorry_compilation() -> None:
     )
     assert proc.returncode == 0, f"Lean 4 verification failed:\n{proc.stdout}\n{proc.stderr}"
     assert "sorryAx" not in proc.stdout
+    assert "conductance_factors_symm" in proc.stdout
+    assert "cauchy_schwarz_edge_core" in proc.stdout
     assert "exact_reynolds_conservation" in proc.stdout
-    assert "async_recv_conserves" in proc.stdout
+    assert "invariant_box_all_four_faces" in proc.stdout
+    assert "async_recv_guarded_conserves" in proc.stdout

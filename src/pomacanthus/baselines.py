@@ -86,14 +86,73 @@ def _spectral_recursive_bisection(
 def run_static_spectral(
     graph: TaskGraph, g_target: np.ndarray, lambda0: float
 ) -> BaselineRun:
-    """Baseline 1: Static balanced spectral sharding (no runtime adaptation)."""
+    """Baseline 1: Static balanced spectral sharding (0 runtime adaptation messages; N at init)."""
     k0 = max(2, int(round(graph.total_mass / max(lambda0, 1.0))))
     owner0 = _spectral_recursive_bisection(graph, graph.masses, k0)
     return BaselineRun(
         protocol="Static Spectral",
         owner_before=owner0,
         owner_after=owner0.copy(),
-        coord_messages_per_node=float(graph.n),  # global initial partitioning
+        coord_messages_per_node=0.0,  # Zero runtime messages after offline t=0 sharding
+        is_decentralized=False,
+        has_spof=True,
+    )
+
+
+def run_incremental_local_resplitter(
+    graph: TaskGraph, g_target: np.ndarray, lambda0: float, overload_threshold: float = 1.35
+) -> BaselineRun:
+    """Baseline 6 (Strong Low-Churn Systems Baseline): Incremental Local Re-Splitter.
+
+    Starts from balanced static spectral sharding, then splits ONLY overloaded territories
+    (L_k > overload_threshold * lambda0) locally via subgraph Fiedler bisection while keeping
+    every clean/untouched territory frozen (0% clean-region churn, still centralized SPOF).
+    """
+    k0 = max(2, int(round(graph.total_mass / max(lambda0, 1.0))))
+    owner0 = _spectral_recursive_bisection(graph, graph.masses, k0)
+    grown_masses = graph.masses * g_target
+
+    buckets: dict[int, list[int]] = {}
+    for i, o in enumerate(owner0):
+        buckets.setdefault(int(o), []).append(i)
+
+    final_parts: list[list[int]] = []
+    for cid in sorted(buckets.keys()):
+        queue = [sorted(buckets[cid])]
+        while queue:
+            nodes = queue.pop(0)
+            load = float(np.sum(grown_masses[nodes]))
+            if load <= overload_threshold * lambda0 or len(nodes) < 2:
+                final_parts.append(nodes)
+                continue
+            m = len(nodes)
+            sub_w = graph.weights[nodes, :][:, nodes].toarray()
+            deg = sub_w.sum(axis=1)
+            L = np.diag(deg) - sub_w
+            if np.max(deg) > 1e-12:
+                d_inv_sqrt = np.where(deg > 1e-12, 1.0 / np.sqrt(np.maximum(deg, 1e-12)), 0.0)
+                L_norm = (L * d_inv_sqrt[:, None]) * d_inv_sqrt[None, :]
+                _, evecs = eigh(L_norm)
+                fiedler = evecs[:, 1] if m > 1 else np.arange(m, dtype=np.float64)
+                order = np.argsort(fiedler, kind="mergesort")
+            else:
+                order = np.arange(m)
+            ordered = [nodes[int(i)] for i in order]
+            cum = np.cumsum(grown_masses[ordered])
+            cut = max(1, min(m - 1, int(np.searchsorted(cum, 0.5 * cum[-1]))))
+            queue.append(sorted(ordered[:cut]))
+            queue.append(sorted(ordered[cut:]))
+
+    owner1 = np.full(graph.n, -1, dtype=np.int32)
+    for new_cid, mems in enumerate(final_parts):
+        for i in mems:
+            owner1[i] = new_cid
+
+    return BaselineRun(
+        protocol="Incremental Local Split",
+        owner_before=owner0,
+        owner_after=owner1,
+        coord_messages_per_node=float(graph.n),
         is_decentralized=False,
         has_spof=True,
     )

@@ -112,13 +112,13 @@ class PomacanthusGDMO:
         ]
         self._components = graph.connected_components()
 
-        # Universal CFL-safe timestep guaranteed by Theorem 1 (mu_max <= 4) & Theorem 4
-        u_bound = self.kinetics.invariant_box_radius(s_max=0.35)
-        max_rate = self.passband.dv * self.operator.UNIVERSAL_SPECTRAL_CEILING + max(
-            self.kinetics.c,
-            3.0 * self.kinetics.s * (u_bound**2) + 2.0 * self.kinetics.kappa * u_bound + self.kinetics.b,
+        # Exact graph-independent discrete positive-invariance & linear-stability step bound
+        # guaranteed by Theorem 1.2 (mu_max <= 2) & Theorem 4
+        dt_inv = self.kinetics.discrete_invariance_dt(
+            du=self.passband.du, dv=self.passband.dv, s_max=0.35, g_min=1.0
         )
-        self.dt = min(self.config.max_dt, 0.38 / max(max_rate, 1.0))
+        dt_zero = self.kinetics.linear_zero_mode_dt()
+        self.dt = min(self.config.max_dt, 0.50 * dt_inv, 0.50 * dt_zero)
 
         self.u = _deterministic_seed_field(graph.node_ids, seed=self.config.seed, scale=0.06)
         self.v = np.zeros(graph.n, dtype=np.float64)
@@ -140,8 +140,8 @@ class PomacanthusGDMO:
         m0 = self.operator.m0
         m_old = m0 * self.g
         m_new = m0 * g_new
-        flux_u = self.operator.apply_flux(self.u, self.g)
-        flux_v = self.operator.apply_flux(self.v, self.g)
+        flux_u = self.operator.apply_flux(self.u, self.g, alive_mask=alive_mask)
+        flux_v = self.operator.apply_flux(self.v, self.g, alive_mask=alive_mask)
 
         kin = self.kinetics
         src = np.zeros(self.graph.n, dtype=np.float64) if s_ext is None else s_ext
@@ -155,7 +155,7 @@ class PomacanthusGDMO:
         self.v = v_ext / m_new
         if alive_mask is not None:
             dead = ~alive_mask
-            self.u[dead] = -0.35
+            self.u[dead] = 0.0
             self.v[dead] = 0.0
         self.g = g_new.copy()
         self.steps_taken += 1
@@ -169,7 +169,8 @@ class PomacanthusGDMO:
         """Identify emergent active Turing peaks via local Riemannian lateral inhibition.
 
         A node i is an active agent nucleus iff u_i > theta_nuc and u_i is maximal among all
-        alive nodes within Riemannian metric radius r_ref (where edge arc length = sqrt(g_i g_j)/w_ij).
+        alive nodes within Riemannian metric radius r_ref (where edge arc length = sqrt(g_i g_j)/a_tilde_ij,
+        with hub-debiased affinity a_tilde_ij = w_ij / max(d_i, d_j)).
         As local metric g_i stretches inside a hotspot, Riemannian distances expand, allowing
         newly bifurcated daughter peaks to nucleate right inside the hotspot while suppressing
         spurious degree-1 leaf spikes in calm regions.
@@ -241,8 +242,8 @@ class PomacanthusGDMO:
     ) -> tuple[np.ndarray, dict[int, list[int]]]:
         """1-hop Riemannian action-distance territory recruitment from active Turing peaks.
 
-        Edge action cost: l_ij = sqrt(g_i g_j) / max(w_ij, 1e-6) * exp(-beta * mean(phi_i, phi_j))
-        Provably produces 100% connected subgraphs aligned with inhibitor troughs & sparse cuts.
+        Edge action cost: l_ij = sqrt(g_i g_j) / max(a_tilde_ij, 1e-6) * exp(-beta * clip(mean(phi_i, phi_j)))
+        with strict lexicographic (dist, owner) ordering, guaranteeing 100% connected subgraphs.
         """
         n = self.graph.n
         alive = np.ones(n, dtype=bool) if alive_mask is None else alive_mask
@@ -272,7 +273,7 @@ class PomacanthusGDMO:
                 phi_bar = 0.5 * float(phi[cur] + phi[nb])
                 cost = (g_edge / max(aff, 1e-6)) * math.exp(max(-4.0, min(4.0, -beta * phi_bar)))
                 nd = d + cost
-                if nd < dist[nb] - 1e-12 or (abs(nd - dist[nb]) <= 1e-12 and src_peak < owner[nb]):
+                if (nd < dist[nb]) or (nd == dist[nb] and src_peak < owner[nb]):
                     dist[nb] = nd
                     owner[nb] = src_peak
                     heapq.heappush(heap, (nd, src_peak, nb))
@@ -393,13 +394,14 @@ class PomacanthusGDMO:
         initial_coverage = float(np.sum(alive & (~orphaned))) / max(1, int(np.sum(alive)))
 
         s_heal = np.where(orphaned, self.config.s_ext_heal, 0.0)
-        self.u[~alive] = -0.35
+        self.u[~alive] = 0.0
         self.v[~alive] = 0.0
 
         coverage_curve: list[float] = [initial_coverage]
         agent_count_curve: list[int] = [len([p for p in state.peaks if alive[p]])]
         overload_curve: list[float] = []
         healed_round = -1
+        all_new_peaks: set[int] = set()
 
         for r in range(1, max_rounds + 1):
             for _ in range(5):
@@ -408,19 +410,27 @@ class PomacanthusGDMO:
             owner, territories = self.partition_territories(peaks, alive_mask=alive)
             covered = int(np.sum((owner >= 0) & alive))
             cov_frac = covered / max(1, int(np.sum(alive)))
-            loads = [
-                float(np.sum(self.graph.masses[mems] * self.g[mems]))
-                for mems in territories.values()
+            terr_loads = {
+                p: float(np.sum(self.graph.masses[mems] * self.g[mems]))
+                for p, mems in territories.items()
                 if mems
-            ]
-            max_ov = (max(loads) / self.config.lambda0) if loads else 0.0
+            }
+            max_ov = (max(terr_loads.values()) / self.config.lambda0) if terr_loads else 0.0
             coverage_curve.append(cov_frac)
             agent_count_curve.append(len(peaks))
             overload_curve.append(max_ov)
+            # Clear healing source on any orphan node that now belongs to a newly nucleated
+            # peak OR a non-overloaded territory (prevents runaway over-nucleation!)
             for p in peaks:
-                if orphaned[p]:
-                    orphaned[p] = False
-                    s_heal[p] = 0.01
+                if p not in set(state.peaks):
+                    all_new_peaks.add(p)
+            for i in range(n):
+                if not orphaned[i]:
+                    continue
+                oi = int(owner[i])
+                if oi >= 0 and (oi in all_new_peaks or terr_loads.get(oi, math.inf) <= 1.25 * self.config.lambda0):
+                    orphaned[i] = False
+                    s_heal[i] = 0.0
             if healed_round < 0 and cov_frac >= 0.999:
                 healed_round = r
 
@@ -554,13 +564,11 @@ class NodeActor:
                 max(-4.0, min(4.0, -beta_action * phi_bar))
             )
             cand_d = msg.dist + cost
-            if cand_d < best_d - 1e-12 or (
-                abs(cand_d - best_d) <= 1e-12 and msg.owner < best_owner
-            ):
+            if (cand_d < best_d) or (cand_d == best_d and msg.owner < best_owner):
                 best_d = cand_d
                 best_owner = msg.owner
 
-        if best_owner != self.owner or abs(best_d - self.dist) > 1e-12:
+        if best_owner != self.owner or best_d != self.dist:
             self.owner = best_owner
             self.dist = best_d
             changed = True
@@ -637,50 +645,56 @@ class DecentralizedActorSwarm:
         self.pde_rounds += 1
 
     def _detect_peaks_1hop_bounded(self) -> None:
-        """Strictly 1-hop bounded-radius lateral inhibition (matches metric r_ref check exactly).
+        """Pure message-passing bounded-radius lateral inhibition (matches metric r_ref check).
 
-        Each node maintains a bounded-distance frontier of dominant (u, id) signals within
-        Riemannian radius r_ref, forwarded strictly across 1-hop edges until convergence.
+        First performs a 1-hop NeighborMessage exchange so every actor computes incident
+        edge lengths and 1-hop maxima strictly from its own inbox (no cross-actor memory reads),
+        then propagates bounded-radius (dist <= r_ref) candidate maps strictly via 1-hop edges.
         """
         r_ref = self.passband.refractory_radius if self.config.use_metric_inhibition else 0.0
         n = self.graph.n
-        # Track the strongest (u_val, -node_id) observed within metric distance <= r_ref
-        # To preserve exact shortest-path distance <= r_ref, flood per-source within radius via 1-hop gossip
-        # For clean 1-hop protocol accounting, each node maintains map {origin: min_dist <= r_ref}
+        # Step 1: 1-hop exchange of (u, v, g) so every actor knows neighbor (u, g) purely via messages
+        inboxes = self._exchange_1hop()
+        self.recruitment_rounds += 1
+
         seen: list[dict[int, tuple[float, float]]] = [
             {a.node_idx: (0.0, a.u)} for a in self.actors
         ]
 
-        # Bounded hops (converges in <= ceil(r_ref / min_edge_len) rounds, typically 2-4 hops)
-        for _ in range(min(12, n)):
-            changed = False
-            outgoing: list[dict[int, tuple[float, float]]] = [dict(s) for s in seen]
-            self.recruitment_rounds += 1
-            for actor in self.actors:
-                i = actor.node_idx
-                actor.messages_sent += len(actor.neighbors)
-                for nb_idx, w_ij, _, nb_deg in actor.neighbors:
-                    aff_ij = w_ij / max(actor.deg, nb_deg, 1e-12)
-                    edge_len = math.sqrt(actor.g * self.actors[nb_idx].g) / max(aff_ij, 1e-6)
-                    for orig, (d_orig, u_orig) in outgoing[i].items():
-                        nd = d_orig + edge_len
-                        if nd <= r_ref + 1e-12:
-                            prev = seen[nb_idx].get(orig)
-                            if prev is None or nd < prev[0] - 1e-12:
-                                seen[nb_idx][orig] = (nd, u_orig)
-                                changed = True
-            if not changed:
-                break
+        if r_ref > 0.0:
+            for _ in range(n):
+                changed = False
+                # Message-passing buffers: each actor prepares outbound payloads for its 1-hop neighbors
+                ball_inboxes: list[list[tuple[int, float, float]]] = [[] for _ in range(n)]
+                self.recruitment_rounds += 1
+                for actor in self.actors:
+                    i = actor.node_idx
+                    actor.messages_sent += len(actor.neighbors)
+                    for nb_idx, w_ij, _, nb_deg in actor.neighbors:
+                        nb_msg = inboxes[i][nb_idx]
+                        aff_ij = w_ij / max(actor.deg, nb_deg, 1e-12)
+                        edge_len = math.sqrt(actor.g * nb_msg.g) / max(aff_ij, 1e-6)
+                        for orig, (d_orig, u_orig) in seen[i].items():
+                            nd = d_orig + edge_len
+                            if nd <= r_ref + 1e-12:
+                                ball_inboxes[nb_idx].append((orig, nd, u_orig))
+                for i in range(n):
+                    for orig, nd, u_orig in ball_inboxes[i]:
+                        prev = seen[i].get(orig)
+                        if prev is None or nd < prev[0] - 1e-12:
+                            seen[i][orig] = (nd, u_orig)
+                            changed = True
+                if not changed:
+                    break
 
         for actor in self.actors:
             i = actor.node_idx
             if actor.u <= self.config.peak_threshold:
                 actor.is_peak = False
                 continue
-            # Check 1-hop + all nodes within r_ref
             is_max = True
             for nb_idx, _, _, _ in actor.neighbors:
-                nb_u = self.actors[nb_idx].u
+                nb_u = inboxes[i][nb_idx].u
                 if nb_u > actor.u or (nb_u == actor.u and nb_idx < i):
                     is_max = False
                     break

@@ -102,16 +102,63 @@ def run_exp6b_mitosis_real_repos() -> dict[str, Any]:
             float(np.max(np.diff(g.weights.indptr))), True, False,
         )
 
-        # With conservative mitosis (0.55*lambda0 threshold ensures >=4 daughter cells per heavy hotspot)
-        mit = apply_conservative_mitosis(g, g_t, lambda0=lam0, hotspot_nodes=hot, mitosis_threshold=0.55)
+        # TRUE ONLINE DYNAMIC MITOSIS (zero clairvoyance at t=0!):
+        # 1. Equilibrate on the ORIGINAL unsplit graph `g` at g=1.0
+        eng_dyn = PomacanthusGDMO(g, config=GDMOConfig(lambda0=lam0, seed=42))
+        s0_dyn = eng_dyn.equilibrate()
+        # 2. Begin growing toward g_t; halfway through growth, check current m_i * g_i(t) > theta_mit * lambda0
+        g_mid = 1.0 + 0.55 * (g_t - 1.0)
+        n_half = max(1, int(round(0.55 * eng_dyn.config.t_grow / eng_dyn.dt)))
+        for step_k in range(1, n_half + 1):
+            frac = step_k / n_half
+            eng_dyn.step_conservative(1.0 + frac * (g_mid - 1.0), s_ext=np.zeros(g.n))
+        q_u_before_mit = float(np.sum((g.masses * eng_dyn.g) * eng_dyn.u))
+
+        # 3. Online cell division inheriting live (u, v, g, owner) — no future oracle g_target!
+        mit = apply_conservative_mitosis(
+            g,
+            g_t,
+            lambda0=lam0,
+            hotspot_nodes=hot,
+            mitosis_threshold=0.55,
+            u_field=eng_dyn.u,
+            v_field=eng_dyn.v,
+            g_current=eng_dyn.g,
+            owner_field=s0_dyn.owner,
+        )
+        assert mit.u_inherited is not None and mit.v_inherited is not None and mit.g_current is not None
+        assert mit.owner_inherited is not None
+        q_u_after_mit = float(np.sum((mit.graph.masses * mit.g_current) * mit.u_inherited))
+        field_mass_err = abs(q_u_after_mit - q_u_before_mit) / max(1.0, abs(q_u_before_mit))
+
+        # 4. Continue remaining growth & relaxation on the dynamically subdivided graph from inherited (u, v, g)
         eng1 = PomacanthusGDMO(mit.graph, config=GDMOConfig(lambda0=lam0, seed=42))
-        s0_m = eng1.equilibrate()
-        s1_m = eng1.grow_and_adapt(mit.g_target, prior_state=s0_m)
+        eng1.u = mit.u_inherited.copy()
+        eng1.v = mit.v_inherited.copy()
+        eng1.g = mit.g_current.copy()
+        s1_m = eng1.grow_and_adapt(mit.g_target, prior_state=None)
         m_after = evaluate_orchestration(
-            "GDMO + Mitosis",
-            mit.graph, mit.g_target, lam0, s0_m.owner, s1_m.owner, mit.hotspot_nodes,
+            "GDMO + Online Mitosis",
+            mit.graph, mit.g_target, lam0, mit.owner_inherited, s1_m.owner, mit.hotspot_nodes,
             float(np.max(np.diff(mit.graph.weights.indptr))), True, False,
         )
+
+        # Fair baseline comparison on the EXACT SAME subdivided graph!
+        from pomacanthus.baselines import run_centralized_resharder, run_work_stealing
+
+        cent_sub = run_centralized_resharder(mit.graph, mit.g_target, lam0)
+        m_cent_sub = evaluate_orchestration(
+            "Centralized (Same Subdivided Graph)",
+            mit.graph, mit.g_target, lam0, cent_sub.owner_before, cent_sub.owner_after, mit.hotspot_nodes,
+            cent_sub.coord_messages_per_node, False, True,
+        )
+        ws_sub = run_work_stealing(mit.graph, mit.g_target, lam0, seed=42)
+        m_ws_sub = evaluate_orchestration(
+            "Work-Stealing (Same Subdivided Graph)",
+            mit.graph, mit.g_target, lam0, ws_sub.owner_before, ws_sub.owner_after, mit.hotspot_nodes,
+            ws_sub.coord_messages_per_node, True, False,
+        )
+
         mass_err = abs(
             float(np.sum(mit.graph.masses * mit.g_target)) - float(np.sum(g.masses * g_t))
         ) / float(np.sum(g.masses * g_t))
@@ -120,8 +167,11 @@ def run_exp6b_mitosis_real_repos() -> dict[str, Any]:
             "n_after_mitosis": mit.graph.n,
             "divisions": mit.divisions_performed,
             "mitosis_mass_rel_error": mass_err,
+            "mitosis_live_field_rel_error": field_mass_err,
             "metric_only": m_before.to_dict(),
             "with_mitosis": m_after.to_dict(),
+            "centralized_on_subdivided": m_cent_sub.to_dict(),
+            "work_stealing_on_subdivided": m_ws_sub.to_dict(),
         }
         print(
             f"  {repo_name[:20]:<20} | N:{g.n}->{mit.graph.n} (div={mit.divisions_performed}) "
@@ -182,6 +232,8 @@ def run_exp6c_large_real_codebase() -> dict[str, Any]:
         "n_edges": g.num_edges,
         "parse_s": round(parse_s, 2),
         "gdmo_runtime_s": round(run_s, 2),
+        "total_pde_rounds": int(st1.steps_taken),
+        "total_edge_msgs": int(2 * g.num_edges * st1.steps_taken),
         "ms_per_step": round(1000.0 * run_s / max(1, st1.steps_taken), 3),
         "lambda0": round(lam0, 1),
         "hotspot_module": hot_mod_name,
@@ -191,12 +243,14 @@ def run_exp6c_large_real_codebase() -> dict[str, Any]:
         "hotspot_agents": hot_ag,
         "peak_overload": round(ov, 3),
         "median_load_ratio": round(med_load, 3),
+        "peak_to_mean_imbalance": round(max(loads) / max(float(np.mean(loads)), 1e-12), 3) if loads else 0.0,
         "edge_cut_ratio": round(cut, 4),
         "connected_pct": round(conn, 2),
         "clean_region_churn": round(churn, 4),
         "mean_deg_msgs": round(mean_deg, 2),
         "max_deg_msgs": max_deg,
         "centralized_coord_msgs": g.n,
+        "mean_reduction_factor": round(g.n / max(mean_deg, 1e-9), 1),
         "bottleneck_reduction_factor": round(g.n / max(1, max_deg), 1),
     }
     print(

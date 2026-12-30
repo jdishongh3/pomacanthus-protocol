@@ -44,8 +44,14 @@ def test_theorem1_universal_spectral_ceiling_and_unit_invariance() -> None:
 
     assert evals[0] == pytest.approx(0.0, abs=1e-10)
     assert np.all(evals >= -1e-12)
-    # Universal graph-independent ceiling mu_max <= 4.0!
-    assert float(evals[-1]) <= 4.0 + 1e-10
+    # Sharp universal graph-independent ceiling mu_max <= 2.0!
+    assert float(evals[-1]) <= 2.0 + 1e-10
+
+    # Verify exact tightness mu_1(K_2) === 2.0 under 10^6x vertex mass skew!
+    k2_w = sparse.csr_matrix([[0.0, 3.7], [3.7, 0.0]], dtype=np.float64)
+    g_k2 = TaskGraph(name="k2-skew", node_ids=["a", "b"], masses=np.array([1.0, 1e6]), weights=k2_w)
+    ev_k2, _ = RiemannianLaplaceBeltrami(g_k2).spectrum()
+    assert float(ev_k2[-1]) == pytest.approx(2.0, abs=1e-10)
 
     # Self-adjointness in M-weighted inner product: evecs^T M evecs = I
     M = np.diag(op.m0)
@@ -151,10 +157,23 @@ def test_theorem3_spontaneous_mode_doubling_and_localized_splitting() -> None:
     assert st1.num_agents > st0.num_agents
     assert compute_connected_territory_pct(ring, st1.owner) == pytest.approx(100.0)
 
-    # Also verify Theorem 3 split threshold predictor returns a finite value > 1.0 for a single basin
+    # Also verify Proposition 1 split threshold predictors (closed_neighborhood vs localized)
     first_basin = st0.territories[p0]
-    g_pred = eng.operator.predict_split_threshold(first_basin, eng.passband)
-    assert math.isfinite(g_pred) and g_pred > 0.5
+    g_pred_unif = eng.operator.predict_split_threshold(first_basin, eng.passband, mode="closed_neighborhood")
+    g_pred_loc = eng.operator.predict_split_threshold(first_basin, eng.passband, mode="localized")
+    assert math.isfinite(g_pred_unif) and g_pred_unif > 0.5
+    assert math.isfinite(g_pred_loc) and g_pred_loc > 0.5
+    # Verify boundary scaling bound nu_2(B, t) <= nu_2(B, 0) / g_B^{3/2} under strictly localized growth!
+    ring6 = make_ring_graph(n=6, mass=100.0)
+    op6 = RiemannianLaplaceBeltrami(ring6)
+    nu0 = op6.local_dirichlet_eigenvalues([0, 1, 2], g=np.ones(6))
+    g_loc_arr = np.array([2.5, 2.5, 2.5, 1.0, 1.0, 1.0])
+    nu_loc = op6.local_dirichlet_eigenvalues([0, 1, 2], g=g_loc_arr)
+    assert float(nu_loc[1]) <= float(nu0[1]) / (2.5**1.5) + 1e-10
+    # And closed-neighborhood growth satisfies the tighter g_B^{-2} bound!
+    g_nb_arr = np.array([2.5, 2.5, 2.5, 2.5, 1.0, 2.5])
+    nu_nb = op6.local_dirichlet_eigenvalues([0, 1, 2], g=g_nb_arr)
+    assert float(nu_nb[1]) <= float(nu0[1]) / (2.5**2) + 1e-10
 
 
 def test_theorem4_positively_invariant_absorbing_box_no_clamping() -> None:
@@ -177,6 +196,24 @@ def test_theorem4_positively_invariant_absorbing_box_no_clamping() -> None:
         eng.step_conservative(g_curr, s_ext=s_ext)
         assert float(np.max(np.abs(eng.u))) <= u_max + 1e-6
         assert float(np.max(np.abs(eng.v))) <= u_max + 1e-6
+
+    # Also stress-test exact Theorem 4 discrete invariance bound on K_2 with extreme skew & dt = 0.99 * dt_inv
+    k2_w = sparse.csr_matrix([[0.0, 1.0], [1.0, 0.0]], dtype=np.float64)
+    g_k2 = TaskGraph(name="k2-box", node_ids=["a", "b"], masses=np.array([1.0, 1e4]), weights=k2_w)
+    kin_ext = FitzHughNagumoKinetics(a=3.732, b=8.869, c=5.863, s=2.803, kappa=0.062)
+    s_ext_val = 2.403
+    u_ext_max = kin_ext.invariant_box_radius(s_max=s_ext_val)
+    dt_exact = 0.99 * kin_ext.discrete_invariance_dt(du=0.00506, dv=0.1439, s_max=s_ext_val)
+    pb_ext = compute_passband(kin_ext, du=0.00506, dv=0.1439)
+    eng_ext = PomacanthusGDMO(g_k2, config=GDMOConfig(max_dt=dt_exact), kinetics=kin_ext, passband=pb_ext)
+    eng_ext.dt = dt_exact
+    for _ in range(100):
+        eng_ext.u = rng.uniform(-u_ext_max, u_ext_max, size=2)
+        eng_ext.v = rng.uniform(-u_ext_max, u_ext_max, size=2)
+        eng_ext.g = np.ones(2)
+        eng_ext.step_conservative(rng.uniform(1.0, 2.0, size=2), s_ext=rng.uniform(-s_ext_val, s_ext_val, size=2))
+        assert float(np.max(np.abs(eng_ext.u))) <= u_ext_max + 1e-10
+        assert float(np.max(np.abs(eng_ext.v))) <= u_ext_max + 1e-10
 
 
 def test_theorem5_decentralized_1hop_exact_equivalence_and_self_healing() -> None:
@@ -241,4 +278,4 @@ def test_real_repo_adapter_read_only() -> None:
     assert g.num_edges >= 8
     op = RiemannianLaplaceBeltrami(g)
     evals, _ = op.spectrum()
-    assert float(evals[-1]) <= 4.0 + 1e-10
+    assert float(evals[-1]) <= 2.0 + 1e-10

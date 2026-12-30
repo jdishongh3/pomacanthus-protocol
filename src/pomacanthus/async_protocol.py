@@ -112,13 +112,13 @@ class AsyncFluxLedgerSwarm:
         self.max_delay = max(1, max_delay)
         self.rng = np.random.default_rng(seed)
 
-        u_bound = self.kinetics.invariant_box_radius(s_max=0.35)
-        max_rate = self.passband.dv * self.operator.UNIVERSAL_SPECTRAL_CEILING + max(
-            self.kinetics.c,
-            3.0 * self.kinetics.s * (u_bound**2) + 2.0 * self.kinetics.kappa * u_bound + self.kinetics.b,
+        # Exact discrete positive-invariance & linear-stability step bound (Theorem 4),
+        # tightened conservatively for bounded asynchronous staleness
+        dt_inv = self.kinetics.discrete_invariance_dt(
+            du=self.passband.du, dv=self.passband.dv, s_max=0.35, g_min=1.0
         )
-        # Slightly smaller conservative async step to remain passive under bounded staleness
-        self.dt = min(self.config.max_dt, 0.25 / max(max_rate, 1.0))
+        dt_zero = self.kinetics.linear_zero_mode_dt()
+        self.dt = min(self.config.max_dt, 0.35 * dt_inv, 0.35 * dt_zero)
 
         u0 = _deterministic_seed_field(graph.node_ids, seed=seed, scale=0.06)
         deg = self.operator.deg
@@ -235,6 +235,7 @@ class AsyncFluxLedgerSwarm:
         v_ext = m_old * nd.v
 
         # 1. Pairwise conservative flux transfers on owned canonical edges (i < j)
+        pending_ledgers: list[tuple[int, int, float, float]] = []
         for nb, c0_ij, _ in nd.owned_edges:
             u_nb, v_nb, g_nb = nd.peer_cache[nb]
             cij = c0_ij / math.sqrt(nd.g * g_nb)
@@ -245,17 +246,7 @@ class AsyncFluxLedgerSwarm:
             nd.sent_cum_u[nb] += du_flux
             nd.sent_cum_v[nb] += dv_flux
             nd.sent_seq[nb] += 1
-            pkt = FluxLedgerPacket(
-                src=node_idx,
-                dst=nb,
-                seq=nd.sent_seq[nb],
-                cum_flux_u=nd.sent_cum_u[nb],
-                cum_flux_v=nd.sent_cum_v[nb],
-                u_src=nd.u,
-                v_src=nd.v,
-                g_src=g_new,
-            )
-            self._enqueue("ledger", pkt, force_deliver=force_deliver)
+            pending_ledgers.append((nb, nd.sent_seq[nb], nd.sent_cum_u[nb], nd.sent_cum_v[nb]))
 
         # 2. Local reaction kinetics (zero-flux if pure_diffusion=True)
         if not pure_diffusion:
@@ -269,6 +260,20 @@ class AsyncFluxLedgerSwarm:
         nd.u = u_ext / m_new
         nd.v = v_ext / m_new
         nd.g = g_new
+
+        # Emit state-consistent cumulative ledger packets carrying post-update (u, v, g)
+        for nb, seq_nb, cum_u_nb, cum_v_nb in pending_ledgers:
+            pkt = FluxLedgerPacket(
+                src=node_idx,
+                dst=nb,
+                seq=seq_nb,
+                cum_flux_u=cum_u_nb,
+                cum_flux_v=cum_v_nb,
+                u_src=nd.u,
+                v_src=nd.v,
+                g_src=nd.g,
+            )
+            self._enqueue("ledger", pkt, force_deliver=force_deliver)
 
         # 4. Send fresh peer state ack to upstream edge owners (nb < node_idx)
         nd.ack_seq_out += 1
@@ -399,6 +404,67 @@ class NaiveAsyncPDESwarm:
         self._seq = 0
         self.tick = 0
 
+    def run_reactive_morphogenesis(
+        self,
+        n_eq: int,
+        n_grow: int,
+        n_rel: int,
+        g_target: np.ndarray,
+        kinetics: FitzHughNagumoKinetics,
+    ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        """Run full reactive FitzHugh-Nagumo morphogenesis on naive async stencil (no flux ledgers)."""
+        n = self.graph.n
+        v = np.zeros(n, dtype=np.float64)
+        v_cache: list[dict[int, float]] = [{nb: 0.0 for nb in c} for c in self._cache]
+        chan: list[tuple[int, int, int, int, float, float, float]] = []
+        seq = 0
+        tick = 0
+
+        def run_phase(steps: int, g_end: np.ndarray) -> None:
+            nonlocal tick, seq
+            g_start = self.g.copy()
+            for k in range(1, steps + 1):
+                tick += 1
+                while chan and chan[0][0] <= tick:
+                    _, _, src, dst, u_s, v_s, g_s = heapq.heappop(chan)
+                    self._cache[dst][src] = (u_s, g_s)
+                    v_cache[dst][src] = v_s
+                frac = k / max(1, steps)
+                for idx in self.rng.permutation(n):
+                    i = int(idx)
+                    fu, fv = 0.0, 0.0
+                    for nb, c0 in self._c0_adj[i]:
+                        u_nb, g_nb = self._cache[i][nb]
+                        v_nb = v_cache[i][nb]
+                        cij = c0 / math.sqrt(self.g[i] * g_nb)
+                        fu += cij * (self.u[i] - u_nb)
+                        fv += cij * (v[i] - v_nb)
+                    g_new = float(g_start[i] + frac * (g_end[i] - g_start[i]))
+                    m_old = self.m0[i] * self.g[i]
+                    m_new = self.m0[i] * g_new
+                    ru = (
+                        kinetics.a * self.u[i]
+                        + kinetics.kappa * (self.u[i] ** 2)
+                        - kinetics.s * (self.u[i] ** 3)
+                        - kinetics.b * v[i]
+                    )
+                    rv = kinetics.c * (self.u[i] - v[i])
+                    self.u[i] = (m_old * self.u[i] + self.dt * (-self.passband.du * fu + m_old * ru)) / m_new
+                    v[i] = (m_old * v[i] + self.dt * (-self.passband.dv * fv + m_old * rv)) / m_new
+                    self.g[i] = g_new
+                    for nb, _ in self._c0_adj[i]:
+                        if self.rng.random() >= self.drop_prob:
+                            seq += 1
+                            delay = int(self.rng.integers(1, self.max_delay + 1))
+                            heapq.heappush(
+                                chan, (tick + delay, seq, i, nb, float(self.u[i]), float(v[i]), g_new)
+                            )
+
+        run_phase(n_eq, np.ones(n, dtype=np.float64))
+        run_phase(n_grow, g_target)
+        run_phase(n_rel, g_target)
+        return self.u.copy(), v, self.g.copy()
+
     def run_pure_diffusion_drift(self, num_ticks: int, g_target: np.ndarray) -> float:
         n = self.graph.n
         g_start = self.g.copy()
@@ -492,22 +558,32 @@ def evaluate_async_morphogenesis(
     swarm = AsyncFluxLedgerSwarm(
         graph, config=cfg, drop_prob=drop_prob, dup_prob=0.10, max_delay=max_delay, seed=seed
     )
-    # Equilibrate asynchronously at g=1, then grow asynchronously to g_target
+    # Equilibrate asynchronously at g=1, then grow asynchronously to g_target (NO forced quiesce flush!)
     n_eq = max(60, int(round(55.0 / swarm.dt)))
     n_grow = max(80, int(round(75.0 / swarm.dt)))
     n_rel = max(40, int(round(45.0 / swarm.dt)))
     swarm.run_async_ticks(n_eq, np.ones(graph.n), pure_diffusion=False, quiesce_flush=False)
     swarm.run_async_ticks(n_grow, g_target, pure_diffusion=False, quiesce_flush=False)
-    net_stats = swarm.run_async_ticks(n_rel, g_target, pure_diffusion=False, quiesce_flush=True)
+    net_stats = swarm.run_async_ticks(n_rel, g_target, pure_diffusion=False, quiesce_flush=False)
 
     u_async, v_async, g_async = swarm.get_arrays()
-    # Reuse GDMO peak extraction & territory recruitment on the converged async fields
-    eng = PomacanthusGDMO(graph, config=cfg, kinetics=swarm.kinetics, passband=swarm.passband)
-    eng.u = u_async
-    eng.v = v_async
-    eng.g = g_async
-    peaks = eng.extract_peaks()
-    owner, territories = eng.partition_territories(peaks)
+    # Evaluate territory allocation on live non-flushed async fields via decentralized 1-hop actors
+    from pomacanthus.engine import DecentralizedActorSwarm
+
+    dec = DecentralizedActorSwarm(
+        graph, passband=swarm.passband, kinetics=swarm.kinetics, dt=swarm.dt, config=cfg
+    )
+    for i, act in enumerate(dec.actors):
+        act.u = float(u_async[i])
+        act.v = float(v_async[i])
+        act.g = float(g_async[i])
+    dec.recruit_territories_1hop()
+    _, _, _, owner = dec.get_arrays()
+    peaks = sorted(a.node_idx for a in dec.actors if a.is_peak)
+    territories: dict[int, list[int]] = {p: [] for p in peaks}
+    for i, o in enumerate(owner):
+        if int(o) in territories:
+            territories[int(o)].append(i)
 
     gm = graph.masses * g_target
     loads = [float(np.sum(gm[mems])) for mems in territories.values() if mems]
@@ -515,6 +591,20 @@ def evaluate_async_morphogenesis(
     cut = compute_edge_cut_ratio(graph, owner)
     conn = compute_connected_territory_pct(graph, owner)
     hot_ag = len(set(int(owner[i]) for i in hotspot if owner[i] >= 0))
+
+    # Full reactive baseline on NaiveAsyncPDESwarm under identical drop_prob/delay
+    naive_rx = NaiveAsyncPDESwarm(
+        graph, passband=swarm.passband, dt=swarm.dt, drop_prob=drop_prob, max_delay=max_delay, seed=seed
+    )
+    u_nv, v_nv, g_nv = naive_rx.run_reactive_morphogenesis(n_eq, n_grow, n_rel, g_target, swarm.kinetics)
+    eng_nv = PomacanthusGDMO(graph, config=cfg, kinetics=swarm.kinetics, passband=swarm.passband)
+    eng_nv.u, eng_nv.v, eng_nv.g = u_nv, v_nv, g_nv
+    peaks_nv = eng_nv.extract_peaks()
+    owner_nv, terr_nv = eng_nv.partition_territories(peaks_nv)
+    loads_nv = [float(np.sum(gm[mems])) for mems in terr_nv.values() if mems]
+    ov_nv = max(loads_nv) / max(lambda0, 1.0) if loads_nv else 0.0
+    cut_nv = compute_edge_cut_ratio(graph, owner_nv)
+    conn_nv = compute_connected_territory_pct(graph, owner_nv)
 
     # Pure-diffusion conservation test (FluxLedger vs NaiveAsync) under identical drop/delay regime
     swarm_cons = AsyncFluxLedgerSwarm(
@@ -545,6 +635,10 @@ def evaluate_async_morphogenesis(
         "async_edge_cut_ratio": round(cut, 4),
         "async_connected_pct": round(conn, 2),
         "async_hotspot_agents": hot_ag,
+        "naive_reactive_agents": len(peaks_nv),
+        "naive_reactive_peak_overload": round(ov_nv, 4),
+        "naive_reactive_edge_cut_ratio": round(cut_nv, 4),
+        "naive_reactive_connected_pct": round(conn_nv, 2),
         "flux_ledger_max_inflight_rel_err": cons_res["max_instantaneous_rel_error"],
         "flux_ledger_post_quiesce_rel_err": cons_res["final_vertex_rel_error"],
         "naive_async_mass_drift": round(naive_drift, 6),

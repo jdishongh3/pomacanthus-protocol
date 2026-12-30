@@ -28,6 +28,10 @@ class MitosisResult:
     hotspot_nodes: set[int]
     parent_map: list[int]  # new_idx -> original_idx
     divisions_performed: int
+    u_inherited: np.ndarray | None = None
+    v_inherited: np.ndarray | None = None
+    g_current: np.ndarray | None = None
+    owner_inherited: np.ndarray | None = None
 
 
 def apply_conservative_mitosis(
@@ -37,21 +41,33 @@ def apply_conservative_mitosis(
     hotspot_nodes: set[int],
     mitosis_threshold: float = 0.85,
     max_rounds: int = 3,
+    u_field: np.ndarray | None = None,
+    v_field: np.ndarray | None = None,
+    g_current: np.ndarray | None = None,
+    owner_field: np.ndarray | None = None,
 ) -> MitosisResult:
-    """Subdivide atomic nodes whose grown mass m_i * g_i exceeds mitosis_threshold * lambda0.
+    """Subdivide atomic nodes whose current volume m_i * g_check_i exceeds mitosis_threshold * lambda0.
 
-    Each divided vertex splits into two coupled daughter vertices connected by a strong
-    intra-cell edge (weight 2.0) and partitions external edges symmetrically across the two
-    daughters while conserving exact total mass sum(m_i * g_i) identically.
+    Supports both static subdivision and TRUE ONLINE DYNAMIC MITOSIS: when `(u_field, v_field,
+    g_current)` are provided (after equilibration, mid-growth), division triggers strictly on
+    `m_i * g_current[i]` (zero clairvoyance of future `g_target`) and daughters inherit
+    `(u_i, v_i, g_i)` directly, conserving extensive morphogen mass
+    `(m_a g_i) u_i + (m_b g_i) u_i === (m_i g_i) u_i` identically (Theorem 6.3).
     """
     cur_graph = graph
-    cur_g = np.asarray(g_target, dtype=np.float64).copy()
+    cur_g_t = np.asarray(g_target, dtype=np.float64).copy()
+    cur_g_now = (
+        cur_g_t.copy() if g_current is None else np.asarray(g_current, dtype=np.float64).copy()
+    )
+    cur_u = None if u_field is None else np.asarray(u_field, dtype=np.float64).copy()
+    cur_v = None if v_field is None else np.asarray(v_field, dtype=np.float64).copy()
+    cur_own = None if owner_field is None else np.asarray(owner_field, dtype=np.int32).copy()
     cur_hot = set(hotspot_nodes)
     cur_parent = list(range(graph.n))
     total_divisions = 0
 
     for _ in range(max_rounds):
-        grown = cur_graph.masses * cur_g
+        grown = cur_graph.masses * cur_g_now
         to_split = [i for i in range(cur_graph.n) if grown[i] > mitosis_threshold * lambda0]
         if not to_split:
             break
@@ -60,7 +76,11 @@ def apply_conservative_mitosis(
         new_ids: list[str] = []
         new_masses: list[float] = []
         new_mods: list[str] = []
-        new_g: list[float] = []
+        new_g_t: list[float] = []
+        new_g_now: list[float] = []
+        new_u: list[float] = []
+        new_v: list[float] = []
+        new_own: list[int] = []
         new_hot: set[int] = set()
         new_parent: list[int] = []
         old_to_new: dict[int, list[int]] = {}
@@ -74,7 +94,14 @@ def apply_conservative_mitosis(
                 new_ids.extend([f"{cur_graph.node_ids[i]}:m0", f"{cur_graph.node_ids[i]}:m1"])
                 new_masses.extend([half_m, half_m])
                 new_mods.extend([cur_graph.module_labels[i], cur_graph.module_labels[i]])
-                new_g.extend([float(cur_g[i]), float(cur_g[i])])
+                new_g_t.extend([float(cur_g_t[i]), float(cur_g_t[i])])
+                new_g_now.extend([float(cur_g_now[i]), float(cur_g_now[i])])
+                if cur_u is not None:
+                    new_u.extend([float(cur_u[i]), float(cur_u[i])])
+                if cur_v is not None:
+                    new_v.extend([float(cur_v[i]), float(cur_v[i])])
+                if cur_own is not None:
+                    new_own.extend([int(cur_own[i]), int(cur_own[i])])
                 new_parent.extend([cur_parent[i], cur_parent[i]])
                 old_to_new[i] = [idx_a, idx_b]
                 if i in cur_hot:
@@ -85,7 +112,14 @@ def apply_conservative_mitosis(
                 new_ids.append(cur_graph.node_ids[i])
                 new_masses.append(float(cur_graph.masses[i]))
                 new_mods.append(cur_graph.module_labels[i])
-                new_g.append(float(cur_g[i]))
+                new_g_t.append(float(cur_g_t[i]))
+                new_g_now.append(float(cur_g_now[i]))
+                if cur_u is not None:
+                    new_u.append(float(cur_u[i]))
+                if cur_v is not None:
+                    new_v.append(float(cur_v[i]))
+                if cur_own is not None:
+                    new_own.append(int(cur_own[i]))
                 new_parent.append(cur_parent[i])
                 old_to_new[i] = [idx_n]
                 if i in cur_hot:
@@ -99,12 +133,10 @@ def apply_conservative_mitosis(
             a, b = (u, v) if u < v else (v, u)
             edge_map[(a, b)] = max(edge_map.get((a, b), 0.0), w)
 
-        # Intra-cell mitosis bond between daughter cells
         for i in to_split:
             ia, ib = old_to_new[i]
             add_e(ia, ib, 2.0)
 
-        # Distribute incident edges cleanly across daughter cells
         coo = cur_graph.weights.tocoo()
         for u, v, w in zip(coo.row, coo.col, coo.data):
             u_i, v_i = int(u), int(v)
@@ -115,14 +147,12 @@ def apply_conservative_mitosis(
             if len(us) == 1 and len(vs) == 1:
                 add_e(us[0], vs[0], float(w))
             elif len(us) == 2 and len(vs) == 1:
-                # Attach edge to alternating daughter (preserves chain continuity when possible)
                 pick = us[0] if v_i < u_i else us[1]
                 add_e(pick, vs[0], float(w))
             elif len(us) == 1 and len(vs) == 2:
                 pick = vs[0] if u_i < v_i else vs[1]
                 add_e(us[0], pick, float(w))
             else:
-                # Both split: connect facing ends (u_b -- v_a) to preserve 1D/modular chain geometry
                 add_e(us[1], vs[0], float(w))
 
         n_new = len(new_ids)
@@ -140,14 +170,25 @@ def apply_conservative_mitosis(
             module_labels=new_mods,
             metadata=dict(graph.metadata),
         )
-        cur_g = np.asarray(new_g, dtype=np.float64)
+        cur_g_t = np.asarray(new_g_t, dtype=np.float64)
+        cur_g_now = np.asarray(new_g_now, dtype=np.float64)
+        if cur_u is not None:
+            cur_u = np.asarray(new_u, dtype=np.float64)
+        if cur_v is not None:
+            cur_v = np.asarray(new_v, dtype=np.float64)
+        if cur_own is not None:
+            cur_own = np.asarray(new_own, dtype=np.int32)
         cur_hot = new_hot
         cur_parent = new_parent
 
     return MitosisResult(
         graph=cur_graph,
-        g_target=cur_g,
+        g_target=cur_g_t,
         hotspot_nodes=cur_hot,
         parent_map=cur_parent,
         divisions_performed=total_divisions,
+        u_inherited=cur_u,
+        v_inherited=cur_v,
+        g_current=cur_g_now,
+        owner_inherited=cur_own,
     )

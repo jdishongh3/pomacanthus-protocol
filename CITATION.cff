@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use POMACANTHUS (GDMO), its formal proofs, or benchmarks in your research, please cite this work."
+type: software
+title: "POMACANTHUS: Growing-Domain Morphogenetic Orchestration for Decentralized Multi-Agent Systems"
+version: 0.2.0
+date-released: "2026-12-29"
+license: Apache-2.0
+authors:
+  - family-names: Dishongh
+    given-names: Jacob
+    email: jwdishongh@gmail.com
+    affiliation: "Independent Researcher"
+repository-code: "https://github.com/jdishongh3/pomacanthus-protocol"
+url: "https://github.com/jdishongh3/pomacanthus-protocol"
+keywords:
+  - multi-agent systems
+  - distributed orchestration
+  - reaction-diffusion
+  - Turing patterns
+  - growing domains
+  - Riemannian graph Laplacian
+  - CRDT
+  - formal verification
+  - Lean 4
+  - Z3
+abstract: >-
+  POMACANTHUS introduces Growing-Domain Morphogenetic Orchestration (GDMO), a
+  decentralized multi-agent territory allocation protocol built on a
+  hub-debiased, harmonic-interface Riemannian Graph Laplace-Beltrami operator
+  coupled to asymmetric cubic FitzHugh-Nagumo kinetics, pairwise cumulative
+  flux-ledger CRDTs, and conservative topological cell mitosis, backed by
+  machine-checked Lean 4, Z3 nlsat, and SymPy algebraic/real-arithmetic proofs.
+preferred-citation:
+  type: article
+  title: "POMACANTHUS: Growing-Domain Morphogenetic Orchestration for Decentralized Multi-Agent Systems"
+  authors:
+    - family-names: Dishongh
+      given-names: Jacob
+      email: jwdishongh@gmail.com
+      affiliation: "Independent Researcher"
+  year: 2026
+  month: 12
+  notes: "Preprint manuscript (CC BY 4.0); accompanying code and formal proof artifacts under Apache-2.0."

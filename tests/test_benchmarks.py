@@ -8,6 +8,7 @@ import pytest
 from pomacanthus.baselines import (
     run_centralized_resharder,
     run_heuristic_v01_angelfish,
+    run_incremental_local_resplitter,
     run_static_domain_rd,
     run_static_spectral,
     run_work_stealing,
@@ -45,10 +46,11 @@ def test_all_six_protocols_run_cleanly_on_sbm() -> None:
     assert m_gdmo.connected_territory_pct == pytest.approx(100.0)
     assert m_gdmo.peak_overload_ratio < 3.5
 
-    # All 5 baselines
+    # All 6 baselines
     runs = [
         run_static_spectral(graph, g_target, lambda0),
         run_centralized_resharder(graph, g_target, lambda0),
+        run_incremental_local_resplitter(graph, g_target, lambda0),
         run_work_stealing(graph, g_target, lambda0),
         run_static_domain_rd(graph, g_target, lambda0, config=cfg),
         run_heuristic_v01_angelfish(graph, g_target, lambda0),

@@ -1,3 +1,4 @@
+\pdfoutput=1
 \documentclass[10pt,twocolumn]{article}
 
 \usepackage[margin=0.72in,columnsep=0.26in]{geometry}
@@ -22,19 +23,26 @@
 }
 
 \newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
 \newtheorem{definition}{Definition}
-\newtheorem{corollary}{Corollary}
 \newtheorem{remark}{Remark}
 
 \newcommand{\R}{\mathbb{R}}
-\newcommand{\Lg}{\mathcal{L}_{g(t)}}
 \newcommand{\Dg}{\Delta_{g(t)}}
+
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\dbltopfraction}{0.90}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.80}
+\renewcommand{\dblfloatpagefraction}{0.80}
 
 \title{\textbf{POMACANTHUS: Growing-Domain Morphogenetic Orchestration\\for Decentralized Multi-Agent Systems}}
 
 \author{
   \textbf{Jacob Dishongh}\\
-  \small\texttt{pomacanthus-protocol v0.2} \quad $\cdot$ \quad Reproducible Artifact, Formal Proofs \& Interactive Simulator
+  Independent Researcher\\
+  \small\texttt{jwdishongh@gmail.com}\\[3pt]
+  \footnotesize\texttt{pomacanthus-protocol v0.2} \;$\cdot$\; Code: Apache-2.0 \;$\cdot$\; Paper: CC BY 4.0
 }
 \date{December 2026}
 
@@ -42,59 +50,61 @@
 \maketitle
 
 \begin{abstract}
-Large-scale multi-agent AI systems face a fundamental orchestration trilemma when operating over coupled computational graphs (software repositories, microservice meshes, or proof DAGs). \emph{Static partitioning} preserves structural locality at initialization but suffers catastrophic load overload when hidden complexity hotspots emerge mid-execution. \emph{Centralized coordinators} rebalance load globally but incur an $O(N)$ coordination bottleneck, a single point of failure (SPOF), and severe context churn across unchanged regions. \emph{Structure-blind work-stealing} balances load dynamically but shatters territory connectedness, multiplying cross-agent edge cuts and merge conflicts.
+Dynamic multi-agent AI workloads over coupled computational graphs (software repositories, microservice meshes, or proof DAGs) expose a sharp systems trade-off among load balance, structural locality, context stability, and decentralized fault tolerance. Static partitioning preserves locality and incurs zero clean-region churn but overloads when complexity hotspots emerge mid-run; global centralized re-sharding rebalances load but concentrates state in a single coordinator and churns untouched regions; structure-blind work-stealing balances load dynamically but shatters subgraph connectedness and multiplies cross-agent edge cuts.
 
-Inspired by the growing-domain stripe morphogenesis of the marine emperor angelfish (\emph{Pomacanthus imperator}), we introduce \textbf{POMACANTHUS}, a strictly decentralized \textbf{Growing-Domain Morphogenetic Orchestration (GDMO)} protocol. We formulate a novel \emph{hub-debiased, harmonic-interface Riemannian Graph Laplace-Beltrami operator} $\Dg$ coupled to asymmetric cubic activator--inhibitor dynamics over an expanding local task metric $g_i(t) \ge 1$ and conservative topological cell mitosis. We prove six foundational theorems—independently machine-checked via \textbf{Lean~4.37.1} (zero \texttt{sorry}, zero custom axioms), \textbf{Z3~5.5.0} (\texttt{nlsat} complete nonlinear real arithmetic), and \textbf{SymPy~1.14}—establishing: (1)~self-adjointness, unit-invariance, a universal graph-independent spectral ceiling $\mu_{\max}(t) \le 4$ even under $10^6\times$ vertex mass skew, Courant--Fischer monotone spectral compression, and exact discrete Reynolds transport conservation; (2)~a closed-form spectral Turing passband calibrated via scale-invariant $O(s_0)$-local Dirichlet balls; (3)~growth-induced local mode-doubling bifurcations (spontaneous agent forking); (4)~a positively invariant absorbing box without artificial clamping; (5)~strictly 1-hop decentralized execution guaranteeing $100\%$ connected territories and autonomous crash self-healing; and (6)~exact asynchronous conservation under arbitrary network latency, message reordering, duplicates, and up to $45\%$ packet loss via pairwise cumulative flux-ledger CRDTs. Across six reproducible experiments—spanning multi-topology stress tests, $40\%$ mid-flight crashes, $45\%$ async packet loss, conservative cell mitosis, scaling to a real $3{,}200$-node Python monorepo, and live end-to-end LLM multi-agent code review—GDMO achieves $100\%$ connected territories, $1.52 \times 10^{-16}$ async conservation error, $1.02\text{--}1.40\times$ modular/tree overload, $561\times$ lower mean coordination overhead on a $3{,}200$-node repository, and verified autonomous patch generation.
+Drawing on the growing-domain stripe morphogenesis of the marine emperor angelfish (\emph{Pomacanthus imperator}), we introduce \textbf{POMACANTHUS}, a decentralized \textbf{Growing-Domain Morphogenetic Orchestration (GDMO)} protocol. We formulate a \emph{hub-debiased, harmonic-interface Riemannian Graph Laplace--Beltrami operator} $\Dg$ coupled to asymmetric cubic FitzHugh--Nagumo kinetics over an expanding local task metric $g_i(t) \ge 1$ and conservative topological cell mitosis. We establish five theorems and one quasi-static bifurcation proposition—whose discrete algebraic cores and real-valued scalar/per-edge inequalities are machine-checked across \textbf{Lean~4.37.1} (11 zero-\texttt{sorry} theorems over $\mathbb{Z}$ and rank trees), \textbf{Z3~5.5.0} (11 \texttt{nlsat} \texttt{UNSAT} proofs over $\R_{>0}$), and \textbf{SymPy~1.14}—proving: (1)~self-adjointness, unit-invariance, a \emph{sharp} graph-independent universal spectral ceiling $\mu_{\max}(t) \le 2/g_{\min}(t)^2 \le 2$ (attained with equality on $K_2$ for arbitrary mass skew), Courant--Fischer monotone spectral compression, and exact discrete Reynolds transport conservation; (2)~a closed-form Turing passband $[\mu_-, \mu_+]$ and strict global growth-rate peak $\mu^*$ calibrated via local Dirichlet balls; (3)~quasi-static Dirichlet second-harmonic mode-entry criteria ($g_B^{-2}$ under closed-neighborhood growth and $g_B^{-3/2}$ under strictly localized growth); (4)~a positively invariant box $[-U_{\max}, U_{\max}]^{2n}$ with an exact graph-independent discrete explicit-Euler invariance step bound; (5)~1-hop PDE rounds and lexicographic Bellman--Ford territory recruitment guaranteeing $100\%$ connected territories at quiescence; and (6)~exact asynchronous diffusive mass conservation under arbitrary latency, reordering, duplicates, and transient packet loss via sequence-guarded pairwise cumulative flux-ledger CRDTs. Across six reproducible experiments (including an incremental local re-splitter baseline, crash recovery vs.\ work-stealing, $45\%$ packet-loss async networks, online dynamic cell mitosis, and a $3{,}200$-node Python monorepo) plus a zero-dependency LLM integration case study, GDMO occupies a strong Pareto niche on modular and hierarchical graphs—delivering $100\%$ connected territories, $2.8\text{--}3.7\times$ lower edge cuts than work-stealing, $5.5\text{--}13.5\times$ lower clean-region churn than global re-sharding, and $1.52 \times 10^{-16}$ async diffusive conservation error—while transparently characterizing hub-dominated and coarse-atomic operating limits.
 \end{abstract}
 
 \section{Introduction}
 \label{sec:intro}
 
-As autonomous AI agents scale from single-file assistants to large concurrent swarms refactoring monorepos, auditing distributed services, or exploring theorem dependency graphs, the central systems bottleneck shifts from per-agent reasoning to \emph{dynamic territory orchestration}. Every node $i \in V$ of a computational task graph $G = (V, E, w, m)$ carries an initial cognitive mass $m_i > 0$ (e.g., weighted lines of code, token footprint, or proof complexity) and weighted coupling edges $w_{ij} > 0$ reflecting semantic dependencies (imports, shared state, or call relations). Crucially, true workload is only \emph{discovered dynamically}: once an agent inspects a security-critical module or encounters cascading test failures, that region's effective cognitive volume expands by a local stretch factor $g_i(t) \ge 1$.
+As autonomous AI agents scale from single-file assistants to concurrent swarms refactoring repositories, auditing distributed services, or exploring proof dependency graphs, the central systems challenge shifts from per-agent reasoning to \emph{dynamic territory allocation}. Every vertex $i \in V$ of a computational task graph $G = (V, E, w, m)$ carries an initial cognitive mass $m_i > 0$ (e.g., weighted lines of code or token footprint) and weighted coupling edges $w_{ij} > 0$ reflecting semantic dependencies (imports, call relations, or shared state). Because true workload is discovered online during inspection, a hotspot region's effective cognitive volume expands dynamically by a local stretch factor $g_i(t) \ge 1$.
 
-Existing orchestration paradigms fail at least one axis of the resulting \textbf{orchestration trilemma}:
+Conventional orchestration designs each surrender at least one structural property:
 \begin{enumerate}
-  \item \textbf{Static Sharding (the ``Mammalian Coat Problem''):} Like embryonic coat patterns frozen before growth, static $K$-way spectral or hash partitions preserve initial locality and incur zero clean-region churn, but collapse into $2.7\text{--}4.0\times$ agent context overloads whenever hotspots erupt mid-run and cannot recover from agent crashes.
-  \item \textbf{Centralized Supervisors (the ``Middle-Manager Tax''):} Global orchestrators (e.g., supervisor-worker LLM graphs or global spectral re-sharders) maintain balanced load, but concentrate $O(N)$ state in a single coordinator (creating both a scalability wall and an SPOF) and trigger $34\text{--}57\%$ unnecessary context churn on completely untouched modules when globally re-partitioning.
-  \item \textbf{Structure-Blind Work-Stealing:} Classic Cilk/Ray-style dynamic work-stealing achieves near-ideal load balance ($\approx 1.1\times$), but steals tasks across semantic boundaries, driving cross-agent edge cuts to $48\text{--}69\%$ and fracturing territory connectedness down to $3\text{--}24\%$—directly inducing merge conflicts and broken cross-module invariants.
+  \item \textbf{Static Sharding:} Frozen $K$-way spectral or hash partitions preserve initial locality with zero runtime clean-region churn, but experience $1.85\text{--}3.96\times$ peak overloads when hotspots emerge and cannot recover autonomously from agent crashes.
+  \item \textbf{Centralized Global Re-Sharding:} An omniscient supervisor maintains balanced load, but introduces an $O(N)$ state/fan-in bottleneck, a single point of failure (SPOF) absent consensus replication, and $34\text{--}57\%$ context churn across untouched regions. Even an \emph{incremental local re-splitter} that splits only overloaded territories still requires centralized coordination and inherits spectral boundary cuts.
+  \item \textbf{Structure-Blind Work-Stealing:} Decentralized Cilk/Ray-style work-stealing achieves near-ideal load balance ($\approx 1.1\times$) and worker fault tolerance without an SPOF, but steals across semantic edges, driving edge cuts to $48\text{--}69\%$ and collapsing territory connectedness to $3\text{--}24\%$.
 \end{enumerate}
 
-Nature solved this exact distributed control problem over 50 million years ago. Unlike mammals whose coat patterns are fixed in embryogenesis, the juvenile-to-adult skin of the marine emperor angelfish (\emph{Pomacanthus imperator}) continuously remodels its stripes as the animal grows: maintaining constant characteristic stripe wavelength $\lambda_0$ by gliding topological Y-junction defects to rebalance territories and spontaneously splitting/intercalating new stripes whenever local domain growth stretches a region beyond its critical wavelength \cite{kondo1995,crampin1999}.
+Biological pattern formation on growing tissues provides a principled distributed alternative. Unlike static embryonic coat markings, the juvenile-to-adult skin of the marine emperor angelfish (\emph{Pomacanthus imperator}) continuously remodels its stripes as the domain expands: regulating characteristic stripe spacing $\lambda_0$ by gliding topological Y-junction defects and intercalating new stripes wherever local growth stretches a region past its critical wavelength \cite{kondo1995,crampin1999,murray2003}.
 
-We translate this biological principle into \textbf{POMACANTHUS (GDMO)}, a mathematically rigorous, strictly decentralized multi-agent orchestration protocol. Rather than treating reaction--diffusion as a loose metaphor or pasting heuristic splitting rules onto static Laplacians, we make four primary contributions:
+We translate this mechanism into \textbf{POMACANTHUS (GDMO)}, a mathematically grounded decentralized orchestration protocol, with five primary contributions:
 \begin{itemize}
-  \item \textbf{Riemannian Growing-Domain Graph Operator (Sec.~\ref{sec:theory}):} A hub-debiased, harmonic-interface Laplace--Beltrami operator $\Dg$ with a proved universal spectral ceiling $\mu_{\max}(t) \le 4$, exact machine-precision Reynolds conservation, and Courant--Fischer monotone spectral compression (Theorem~\ref{thm:operator}).
-  \item \textbf{Exact Spectral Passband \& $O(s_0)$-Local Calibration:} Closed-form Turing dispersion bounds $[\mu_-, \mu_+]$ and $\mu^*$ (Theorem~\ref{thm:passband}), local-ball calibration completely independent of global graph size $N$, analytical splitting thresholds $g_{\mathrm{split}}(B)$ (Theorem~\ref{thm:fork}), and a proved positively invariant absorbing box (Theorem~\ref{thm:box}).
-  \item \textbf{Strictly 1-Hop Decentralized Protocol \& Self-Healing (Sec.~\ref{sec:protocol}):} An autonomous node-actor protocol requiring $O(\deg(i))$ local messages per round—bit-equivalent ($<10^{-12}$) to the vectorized solver—that guarantees $100\%$ connected agent territories and autonomously heals $25\text{--}40\%$ mid-flight agent crashes (Theorem~\ref{thm:decentralized}).
-  \item \textbf{Comprehensive Reproducible Evaluation (Sec.~\ref{sec:eval}):} Five experiments comparing GDMO against five strong baselines across four synthetic topology families, crash injection, scaling to $N=1{,}600$, and four real Python repositories (read-only), alongside an honest analysis of finite-size hub limitations (Sec.~\ref{sec:limits}).
+  \item \textbf{Riemannian Growing-Domain Graph Operator (Sec.~\ref{sec:theory}):} A hub-debiased, harmonic-interface Laplace--Beltrami operator $\Dg$ with a \emph{sharp} universal spectral ceiling $\mu_{\max}(t) \le 2/g_{\min}(t)^2 \le 2$, Courant--Fischer monotone compression, and exact discrete Reynolds transport conservation (Theorem~\ref{thm:operator}).
+  \item \textbf{Exact Turing Passband, Mode-Entry \& Discrete Invariance:} Closed-form dispersion bounds $[\mu_-, \mu_+]$ and strict global maximizer $\mu^*$ (Theorem~\ref{thm:passband}), quasi-static Dirichlet mode-entry criteria distinguishing closed-neighborhood ($g_B^{-2}$) and localized boundary ($g_B^{-3/2}$) growth (Proposition~\ref{prop:fork}), and a positively invariant box with a proved graph-independent discrete explicit-Euler step bound (Theorem~\ref{thm:box}).
+  \item \textbf{Decentralized Protocol, Async Flux-Ledger CRDT \& Online Mitosis (Sec.~\ref{sec:protocol}):} 1-hop PDE rounds, bounded-radius lateral inhibition, lexicographic Bellman--Ford recruitment guaranteeing $100\%$ connected territories at quiescence (Theorem~\ref{thm:decentralized}), and barrier-free diffusive mass conservation under packet drops/reordering/duplicates paired with conservative online cell mitosis (Theorem~\ref{thm:async}).
+  \item \textbf{Transparent Multi-Engine Formal Verification (Sec.~\ref{sec:formal}):} Machine-checked algebraic and real-arithmetic core proofs across Lean~4.37.1 (11 zero-\texttt{sorry} theorems), Z3~5.5.0 (\texttt{nlsat}, 11 \texttt{UNSAT} proofs), and SymPy~1.14, with explicit scope boundaries.
+  \item \textbf{Six Reproducible Experiments \& Integration Case Study (Sec.~\ref{sec:eval}):} Benchmarks against six baselines (including an incremental local re-splitter and crash-recovering work-stealing) across synthetic topologies, $40\%$ crash injection, scaling to $N=1{,}600$, four read-only Python repositories, $45\%$ packet-loss async networks, online dynamic mitosis, a $3{,}200$-node monorepo, and a pure-stdlib LLM plugin case study, plus an explicit operating-envelope and limitations analysis (Sec.~\ref{sec:limits}).
 \end{itemize}
 
 \section{Related Work}
 \label{sec:related}
 
-\textbf{Reaction--Diffusion Morphogenesis.} Turing \cite{turing1952} showed that differential diffusion ($D_v \gg D_u$) destabilizes a homogeneous steady state into periodic spatial patterns. Kondo and Asai \cite{kondo1995} demonstrated that \emph{Pomacanthus imperator} skin stripes evolve dynamically during body growth via Y-junction glides and stripe intercalation. Crampin, Gaffney, and Maini \cite{crampin1999} derived the continuous growing-domain PDE with exact dilution $-\frac{\dot{g}}{g}u$ and established robust frequency-doubling sequences on 1D/2D manifolds.
+\textbf{Reaction--Diffusion Morphogenesis.} Turing \cite{turing1952} showed that differential diffusion ($D_v \gg D_u$) destabilizes a homogeneous equilibrium into spatial patterns; Murray \cite{murray2003} provides a comprehensive treatment of biological pattern formation. Kondo and Asai \cite{kondo1995} demonstrated that \emph{Pomacanthus imperator} skin stripes dynamically glide and intercalate during organism growth. Crampin, Gaffney, and Maini \cite{crampin1999} derived the continuous growing-domain PDE with exact dilution $-\frac{\dot{g}}{g}u$ and analyzed frequency-doubling sequences on 1D/2D manifolds, carefully distinguishing linear mode-compression predictions from full nonlinear bifurcation.
 
-\textbf{Turing Patterns on Networks and Robot Swarms.} Nakao and Mikhailov \cite{nakao2010} generalized activator--inhibitor Turing instabilities to \emph{static} complex networks via the graph Laplacian, observing degree-dependent node differentiation and hub localization. Slavkov et al.\ \cite{slavkov2018} realized decentralized Turing morphogenesis in a 300-kilobot physical robot swarm on 2D spatial proximity graphs, demonstrating self-healing shape formation. However, neither static complex networks \cite{nakao2010} nor 2D geometric proximity swarms \cite{slavkov2018} address \emph{heterogeneous online metric growth $g_i(t)$ over irregular weighted task/dependency graphs} with extreme vertex mass skew and hub short-circuiting.
+\textbf{Turing Patterns on Networks and Robot Swarms.} Nakao and Mikhailov \cite{nakao2010} extended activator--inhibitor Turing instabilities to \emph{static} complex networks via the graph Laplacian. Slavkov et al.\ \cite{slavkov2018} implemented decentralized Turing morphogenesis in a 300-kilobot swarm on 2D geometric proximity graphs with self-healing shape formation. Neither static complex networks \cite{nakao2010} nor 2D proximity swarms \cite{slavkov2018} address \emph{heterogeneous online metric growth $g_i(t)$ over irregular weighted task graphs} with extreme vertex mass skew and hub short-circuiting.
 
-\textbf{Distributed Partitioning and Multi-Agent Orchestration.} Spectral graph partitioning \cite{chung1997} and multilevel $K$-way tools (METIS \cite{karypis1998}) produce strong static cuts but rely on centralized global state. Randomized work-stealing \cite{blumofe1999} achieves optimal throughput for independent tasks without preserving graph locality. Modern LLM orchestrators rely primarily on static DAGs or centralized supervisor routers. Our prior prototype (\texttt{angelfish-swarm} v0.1) used a non-conservative normalized Laplacian with centralized Dijkstra penalties and hardcoded split thresholds; Table~\ref{tab:positioning} summarizes how POMACANTHUS GDMO closes all remaining theoretical and systems gaps.
+\textbf{Distributed Partitioning, Async Consensus \& Orchestration.} Spectral graph partitioning \cite{chung1997} and multilevel $K$-way tools such as METIS \cite{karypis1998} produce strong static cuts via centralized global views. Randomized work-stealing \cite{blumofe1999} achieves strong dynamic load balance without graph locality. Asynchronous state propagation without global clocks draws on causal ordering principles \cite{lamport1978} and state-based CRDT convergence. Our prior prototype (\texttt{angelfish-swarm} v0.1) used a non-conservative normalized Laplacian with centralized Dijkstra penalties and hardcoded split thresholds. Table~\ref{tab:positioning} summarizes qualitative architectural properties across paradigms.
 
 \begin{table}[t]
 \centering
-\caption{Positioning of POMACANTHUS GDMO against prior orchestration and morphogenesis paradigms.}
+\caption{Architectural comparison of orchestration and morphogenesis paradigms (empirical trade-offs quantified in Sec.~\ref{sec:eval}).}
 \label{tab:positioning}
 \scriptsize
-\setlength{\tabcolsep}{3.5pt}
+\setlength{\tabcolsep}{3.2pt}
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{@{}lccccc@{}}
 \toprule
-\textbf{Paradigm} & \textbf{Decent.} & \textbf{Grow-$g_i$} & \textbf{100\% Conn.} & \textbf{Low Churn} & \textbf{Self-Heal} \\
+\textbf{Paradigm} & \textbf{Decent.} & \textbf{Grow-$g_i$} & \textbf{Conn.} & \textbf{Clean Churn} & \textbf{No SPOF} \\
 \midrule
-Static Spectral \cite{chung1997} & No & No & Partial & Yes & No \\
-Central Re-Sharder \cite{karypis1998} & No & Global & Partial & No & SPOF \\
-Work-Stealing \cite{blumofe1999} & Yes & Dynamic & No & Mod. & Yes \\
-Static Graph RD \cite{nakao2010} & Yes & No & Yes & Yes & Partial \\
-Angelfish v0.1 & No & Heur. & Yes & Yes & No \\
-\textbf{POMACANTHUS (Ours)} & \textbf{Yes} & \textbf{Exact} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} \\
+Static Spectral \cite{chung1997} & No & No & Partial & Zero & No \\
+Global Spectral Re-Shard & No & Global & Partial & High & No \\
+Incr.\ Local Re-Splitter & No & Local & Partial & Very Low & No \\
+Work-Stealing \cite{blumofe1999} & Yes & Dynamic & Fractured & Low--Mod. & Yes \\
+Static Graph RD \cite{nakao2010} & Yes & No & 100\% & Low & Yes \\
+Angelfish v0.1 & No & Heur. & 100\% & Zero--Low & No \\
+\textbf{POMACANTHUS (GDMO)} & \textbf{Yes} & \textbf{Exact} & \textbf{100\%} & \textbf{Low (Mod.)} & \textbf{Yes} \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -104,18 +114,16 @@ Angelfish v0.1 & No & Heur. & Yes & Yes & No \\
 
 \subsection{Riemannian Growing-Domain Graph Operator}
 
-Let $G = (V, E, w, m)$ be an undirected weighted computational task graph with $n = |V|$ vertices, symmetric edge affinities $w_{ij} = w_{ji} > 0$ for $\{i,j\} \in E$, weighted node degrees $d_i = \sum_{j \sim i} w_{ij}$, and strictly positive base cognitive masses $m_i > 0$. As agents explore the graph, discovered complexity expands each vertex's local metric stretch factor $g_i(t) \ge 1$ smoothly in time, yielding effective cognitive volume $M_i(t) = m_i g_i(t)$.
+Let $G = (V, E, w, m)$ be a simple undirected weighted task graph with $n = |V| \ge 1$ vertices (no self-loops), symmetric edge affinities $w_{ij} = w_{ji} > 0$ for $\{i,j\} \in E$, weighted degrees $d_i = \sum_{j \sim i} w_{ij}$, and strictly positive base cognitive masses $m_i > 0$. As agents inspect the graph, discovered complexity expands each vertex's local metric stretch factor $g_i(t) \ge 1$ smoothly in time from initial normalization $g_i(0) \equiv 1$, yielding effective cognitive volume $M_i(t) = m_i g_i(t)$.
 
-Naively using an unweighted normalized Laplacian ignores vertex mass skew ($m_{\max}/m_{\min} \sim 10^3$ in real codebases) and breaks conservation under heterogeneous $g_i(t)$, while naively dividing by $m_i$ causes stiffness explosion ($\mu_{\max} \to \infty$) on tiny files and allows high-degree hubs to short-circuit inhibitor diffusion across unrelated modules. We resolve all three issues simultaneously via a single metric-aware operator.
+An unweighted normalized Laplacian ignores vertex mass skew ($m_{\max}/m_{\min} \sim 10^3$ in real codebases) and breaks conservation under heterogeneous $g_i(t)$, while naively dividing by $m_i$ causes stiffness explosion ($\mu_{\max} \to \infty$) on tiny files and allows high-degree hubs to short-circuit inhibitor diffusion. We resolve all three simultaneously with a metric-aware symmetric conductance operator.
 
 \begin{definition}[Hub-Debiased Harmonic Laplace--Beltrami Operator]
-For any smooth metric field $g: V \times \R_{\ge 0} \to [1, \infty)$, define the symmetric edge conductance
+For any smooth metric field $g: V \times \R_{\ge 0} \to [1, \infty)$, define the symmetric edge conductance for $\{i,j\} \in E$ (and $c_{ij}(t) = 0$ if $\{i,j\} \notin E$):
 \begin{equation}
-\begin{split}
-  c_{ij}(t) \;=\; &\underbrace{\frac{w_{ij}}{\max(d_i, d_j)}}_{\text{hub-debiased}}
+  c_{ij}(t) \;=\; \underbrace{\frac{w_{ij}}{\max(d_i, d_j)}}_{\text{hub-debiased}}
   \cdot \underbrace{\frac{2 m_i m_j}{m_i + m_j}}_{\text{harmonic interface}}
   \cdot \underbrace{\frac{1}{\sqrt{g_i(t)\,g_j(t)}}}_{\text{metric stretch}},
-\end{split}
   \label{eq:conductance}
 \end{equation}
 the conductance Laplacian $(L_{c(t)} f)_i = \sum_{j \sim i} c_{ij}(t)(f_i - f_j)$, and the Riemannian Graph Laplace--Beltrami operator
@@ -125,74 +133,84 @@ the conductance Laplacian $(L_{c(t)} f)_i = \sum_{j \sim i} c_{ij}(t)(f_i - f_j)
 \end{equation}
 \end{definition}
 
-We couple $\Dg$ to asymmetric cubic FitzHugh--Nagumo activator--inhibitor kinetics ($0 < a < c < b$, $s > 0$, $\kappa \ge 0$):
+Note that any edge $\{i,j\} \in E$ satisfies $d_i \ge w_{ij} > 0$, so $\max(d_i, d_j) > 0$; isolated vertices ($d_i = 0$) have zero incident edges and contribute zero row/column entries to $L_{c(t)}$. We couple $\Dg$ to asymmetric cubic FitzHugh--Nagumo activator--inhibitor kinetics ($0 < a < c < b$, $s > 0$, $\kappa \ge 0$, $D_u, D_v > 0$):
 \begin{align}
   \frac{du_i}{dt} &= D_u (\Dg u)_i + a u_i + \kappa u_i^2 - s u_i^3 - b v_i \notag\\
   &\quad - \frac{\dot{g}_i}{g_i} u_i + S_i^{\mathrm{ext}}, \label{eq:pde_u} \\
   \frac{dv_i}{dt} &= D_v (\Dg v)_i + c(u_i - v_i) - \frac{\dot{g}_i}{g_i} v_i, \label{eq:pde_v}
 \end{align}
-where $u_i$ is local activator (attention/nucleation pressure), $v_i$ is fast-diffusing inhibitor ($D_v > D_u$), and $-\frac{\dot{g}_i}{g_i} u_i$ is exact metric growth dilution. Defining extensive morphogen quantities $U_i(t) = M_i(t) u_i(t)$ and $V_i(t) = M_i(t) v_i(t)$, Eqs.~\eqref{eq:pde_u}--\eqref{eq:pde_v} assume exact conservation form:
+where $u_i$ is local activator, $v_i$ is fast-diffusing inhibitor ($D_v > D_u$), and $-\frac{\dot{g}_i}{g_i} u_i$ is exact metric growth dilution. Defining extensive morphogen quantities $U_i(t) = M_i(t) u_i(t)$ and $V_i(t) = M_i(t) v_i(t)$, Eqs.~\eqref{eq:pde_u}--\eqref{eq:pde_v} assume exact conservation form:
 \begin{align}
   \frac{dU_i}{dt} &= -D_u (L_{c(t)} u)_i + M_i(t)\big(f(u_i, v_i) + S_i^{\mathrm{ext}}\big), \label{eq:ext_u} \\
   \frac{dV_i}{dt} &= -D_v (L_{c(t)} v)_i + M_i(t) h(u_i, v_i). \label{eq:ext_v}
 \end{align}
 
-\begin{theorem}[Spectral Structure, Universal Ceiling, Monotone Compression \& Exact Conservation]
+\begin{theorem}[Spectral Structure, Sharp Ceiling $\le 2$, Monotone Compression \& Exact Conservation]
 \label{thm:operator}
-For every weighted graph $G = (V, E, w, m)$ and smooth $g_i(t) \ge 1$:
+For every simple undirected weighted graph $G = (V, E, w, m)$ ($n \ge 1$) and smooth metric field $g_i(t) \ge 1$ with $g_i(0) \equiv 1$:
 \begin{enumerate}
-  \item \textbf{Self-adjointness \& Unit-Invariance:} $-\Dg$ is self-adjoint in $\langle x, y \rangle_{M(t)} = \sum_i M_i(t) x_i y_i$ with real spectrum $0 = \mu_0(t) \le \mu_1(t) \le \dots \le \mu_{n-1}(t)$, invariant under global rescalings $m \mapsto \alpha m$ and $w \mapsto \beta w$ ($\alpha, \beta > 0$).
-  \item \textbf{Universal Graph-Independent Spectral Ceiling:} Regardless of graph size $n$, hub degrees, or mass skew $\max_i m_i / \min_i m_i$,
+  \item \textbf{Self-Adjointness \& Unit-Invariance:} $-\Dg$ is self-adjoint in $\langle x, y \rangle_{M(t)} = \sum_i M_i(t) x_i y_i$ with real spectrum $0 = \mu_0(t) \le \mu_1(t) \le \dots \le \mu_{n-1}(t)$, invariant under global rescalings $m \mapsto \alpha m$ and $w \mapsto \beta w$ ($\alpha, \beta > 0$).
+  \item \textbf{Sharp Universal Spectral Ceiling:} Regardless of graph size $n$, hub degrees, isolated vertices, or mass skew $\max_i m_i / \min_i m_i$,
   \begin{equation}
-    \mu_{n-1}(t) \;\le\; \frac{4}{g_{\min}(t)^2} \;\le\; 4, \qquad g_{\min}(t) = \min_{i \in V} g_i(t).
+    \mu_{n-1}(t) \;\le\; \frac{2}{g_{\min}(t)^2} \;\le\; 2, \qquad g_{\min}(t) = \min_{i \in V} g_i(t),
     \label{eq:ceiling}
   \end{equation}
-  \item \textbf{Exact $g^{-2}$ Scaling \& Courant--Fischer Compression:} Under uniform growth $g_i(t) \equiv g(t)$, $\mu_k(t) = \mu_k(0)/g(t)^2$ for all $k$. For arbitrary heterogeneous growth $g_i(t_2) \ge g_i(t_1)$ ($\forall i$), every eigenvalue compresses monotonically:
+  and equality $\mu_{n-1}(0) = 2$ is attained on $K_2$ (and every degree-regular bipartite graph at $g \equiv 1$) for arbitrary vertex mass ratio $m_1/m_2 \in (0, \infty)$. Moreover, every diagonal row sum satisfies $b_{ii}(t) = M_i(t)^{-1}\sum_{j\sim i} c_{ij}(t) < 2/g_{\min}(t)^2$.
+  \item \textbf{Exact $g^{-2}$ Scaling \& Courant--Fischer Compression:} Under uniform growth $g_i(t) \equiv g(t)$, $\mu_k(t) = \mu_k(0)/g(t)^2$ for all $k$. For arbitrary heterogeneous growth $g_i(t_2) \ge g_i(t_1) \ge 1$ ($\forall i$), every eigenvalue compresses monotonically:
   \begin{equation}
     \frac{\mu_k(0)}{g_{\max}(t_2)^2} \;\le\; \mu_k(t_2) \;\le\; \mu_k(t_1) \;\le\; \frac{\mu_k(0)}{g_{\min}(t_1)^2}.
     \label{eq:compression}
   \end{equation}
-  \item \textbf{Exact Discrete Reynolds Transport:} When $f = h = S^{\mathrm{ext}} = 0$, the discrete extensive-mass update $U^{k+1} = U^k - \Delta t\, D_u L_{c(t_k)} u^k$, $u^{k+1} = M(t_{k+1})^{-1} U^{k+1}$ conserves total morphogen mass $\sum_i M_i(t_k) u_i(t_k) = \mathrm{const}$ identically for arbitrary $\Delta t$ and arbitrary heterogeneous growth schedules $g_i(t_k)$.
+  \item \textbf{Exact Discrete Reynolds Transport:} When $f = h = S^{\mathrm{ext}} = 0$, the discrete extensive-mass updates $U^{k+1} = U^k - \Delta t\, D_u L_{c(t_k)} u^k$, $u^{k+1} = M(t_{k+1})^{-1} U^{k+1}$ (and symmetrically for $V^k = M(t_k)v^k$) conserve total morphogen mass $\sum_i M_i(t_k) u_i(t_k) = \mathrm{const}$ and $\sum_i M_i(t_k) v_i(t_k) = \mathrm{const}$ identically for arbitrary $\Delta t$ and arbitrary heterogeneous schedules $g_i(t_k) > 0$. (Positivity and $L^\infty$-stability of pure diffusive transport additionally hold whenever $\Delta t \le g_{\min}^2 / (2 D_u)$.)
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-(1) Symmetry $c_{ij}(t) = c_{ji}(t) > 0$ makes $L_{c(t)}$ symmetric positive semi-definite (SPSD), so $\langle x, -\Dg y \rangle_{M(t)} = x^\top L_{c(t)} y = \sum_{\{i,j\}} c_{ij}(t)(x_i - x_j)(y_i - y_j) \ge 0$. Under $m \mapsto \alpha m$, $w \mapsto \beta w$, both $c_{ij}$ and $M_i$ scale by $\alpha$, leaving $\Dg = -M^{-1} L_c$ invariant.
+(1) Symmetry $c_{ij}(t) = c_{ji}(t) \ge 0$ implies $\langle x, -\Dg y \rangle_{M(t)} = x^\top L_{c(t)} y = \langle -\Dg x, y \rangle_{M(t)}$, so $-\Dg$ is self-adjoint with real eigenvalues; its quadratic form satisfies $\langle x, -\Dg x \rangle_{M(t)} = \sum_{\{i,j\}\in E} c_{ij}(t)(x_i - x_j)^2 \ge 0$, and $L_{c(t)}\mathbf{1} = \mathbf{0}$ yields $\mu_0(t) = 0$. Rescaling $m \mapsto \alpha m$, $w \mapsto \beta w$ scales both $c_{ij}$ and $M_i$ by $\alpha$, leaving $\Dg = -M^{-1} L_c$ invariant.
 
-(2) The generalized spectrum of $(L_{c(t)}, M(t))$ equals the spectrum of the symmetric matrix $A = M(t)^{-1/2} L_{c(t)} M(t)^{-1/2}$, which is similar to $M(t)^{-1} L_{c(t)}$. By Gershgorin's Circle Theorem on $M(t)^{-1} L_{c(t)}$, $\mu_{n-1}(t) \le 2 \max_i \frac{1}{M_i(t)} \sum_{j \sim i} c_{ij}(t)$. Using $\frac{2 m_i m_j}{m_i (m_i + m_j)} = \frac{2 m_j}{m_i + m_j} < 2$, $\frac{w_{ij}}{\max(d_i, d_j)} \le \frac{w_{ij}}{d_i}$, and $g_i \sqrt{g_i g_j} \ge g_{\min}^2$:
+(2) For any $x \in \R^n$ and edge $\{i,j\} \in E$, Cauchy--Schwarz gives
+\begin{align*}
+  (x_i - x_j)^2 &\le \left(\frac{1}{M_i} + \frac{1}{M_j}\right)(M_i x_i^2 + M_j x_j^2)\\
+  &= \frac{m_i g_i + m_j g_j}{m_i m_j g_i g_j}(M_i x_i^2 + M_j x_j^2).
+\end{align*}
+Multiplying by $\frac{2 m_i m_j}{m_i + m_j} (g_i g_j)^{-1/2}$ yields the edge coefficient
 \[
-  \frac{1}{M_i(t)} \sum_{j \sim i} c_{ij}(t)
-  < \frac{2}{g_{\min}(t)^2} \sum_{j \sim i} \frac{w_{ij}}{d_i}
-  = \frac{2}{g_{\min}(t)^2},
+  \frac{2(m_i g_i + m_j g_j)}{(m_i + m_j)(g_i g_j)^{3/2}} \le \frac{2\max(g_i, g_j)}{(g_i g_j)^{3/2}} \le \frac{2}{g_{\min}(t)^2}.
 \]
-yielding $\mu_{n-1}(t) \le 4 / g_{\min}(t)^2 \le 4$.
+Summing over $\{i,j\} \in E$ (isolated vertices contribute $0$) gives
+\begin{align*}
+  x^\top L_{c(t)} x &\le \frac{2}{g_{\min}(t)^2} \sum_{i \in V} M_i x_i^2 \sum_{j \sim i} \frac{w_{ij}}{\max(d_i, d_j)}\\
+  &\le \frac{2}{g_{\min}(t)^2}\, x^\top M(t) x,
+\end{align*}
+since $\sum_{j \sim i} \frac{w_{ij}}{\max(d_i, d_j)} \le \sum_{j \sim i} \frac{w_{ij}}{d_i} = 1$ (and $0 \le 1$ if $d_i = 0$). Taking the Rayleigh maximum proves \eqref{eq:ceiling}. On $K_2$ with $g \equiv 1$, $d_1 = d_2 = w_{12}$, so $c_{12} = \frac{2 m_1 m_2}{m_1 + m_2}$ and $\mu_1 = c_{12}(\frac{1}{m_1} + \frac{1}{m_2}) \equiv 2$ identically for all $m_1, m_2 > 0$. For the diagonal bound, $b_{ii}(t) = \sum_{j\sim i} \frac{w_{ij}}{\max(d_i,d_j)}\frac{2 m_j}{m_i+m_j}\frac{1}{g_i\sqrt{g_i g_j}} < \frac{2}{g_{\min}^2}$ strictly (including $b_{ii}=0$ when $d_i=0$).
 
 (3) By the Courant--Fischer min--max principle,
 \[
-  \mu_k(t) = \min_{\dim S = k+1} \max_{x \in S \setminus \{0\}} \frac{\sum_{\{i,j\}} c_{ij}(t)(x_i - x_j)^2}{\sum_i m_i g_i(t) x_i^2}.
+  \mu_k(t) = \min_{\dim S = k+1} \max_{x \in S \setminus \{0\}} \frac{\sum_{\{i,j\}\in E} c_{ij}(t)(x_i - x_j)^2}{\sum_i m_i g_i(t) x_i^2}.
 \]
-Increasing $g_i(t_2) \ge g_i(t_1)$ everywhere decreases every numerator term $c_{ij}(t) \propto (g_i g_j)^{-1/2}$ and increases every denominator term $m_i g_i(t)$, proving $\mu_k(t_2) \le \mu_k(t_1)$ for all $k$. Setting $g_i \equiv g_{\max}$ and $g_i \equiv g_{\min}$ yields \eqref{eq:compression}.
+Because $g_i(t_2) \ge g_i(t_1) \ge 1$ decreases every numerator $c_{ij}(t) \propto (g_i g_j)^{-1/2}$ and increases every denominator $m_i g_i(t)$, every Rayleigh quotient is non-increasing pointwise, giving $\mu_k(t_2) \le \mu_k(t_1)$. Applying monotonicity to $g_{\min}(t_1)\mathbf{1} \le g(t_1) \le g(t_2) \le g_{\max}(t_2)\mathbf{1}$ with $g_i(0) \equiv 1$ proves \eqref{eq:compression}.
 
-(4) Since $\mathbf{1}^\top L_{c(t_k)} = \mathbf{0}^\top$, summing $U^{k+1}$ gives $\sum_i M_i(t_{k+1}) u_i^{k+1} = \mathbf{1}^\top U^{k+1} = \mathbf{1}^\top U^k - \Delta t\, D_u \mathbf{1}^\top L_{c(t_k)} u^k = \sum_i M_i(t_k) u_i^k$.
+(4) Since $\mathbf{1}^\top L_{c(t_k)} = \mathbf{0}^\top$, $\sum_i M_i(t_{k+1}) u_i^{k+1} = \mathbf{1}^\top U^k - \Delta t D_u \mathbf{1}^\top L_{c(t_k)} u^k = \sum_i M_i(t_k) u_i^k$, and identically for $V^k$.
 \end{proof}
 
-\subsection{Exact Turing Passband, Mode-Doubling \& Invariant Boundedness}
+\subsection{Exact Turing Passband, Mode-Entry \& Discrete Invariance}
 
 \begin{theorem}[Exact Spectral Turing Passband]
 \label{thm:passband}
-Consider \eqref{eq:pde_u}--\eqref{eq:pde_v} at homogeneous state $(u,v)=(0,0)$ with $0 < a < c < b$, $S^{\mathrm{ext}} = 0$, and static metric $g \equiv 1$. Then:
+Consider \eqref{eq:pde_u}--\eqref{eq:pde_v} at homogeneous state $(u,v)=(0,0)$ with $0 < a < c < b$, $D_u, D_v > 0$, $S^{\mathrm{ext}} = 0$, and static metric $g \equiv 1$. Then:
 \begin{enumerate}
-  \item $(0,0)$ is linearly stable without diffusion: $\mathrm{tr}\,J = a - c < 0$ and $\det J = c(b - a) > 0$. The quadratic term $\kappa u^2$ leaves $J$ exact to first order.
-  \item A diffusion-driven Turing instability exists iff $\rho = D_v / D_u$ exceeds the exact threshold
+  \item $(0,0)$ is linearly asymptotically stable without diffusion: $\mathrm{tr}\,J = a - c < 0$ and $\det J = c(b - a) > 0$. The quadratic term $\kappa u^2$ leaves $J$ exact to first order.
+  \item The continuous Turing instability passband $(\mu_-, \mu_+) \subset (0, \infty)$ is nonempty iff $\rho = D_v / D_u$ exceeds
   \begin{equation}
     \rho_{\mathrm{crit}} \;=\; \frac{c}{a^2}\Big(\sqrt{b} + \sqrt{b - a}\Big)^2.
     \label{eq:rho_crit}
   \end{equation}
-  \item For $\rho > \rho_{\mathrm{crit}}$, graph eigenmodes $\mu_k$ grow exponentially iff $\mu_k \in (\mu_-, \mu_+)$, where
+  On a finite graph $G$, $(0,0)$ undergoes a diffusion-driven Turing instability iff $\rho > \rho_{\mathrm{crit}}$ \emph{and} $\mathrm{spec}(-\Delta_1) \cap (\mu_-, \mu_+) \neq \emptyset$.
+  \item For $\rho > \rho_{\mathrm{crit}}$ (which implies $D_v > D_u$), modes $\mu_k \in \mathrm{spec}(-\Delta_1)$ grow exponentially iff $\mu_k \in (\mu_-, \mu_+)$, where
   \begin{equation}
     \mu_{\pm} = \frac{(D_v a - D_u c) \pm \sqrt{(D_v a - D_u c)^2 - 4 D_u D_v \Delta_J}}{2 D_u D_v},
   \end{equation}
-  where $\Delta_J = c(b - a)$, with peak dispersion growth rate attained at the exact wavenumber
+  with $\Delta_J = c(b - a)$. The continuous dispersion rate $\mathrm{Re}\,\sigma(\mu)$ is strictly real and strictly concave near its unique global maximum $\mu^* \in (\mu_-, \mu_+)$:
   \begin{equation}
     \mu^* \;=\; \frac{\sqrt{bc}\,\frac{D_v + D_u}{\sqrt{D_u D_v}} - (a + c)}{D_v - D_u}.
     \label{eq:mu_star}
@@ -201,147 +219,171 @@ Consider \eqref{eq:pde_u}--\eqref{eq:pde_v} at homogeneous state $(u,v)=(0,0)$ w
 \end{theorem}
 
 \begin{proof}
-Expanding perturbations in the $M$-orthonormal eigenbasis of $-\Delta_1$ decouples each mode $\mu_k$ into $J_k = J - \mu_k \mathrm{diag}(D_u, D_v)$ with $\mathrm{tr}\,J_k = (a - c) - (D_u + D_v)\mu_k < 0$. Instability occurs iff $\det J_k = D_u D_v \mu_k^2 - (D_v a - D_u c)\mu_k + c(b - a) < 0$. Requiring $D_v a > D_u c$ and positive discriminant $(\rho a - c)^2 > 4 \rho c(b - a)$ gives the quadratic $\rho^2 a^2 - 2\rho c(2b - a) + c^2 > 0$, whose larger root is $\frac{c}{a^2}(2b - a + 2\sqrt{b(b-a)}) = \rho_{\mathrm{crit}}$. Differentiating the principal eigenvalue $\sigma(\mu) = \frac{1}{2}[(a-c) - (D_u+D_v)\mu + \sqrt{((a+c)+(D_v-D_u)\mu)^2 - 4bc}]$ with respect to $\mu$ and setting $d\sigma/d\mu = 0$ yields $X^2(r^2 - 1) = 4bc r^2$ where $X = (a+c) + (D_v - D_u)\mu^*$ and $r = \frac{D_v + D_u}{D_v - D_u}$; substituting $r/\sqrt{r^2 - 1} = \frac{D_v + D_u}{2\sqrt{D_u D_v}}$ gives \eqref{eq:mu_star}.
+In the $M$-orthonormal eigenbasis of $-\Delta_1$, each mode $\mu_k$ decouples into $J_k = J - \mu_k \mathrm{diag}(D_u, D_v)$ with $\mathrm{tr}\,J_k = (a - c) - (D_u + D_v)\mu_k < 0$. Thus $\mathrm{Re}\,\sigma(\mu_k) > 0$ iff $\det J_k = D_u D_v \mu_k^2 - (D_v a - D_u c)\mu_k + c(b - a) < 0$. A positive root interval $(\mu_-, \mu_+) \subset (0, \infty)$ exists iff both $\rho a > c$ and $(\rho a - c)^2 > 4\rho c(b - a) \iff \rho^2 a^2 - 2\rho c(2b - a) + c^2 > 0$. Its two roots satisfy $\rho_- = \frac{c}{(\sqrt{b}+\sqrt{b-a})^2} < \frac{c}{b} < \frac{c}{a} < \rho_+ = \rho_{\mathrm{crit}}$, so $\rho > c/a$ eliminates $\rho \le \rho_-$, leaving $\rho > \rho_{\mathrm{crit}}$ (and since $b > c > a$, $\rho_{\mathrm{crit}} > bc/a^2 > 1 \implies D_v > D_u$). For the peak mode, let $X(\mu) = (a+c) + (D_v - D_u)\mu$ and $\Delta(\mu) = X(\mu)^2 - 4bc$. At $\mu = \mu^*$, AM--GM yields $X(\mu^*) = \sqrt{bc}\frac{D_v+D_u}{\sqrt{D_u D_v}} > 2\sqrt{bc} > a + c$, so $\mu^* > 0$, $\Delta(\mu^*) = bc\frac{(D_v-D_u)^2}{D_u D_v} > 0$ (strictly real eigenvalues), $\sigma'(\mu^*) = 0$, and $\sigma''(\mu) = -\frac{2bc(D_v-D_u)^2}{\Delta(\mu)^{3/2}} < 0$ on $\{\mu : \Delta(\mu) > 0\}$, establishing $\mu^*$ as the unique strict global maximizer with $\sigma(\mu^*) > 0$ whenever $\rho > \rho_{\mathrm{crit}}$, hence $\mu^* \in (\mu_-, \mu_+)$.
 \end{proof}
 
-\textbf{Scale-Invariant $O(s_0)$-Local Dirichlet Calibration.} Because $\mu^*(D_u) = \hat{\mu}^*(\rho)/D_u$ scales inversely with $D_u$, centering the Turing passband on target agent budget $\lambda_0$ requires only a local spectral scale $\mu_{\mathrm{target}}$—never a global $O(N^3)$ eigendecomposition. Using the unified dimensionless hub-debiased edge affinity $\tilde{a}_{ij} = w_{ij}/\max(d_i, d_j)$ (matching the first factor of Eq.~\eqref{eq:conductance}), we sample local metric balls $B_r$ of cumulative cognitive mass $\approx \lambda_0$ (size $s_0 = O(\lambda_0/\bar{m})$, strictly independent of global $N$) and evaluate the \emph{Dirichlet restriction} $L_{c(0)}|_{B_r}$ (preserving external boundary/hub conductances). Applying finite-size Weyl mode selection $q_{\mathrm{ball}} = \mathrm{clip}(2.4/|B_r|, 0.12, 0.78)$ yields $D_u = \hat{\mu}^*(\rho)/\mathrm{median}(\mu_{\mathrm{ball}})$, $D_v = \rho D_u$, and lateral-inhibition radius $r_{\mathrm{ref}} = 0.42\,\mathrm{median}(\mathrm{rad}(B_r))$ for large balls ($|B_r| > 11$; pure 1-hop for compact territories).
+\textbf{One-Time Local Dirichlet Calibration.} Because $\mu^*(D_u) = \hat{\mu}^*(\rho)/D_u$ scales inversely with $D_u$, matching $\mu^*$ to a target agent budget $\lambda_0$ requires only local spectral estimates rather than an $O(N^3)$ global eigendecomposition. Using the unified dimensionless hub-debiased affinity $\tilde{a}_{ij} = w_{ij}/\max(d_i, d_j)$, a one-time bootstrap samples 16 local metric balls $B_r$ of cumulative mass up to $1.10\,\lambda_0$ (capped at 64 vertices) and computes the positive Dirichlet eigenvalues $\mathrm{pos}(B_r) = \{\nu > 10^{-7}\}$ of $L_{c(0)}|_{B_r}$. Selecting the finite-size Weyl mode $q_{\mathrm{ball}} = \mathrm{clip}(2.4/|\mathrm{pos}(B_r)|, 0.12, 0.78)$, clamping $\mu_{\mathrm{target}} = \mathrm{clip}(\mathrm{median}(\mu_{\mathrm{ball}}), 0.12, 1.35)$, setting $D_u = \hat{\mu}^*(\rho)/\mu_{\mathrm{target}}$, $D_v = \rho D_u$, and lateral-inhibition radius $r_{\mathrm{ref}} = 0.42\,\mathrm{median}(\mathrm{rad}(B_r))$ when $\mathrm{median}(|B_r|) > 11$ ($r_{\mathrm{ref}} = 0$, pure 1-hop, for compact territories) produces a single calibrated parameter tuple $(D_u, D_v, r_{\mathrm{ref}})$.
 
-\begin{theorem}[Growth-Induced Agent-Forking Bifurcation]
-\label{thm:fork}
-Let $B \subset V$ be an active agent basin with local Dirichlet eigenvalues $0 < \nu_1(B,0) < \nu_2(B,0) \le \dots$ satisfying $\nu_1(B,0) \in (\mu_-, \mu_+)$ and $\nu_2(B,0) > \mu_+$ (a stable unimodal territory at $g = 1$). Under local metric expansion $g_i(t) \ge g_B(t)$ on $B$, the second harmonic compresses into the Turing passband once $g_B(t)$ exceeds the critical forking threshold
-\begin{equation}
-  g_{\mathrm{split}}(B) \;=\; \sqrt{\frac{\nu_2(B, 0)}{\mu_+}},
-  \label{eq:gsplit}
-\end{equation}
-destabilizing the single peak into a bimodal daughter pair separated by an inhibitor trough.
-\end{theorem}
-
-\begin{proof}
-Applying Courant--Fischer compression (Theorem~\ref{thm:operator}.3) to the Dirichlet restriction $L_{c(t)}|_B$ gives $\nu_2(B, t) \le \nu_2(B, 0)/g_B(t)^2$. When $g_B(t) > \sqrt{\nu_2(B,0)/\mu_+}$, we have $\nu_2(B, t) < \mu_+$, so the antisymmetric second Dirichlet mode acquires positive linear growth rate $\mathrm{Re}\,\sigma(\nu_2) > 0$. Physically, reduced effective diffusivity $D_v/g_B^2$ traps inhibitor $v$ at the widened peak center, collapsing $u$ downward into a valley and nucleating two daughter peaks; the quadratic term $+\kappa u^2$ breaks $\pm u$ symmetry so positive peaks are favored over broad negative plateaus.
-\end{proof}
-
-\begin{theorem}[Positively Invariant Absorbing Box \& Universal CFL Bound]
-\label{thm:box}
-Suppose $|S_i^{\mathrm{ext}}(t)| \le S_{\max}$ and $\dot{g}_i(t) \ge 0$ for all $i, t$. Let $U_{\max} > 0$ be the unique positive root of $s U^3 - \kappa U^2 - (a + b) U - S_{\max} = 0$. Then the hypercube $\mathcal{B} = [-U_{\max}, U_{\max}]^n \times [-U_{\max}, U_{\max}]^n$ is positively invariant under \eqref{eq:pde_u}--\eqref{eq:pde_v} with zero artificial clamping. Moreover, the explicit conservative step is spectrally stable for any graph $G$ whenever
-\begin{equation}
-  \Delta t \;<\; \frac{2}{4 D_v + \max\!\big(c,\; 3 s U_{\max}^2 + 2\kappa U_{\max} + b\big)}.
-  \label{eq:cfl}
-\end{equation}
-\end{theorem}
+\begin{proposition}[Quasi-Static Linearized Dirichlet Mode-Entry Criterion]
+\label{prop:fork}
+Let $B \subset V$ be a connected basin with $|B| \ge 2$, non-empty exterior boundary $\partial_{\mathrm{ext}} B = \{j \notin B : \exists i \in B,\, j \sim i\}$, $g(0) \equiv 1$, and local Dirichlet eigenvalues $0 < \nu_1(B,0) < \nu_2(B,0) \le \dots$ of $L_{c(0)}|_B$ satisfying $\nu_1(B,0) \in (\mu_-, \mu_+)$ and $\nu_2(B,0) > \mu_+$. In the frozen-time linearization around $(0,0)$ with Dirichlet boundary conditions on $B$:
+\begin{enumerate}
+  \item \textbf{Closed-Neighborhood Growth:} If $g_i(t) \ge g_B(t) \ge 1$ on $\overline{B} = B \cup \partial_{\mathrm{ext}} B$, then $\nu_2(B, t) \le \nu_2(B, 0)/g_B(t)^2$, so $\nu_2(B, t) < \mu_+$ once $g_B(t) > g_{\mathrm{split}}^{\mathrm{unif}}(B) = \sqrt{\nu_2(B,0)/\mu_+}$.
+  \item \textbf{Strictly Localized Basin Growth:} If $g_i(t) \ge g_B(t) \ge 1$ on $B$ alone while exterior nodes satisfy $g_j(t) \ge 1$, then boundary conductances scale as $g_B^{-3/2}$ rather than $g_B^{-2}$, giving the tight worst-case Courant--Fischer bound $\nu_2(B, t) \le \nu_2(B, 0)/g_B(t)^{3/2}$ and guaranteed entry $\nu_2(B, t) < \mu_+$ once
+  \begin{equation}
+    g_B(t) \;>\; g_{\mathrm{split}}^{\mathrm{loc}}(B) \;=\; \left(\frac{\nu_2(B, 0)}{\mu_+}\right)^{2/3}.
+    \label{eq:gsplit}
+  \end{equation}
+\end{enumerate}
+In both regimes, whenever $\nu_2(B, t)$ remains above $\mu_-$ (guaranteed by continuity at first crossing from $g(0)\equiv 1$), the second Dirichlet harmonic acquires positive linearized growth rate $\mathrm{Re}\,\sigma(\nu_2(B, t)) > 0$.
+\end{proposition}
 
 \begin{proof}
-At any boundary point $(u,v) \in \partial \mathcal{B}$ where $u_{i^*} = +U_{\max}$ maximizes $u$, the discrete graph maximum principle gives $(\Dg u)_{i^*} = -\frac{1}{M_{i^*}} \sum_{j\sim i^*} c_{i^* j}(U_{\max} - u_j) \le 0$ and $-\frac{\dot{g}_{i^*}}{g_{i^*}} U_{\max} \le 0$. Since $|v_{i^*}| \le U_{\max}$ and $S_{i^*}^{\mathrm{ext}} \le S_{\max}$,
+The Dirichlet Rayleigh quotient on $B$ is
 \[
-  \frac{du_{i^*}}{dt} \le (a+b)U_{\max} + \kappa U_{\max}^2 - s U_{\max}^3 + S_{\max} = 0.
+  R_B(x; t) = \frac{\sum_{\{i,j\}\subset B} c_{ij}(t)(x_i - x_j)^2 + \sum_{\substack{i\in B\\j\notin B}} c_{ij}(t) x_i^2}{\sum_{i\in B} m_i g_i(t) x_i^2}.
 \]
-At $u_{i^*} = -U_{\max}$, $(\Dg u)_{i^*} \ge 0$, $-\frac{\dot{g}_{i^*}}{g_{i^*}}(-U_{\max}) \ge 0$, and $f(-U_{\max}, v_{i^*}) + S_{i^*}^{\mathrm{ext}} \ge s U_{\max}^3 + \kappa U_{\max}^2 - (a+b)U_{\max} - S_{\max} \ge 0$. At $v_{j^*} = \pm U_{\max}$, $(\Dg v)_{j^*}$, dilution, and $c(u_{j^*} - v_{j^*})$ all point strictly inward. Combining Theorem~\ref{thm:operator}'s universal bound $\mu_{\max} \le 4$ with the maximal reaction Jacobian Lipschitz constant yields \eqref{eq:cfl}.
+Under closed-neighborhood growth on $\overline{B}$, every edge term in the numerator satisfies $c_{ij}(t) \le c_{ij}(0)/g_B(t)$ and every denominator term satisfies $M_i(t) \ge g_B(t) m_i$, yielding $R_B(x; t) \le R_B(x; 0)/g_B(t)^2$ and thus $\nu_2(B, t) \le \nu_2(B, 0)/g_B(t)^2$ by Courant--Fischer. Under strictly localized growth on $B$ alone, interior edges scale by $\le g_B^{-2} \le g_B^{-3/2}$ whereas boundary edges ($g_j \ge 1$) scale by $c_{ij}(t)/M_i(t) \propto (g_i\sqrt{g_i g_j})^{-1} \le g_B^{-3/2}$, giving $R_B(x; t) \le R_B(x; 0)/g_B(t)^{3/2}$ and \eqref{eq:gsplit}.
+\end{proof}
+
+\begin{remark}[Linear Criterion vs.\ Nonlinear Peak Splitting]
+Consistent with continuous growing-domain theory \cite{crampin1999}, Proposition~\ref{prop:fork} characterizes frozen-time mode entry around $(0,0)$; an active unimodal agent basin hosts a finite-amplitude nonlinear peak $(u^*, v^*) \neq (0,0)$. Physically, reduced effective diffusivity $D_v/g_B^2$ traps inhibitor at the widened peak center while $+\kappa u^2$ breaks $\pm u$ degeneracy in favor of positive daughter peaks—a nonlinear bifurcation verified empirically across Experiments~1, 2, 5, and 6.
+\end{remark}
+
+\begin{theorem}[Positively Invariant Box \& Graph-Independent Discrete Step Bound]
+\label{thm:box}
+Assume $0 < a < c < b$, $s > 0$, $\kappa \ge 0$, $D_u, D_v > 0$, $S_{\max} \ge 0$, $|S_i^{\mathrm{ext}}(t)| \le S_{\max}$, and smooth non-decreasing growth $g_i(t) \ge 1$, $\dot{g}_i(t) \ge 0$. Let $U_{\max} > 0$ be the unique positive root of $P(U) = s U^3 - \kappa U^2 - (a + b) U - S_{\max} = 0$. Then:
+\begin{enumerate}
+  \item \textbf{Continuous Positive Invariance:} The hypercube $\mathcal{B} = [-U_{\max}, U_{\max}]^n \times [-U_{\max}, U_{\max}]^n$ is positively invariant under \eqref{eq:pde_u}--\eqref{eq:pde_v} with zero artificial clamping.
+  \item \textbf{Exact Graph-Independent Discrete Positive Invariance:} For every simple graph $G$ and non-decreasing step $g_i^{k+1} \ge g_i^k \ge g_{\min} \ge 1$, the explicit conservative update preserves $(u^{k+1}, v^{k+1}) \in \mathcal{B}$ identically whenever
+  \begin{equation}
+  \begin{split}
+    \Delta t \;\le\; \min\!\Bigg(&\frac{1}{\frac{2 D_v}{g_{\min}^2} + c},\\
+    &\frac{1}{\frac{2 D_u}{g_{\min}^2} + 3 s U_{\max}^2 + 2\kappa U_{\max} - a}\Bigg).
+  \end{split}
+    \label{eq:cfl}
+  \end{equation}
+  Additionally, explicit-Euler damping of the linearly stable homogeneous mode $\mu_0 = 0$ around $(0,0)$ holds iff $\Delta t < \frac{c - a}{c(b - a)}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Descartes' rule of signs (and $P'(0) = -(a+b) < 0$ when $S_{\max} = 0$), $P(U) = 0$ has a unique root $U_{\max} > 0$.
+
+(1) At any boundary point $(u, v) \in \partial \mathcal{B}$ where $u_{i^*} = +U_{\max}$, the graph maximum principle gives $(\Dg u)_{i^*} \le 0$ and $-\frac{\dot{g}_{i^*}}{g_{i^*}} U_{\max} \le 0$. Since $|v_{i^*}| \le U_{\max}$ and $S_{i^*}^{\mathrm{ext}} \le S_{\max}$, $\dot{u}_{i^*} \le -P(U_{\max}) = 0$. At $u_{i^*} = -U_{\max}$, $(\Dg u)_{i^*} \ge 0$, dilution is $\ge 0$, and $\dot{u}_{i^*} \ge P(U_{\max}) + 2\kappa U_{\max}^2 \ge 0$. At $v_{j^*} = \pm U_{\max}$, $(\Dg v)_{j^*}$, dilution, and $c(u_{j^*} - v_{j^*})$ all point weakly inward ($\le 0$ at $+U_{\max}$, $\ge 0$ at $-U_{\max}$). By Nagumo's subtangentiality theorem for locally Lipschitz ODEs, $\mathcal{B}$ is positively invariant.
+
+(2) Let $b_{ii} = M_i(t_k)^{-1} \sum_{j \sim i} c_{ij}(t_k) < 2/g_{\min}^2$ (Theorem~\ref{thm:operator}.2), and let $\bar{u}_i, \bar{v}_i \in [-U_{\max}, U_{\max}]$ be the $c_{ij}$-weighted neighbor averages (setting $\bar{u}_i = u_i$ if $b_{ii} = 0$). Since $g_i^k / g_i^{k+1} \in (0, 1]$ and $1 - \Delta t (D_v b_{ii} + c) \ge 0$ by \eqref{eq:cfl}, $v_i^{k+1} = \frac{g_i^k}{g_i^{k+1}}[(1 - \Delta t D_v b_{ii} - \Delta t c) v_i^k + \Delta t D_v b_{ii} \bar{v}_i + \Delta t c u_i^k]$ is a scaled convex combination of points in $[-U_{\max}, U_{\max}]$, so $|v_i^{k+1}| \le U_{\max}$. For $u_i^{k+1}$, define $\psi_i(u) = (1 - \Delta t D_u b_{ii})u + \Delta t(a u + \kappa u^2 - s u^3)$. On $[-U_{\max}, U_{\max}]$, $\psi_i'(u) = 1 - \Delta t(D_u b_{ii} + 3 s u^2 - 2\kappa u - a) \ge 1 - \Delta t(2 D_u/g_{\min}^2 + 3 s U_{\max}^2 + 2\kappa U_{\max} - a) \ge 0$ by \eqref{eq:cfl} (note $3s U_{\max}^2 + 2\kappa U_{\max} - a > 2a + 3b > 0$). Monotonicity of $\psi_i$ implies $\psi_i(-U_{\max}) \le \psi_i(u_i^k) \le \psi_i(+U_{\max})$, and evaluating at $\pm U_{\max}$ with $P(U_{\max}) = 0$ gives $|u_i^{k+1}| \le \frac{g_i^k}{g_i^{k+1}} U_{\max} \le U_{\max}$. Finally, for $\mu_0 = 0$ at $(0,0)$, $J$ has $\mathrm{tr}\,J = a-c < 0$ and $\det J = c(b-a) > 0$; complex eigenvalues satisfy $|1 + \Delta t\lambda|^2 = 1 + \Delta t(a-c) + \Delta t^2 c(b-a) < 1 \iff \Delta t < \frac{c-a}{c(b-a)}$.
 \end{proof}
 
 \section{The Decentralized GDMO Protocol}
 \label{sec:protocol}
 
-Each graph vertex $i \in V$ runs an identical, stateless-coordinator-free actor storing only its local tuple $(m_i, d_i, u_i, v_i, g_i, S_i^{\mathrm{ext}}, \mathrm{owner}_i, \mathrm{dist}_i)$ and 1-hop neighbor links $\mathcal{N}(i)$. The complete protocol executes in four purely local phases (Figure~\ref{alg:gdmo}):
+After the one-time parameter bootstrap $(D_u, D_v, r_{\mathrm{ref}})$, each graph vertex $i \in V$ runs an autonomous actor storing only its local tuple $(m_i, d_i, u_i, v_i, g_i, S_i^{\mathrm{ext}}, \mathrm{owner}_i, \mathrm{dist}_i)$ and static 1-hop neighbor metadata $(w_{ij}, m_j, d_j)$ for $j \in \mathcal{N}(i)$. Protocol~1 executes in four phases (Figure~\ref{alg:gdmo}):
 
 \begin{figure}[t]
 \centering
 \fbox{\begin{minipage}{0.95\columnwidth}
-\small
-\textbf{Protocol 1: POMACANTHUS 1-Hop Node Actor (at vertex $i$)}\\[-4pt]
+\footnotesize
+\textbf{Protocol 1: POMACANTHUS Decentralized Node Actor (at vertex $i$)}\\[-3pt]
 \rule{\linewidth}{0.5pt}\\[2pt]
-\textbf{1. Extensive-Mass PDE Round (1-hop, $O(\deg(i))$ msgs):}\\
-\hspace*{0.8em}Broadcast $(u_i, v_i, g_i)$ to $j \in \mathcal{N}(i)$; receive neighbor states.\\
-\hspace*{0.8em}Compute $c_{ij} \gets \frac{w_{ij}}{\max(d_i,d_j)}\frac{2m_i m_j}{m_i+m_j}/\sqrt{g_i g_j}$ locally.\\
-\hspace*{0.8em}$F_u \gets \sum_{j \in \mathcal{N}(i)} c_{ij}(u_i - u_j)$; \quad $F_v \gets \sum_{j \in \mathcal{N}(i)} c_{ij}(v_i - v_j)$.\\
-\hspace*{0.8em}$u_i \gets \big(m_i g_i u_i + \Delta t(-D_u F_u + m_i g_i(f(u_i,v_i)+S_i^{\mathrm{ext}}))\big)/(m_i g_i^{\mathrm{new}})$.\\
-\hspace*{0.8em}$v_i \gets \big(m_i g_i v_i + \Delta t(-D_v F_v + m_i g_i h(u_i,v_i))\big)/(m_i g_i^{\mathrm{new}})$; \quad $g_i \gets g_i^{\mathrm{new}}$.\\[4pt]
-\textbf{2. Metric Lateral-Inhibition Peak Detection (bounded-hop):}\\
-\hspace*{0.8em}Exchange $(u_i, i)$ within metric radius $r_{\mathrm{ref}}$ ($\ell_{ij}^{\mathrm{met}} = \sqrt{g_i g_j}/\tilde{a}_{ij}$).\\
-\hspace*{0.8em}$\mathrm{is\_peak}_i \gets \big(u_i > \theta_{\mathrm{nuc}} \;\land\; \forall j \in B_{r_{\mathrm{ref}}}(i): (u_i, -i) \ge (u_j, -j)\big)$.\\[4pt]
-\textbf{3. Riemannian Action Territory Recruitment (1-hop Bellman--Ford):}\\
-\hspace*{0.8em}Set $(\mathrm{owner}_i, \mathrm{dist}_i) \gets (i, 0)$ if $\mathrm{is\_peak}_i$ else $(-1, \infty)$.\\
-\hspace*{0.8em}Repeat until local quiescence (at most $\mathrm{diam}(B)$ rounds):\\
-\hspace*{1.6em}For $j \in \mathcal{N}(i)$, $\phi_i = u_i - \gamma v_i$, $\bar{\phi}_{ij} = \tfrac{1}{2}(\phi_i + \phi_j)$, $\tilde{a}_{ij} = \frac{w_{ij}}{\max(d_i,d_j)}$:\\
-\hspace*{1.6em}$\ell_{ij}^{\mathrm{act}} \gets \frac{\sqrt{g_i g_j}}{\tilde{a}_{ij}} \exp(-\beta \bar{\phi}_{ij})$; relax $(\mathrm{owner}_i, \mathrm{dist}_i)$ via $\mathrm{dist}_j + \ell_{ij}^{\mathrm{act}}$.\\[4pt]
-\textbf{4. Autonomous Crash Self-Healing:}\\
-\hspace*{0.8em}If $\mathrm{owner}_i$ misses heartbeat, set $S_i^{\mathrm{ext}} \gets s_{\mathrm{heal}} > 0$ until adopted\\
-\hspace*{0.8em}by a gliding neighbor or a newly nucleated peak inside the orphan zone.
+\textbf{1. Extensive-Mass PDE Round (1-hop, $O(1)$ payload, $\deg(i)$ msgs):}\\
+\hspace*{0.6em}Broadcast $(u_i, v_i, g_i)$ to $j \in \mathcal{N}(i)$; receive neighbor states.\\
+\hspace*{0.6em}Compute $c_{ij} \gets \frac{w_{ij}}{\max(d_i,d_j)}\frac{2m_i m_j}{m_i+m_j}/\sqrt{g_i g_j}$ locally.\\
+\hspace*{0.6em}$F_u \gets \sum_{j \in \mathcal{N}(i)} c_{ij}(u_i - u_j)$; \quad $F_v \gets \sum_{j \in \mathcal{N}(i)} c_{ij}(v_i - v_j)$.\\
+\hspace*{0.6em}$u_i \gets \big(m_i g_i u_i + \Delta t(-D_u F_u + m_i g_i(f(u_i,v_i)+S_i^{\mathrm{ext}}))\big)/(m_i g_i^{\mathrm{new}})$.\\
+\hspace*{0.6em}$v_i \gets \big(m_i g_i v_i + \Delta t(-D_v F_v + m_i g_i h(u_i,v_i))\big)/(m_i g_i^{\mathrm{new}})$; $g_i \gets g_i^{\mathrm{new}}$.\\[3pt]
+\textbf{2. Metric Lateral-Inhibition Peak Detection (1-hop + bounded $r_{\mathrm{ref}}$):}\\
+\hspace*{0.6em}Always enforce strict 1-hop maximality; if $r_{\mathrm{ref}} > 0$, propagate $(u, \mathrm{dist})$\\
+\hspace*{0.6em}in $B_{r_{\mathrm{ref}}}(i)$ ($\ell_{ij}^{\mathrm{met}} = \sqrt{g_i g_j}/\tilde{a}_{ij}$, $\tilde{a}_{ij} = \frac{w_{ij}}{\max(d_i,d_j)}$).\\
+\hspace*{0.6em}$\mathrm{is\_peak}_i \gets \big(u_i > \theta_{\mathrm{nuc}} \land \forall j \in \mathcal{N}(i) \cup B_{r_{\mathrm{ref}}}(i): (u_i, -i) \ge (u_j, -j)\big)$.\\[3pt]
+\textbf{3. Lexicographic Riemannian Action Recruitment (1-hop Bellman--Ford):}\\
+\hspace*{0.6em}Set $(\mathrm{owner}_i, \mathrm{dist}_i) \gets (i, 0)$ if $\mathrm{is\_peak}_i$ else $(-1, \infty)$.\\
+\hspace*{0.6em}Repeat until quiescence ($\le \max_p \mathrm{depth}_{\mathrm{hop}}(T_p) \le n-1$ rounds):\\
+\hspace*{1.2em}For $j \in \mathcal{N}(i)$, $\phi_i = u_i - \gamma v_i$, $\bar{\phi}_{ij} = \tfrac{1}{2}(\phi_i + \phi_j)$:\\
+\hspace*{1.2em}$\ell_{ij}^{\mathrm{act}} \gets \frac{\sqrt{g_i g_j}}{\tilde{a}_{ij}} \exp\!\big(\mathrm{clip}(-\beta \bar{\phi}_{ij}, -4, 4)\big)$; relax $(\mathrm{dist}_i, \mathrm{owner}_i)$\\
+\hspace*{1.2em}strictly lexicographically via $(\mathrm{dist}_j + \ell_{ij}^{\mathrm{act}}, \mathrm{owner}_j)$.\\[3pt]
+\textbf{4. Crash Self-Healing Heuristic (Neumann Boundary + Demand Source):}\\
+\hspace*{0.6em}Crashed peers have zero incident conductance (Neumann boundary).\\
+\hspace*{0.6em}Orphaned nodes apply $S_i^{\mathrm{ext}} \gets s_{\mathrm{heal}} > 0$ until adopted into a newly\\
+\hspace*{0.6em}nucleated peak or a non-overloaded territory ($L_p \le 1.25\,\lambda_0$).
 \end{minipage}}
-\caption{Strictly local 1-hop decentralized actor protocol for POMACANTHUS GDMO.}
+\caption{Decentralized actor protocol for POMACANTHUS GDMO. Default implementation constants: $\theta_{\mathrm{nuc}}=0.05$, $\gamma=0.45$, $\beta=1.25$, $s_{\mathrm{heal}}=0.09$, and $\Delta t \le \min(0.05, 0.5\,\Delta t_{\mathrm{inv}}, 0.5\,\Delta t_0)$.}
 \label{alg:gdmo}
 \end{figure}
 
-Notice how every biological phenomenon emerges organically from Protocol~1 without heuristics:
-\begin{itemize}
-  \item \textbf{Organic Y-Junction Glides:} Stretching $g_i$ in a hotspot elongates internal Riemannian action edges $\ell_{ij}^{\mathrm{act}} \propto \sqrt{g_i g_j}$ and shifts $\phi_i$, naturally yielding peripheral nodes to calm neighboring nuclei.
-  \item \textbf{Organic Peak Splitting:} As $g_i$ grows past $g_{\mathrm{split}}$, trapped inhibitor splits the activator peak \emph{and} simultaneously stretches metric edge lengths $\sqrt{g_i g_j}/w_{ij}$ beyond $r_{\mathrm{ref}}$, allowing daughter peaks to nucleate right inside the hotspot while keeping degree-1 leaf noise suppressed in calm regions.
-  \item \textbf{Zero Pinning Bias:} Unlike ad-hoc source injection, hotspots drive pure metric expansion ($S_i^{\mathrm{ext}} = 0$ during growth), preserving $(0,0)$ so trapped inhibitor can collapse over-wide peaks rather than pinning the hotspot into a single flat monolith.
-\end{itemize}
+Three biological dynamics emerge from Protocol~1 without ad-hoc split rules: (i)~\textbf{Y-junction glides}, as stretching $g_i$ elongates internal action distances $\ell_{ij}^{\mathrm{act}} \propto \sqrt{g_i g_j}$ and shifts $\phi_i$ so peripheral nodes yield to calm neighboring nuclei; (ii)~\textbf{organic peak splitting}, as growth traps inhibitor at over-wide peaks while stretching metric edge lengths $\sqrt{g_i g_j}/\tilde{a}_{ij}$ past $r_{\mathrm{ref}}$ so daughter peaks nucleate inside the hotspot; and (iii)~\textbf{zero pinning bias}, because hotspots drive pure metric growth ($S_i^{\mathrm{ext}} = 0$) rather than positive constant sources that pin a wide hotspot to a monolithic plateau.
 
-\begin{theorem}[Decentralized Complexity, Coherence \& Exact Equivalence]
+\begin{theorem}[Decentralized Complexity, Exact Algebraic Equivalence \& Connectedness at Quiescence]
 \label{thm:decentralized}
-Protocol~1 has zero central coordinator and zero SPOF. Each PDE round sends strictly $\deg(i)$ constant-size messages per vertex ($2|E|$ total, independent of global $N$ and agent count $K$), reproduces the centralized vectorized PDE state to floating-point precision ($<10^{-12}$), and every resulting agent territory $B_p = \{i : \mathrm{owner}_i = p\}$ is guaranteed to induce a connected subgraph of $G$.
+Once $(D_u, D_v, r_{\mathrm{ref}})$ are initialized, Protocol~1 operates with zero central coordinator and zero runtime SPOF. Each Phase~1 PDE round sends strictly $\deg(i)$ constant-size $O(1)$ messages per vertex ($2|E|$ total, independent of $N$ and $K$) and is algebraically identical over $\R$ to the vectorized update \eqref{eq:ext_u}--\eqref{eq:ext_v}. When $r_{\mathrm{ref}} > 0$, Phase~2 forwards $O(|B_{r_{\mathrm{ref}}}(i)|)$-sized distance maps over bounded hops. Upon quiescence of Phase~3 under strict lexicographic $(\mathrm{dist}_i, \mathrm{owner}_i)$ relaxation (requiring at most $\max_p \mathrm{depth}_{\mathrm{hop}}(T_p) \le n - 1$ rounds), every resulting agent territory $B_p = \{i : \mathrm{owner}_i = p\}$ induces a connected subgraph of $G$.
 \end{theorem}
 
 \begin{proof}
-Locality follows directly from \eqref{eq:conductance}: $c_{ij}(t)$ depends exclusively on endpoint quantities $(m_i, d_i, g_i)$ and $(m_j, d_j, g_j)$, so each synchronous round exchanges one $O(1)$ message per directed edge, matching the sparse matrix-vector flux $L_{c(t)} u$ identically. Connectedness holds because $\ell_{ij}^{\mathrm{act}} > 0$ strictly: Bellman--Ford converges to a shortest-path forest rooted at active peaks, and every prefix of a shortest path from peak $p$ to node $i$ also belongs to $B_p$.
+Locality of Phase~1 follows from \eqref{eq:conductance}: $c_{ij}(t)$ depends exclusively on endpoint tuples $(m_i, d_i, g_i)$ and $(m_j, d_j, g_j)$, matching the sparse matrix-vector flux $L_{c(t)} u$ identically over $\R$. In Phase~3, every edge weight satisfies $\ell_{ij}^{\mathrm{act}} > 0$ strictly. Under strict lexicographic minimization of $(\mathrm{dist}_i, \mathrm{owner}_i)$, no zero-weight or negative cycles exist, and the Bellman--Ford relaxation converges in at most the maximum hop depth of the winning shortest-path forest ($\le n - 1$ rounds). Because strict lexicographic optimality satisfies the optimal-substructure property, if vertex $y \neq p$ has winning path through parent $x$, then $x$ must also achieve its own unique lexicographic optimum via peak $p$ with strictly smaller hop rank, guaranteeing a path from $p$ to $y$ inside $B_p$.
 \end{proof}
 
-\subsection{Asynchronous Imperfect Networks \& Conservative Cell Mitosis}
+\subsection{Asynchronous Imperfect Networks \& Online Cell Mitosis}
 \label{sec:async_mitosis}
 
-Real multi-machine agent clusters lack global barriers: links introduce variable latency, out-of-order delivery, duplicates, and transient packet loss. A naive asynchronous stencil computing $c_{ij}(u_i - \hat{u}_j)$ independently at both endpoints breaks conservation because stale views make forward and reverse edge fluxes asymmetric.
+Real distributed clusters lack global synchronization barriers: links suffer jitter, reordering, duplicates, and transient packet drops. A naive asynchronous stencil computing $c_{ij}(u_i - \hat{u}_j)$ independently at both endpoints breaks diffusive mass conservation because stale neighbor views make forward and reverse edge fluxes asymmetric.
 
-To achieve barrier-free distributed conservation, each undirected edge $e = (i, j)$ ($i < j$) maintains a \textbf{monotonic pairwise cumulative flux-ledger CRDT}: owner $i$ debits $U_i \gets U_i - \delta_e$, increments its cumulative ledger $\Phi_{i\to j} \gets \Phi_{i\to j} + \delta_e$ with sequence number $\mathrm{seq}_{i\to j}$, and transmits the idempotent total $(\mathrm{seq}_{i\to j}, \Phi_{i\to j})$. Receiver $j$ ignores any packet with $\mathrm{seq} \le \mathrm{seq}^{\mathrm{app}}_{j\leftarrow i}$; upon receiving any newer packet—even if arbitrary prior packets were dropped—$j$ credits $U_j \gets U_j + (\Phi_{i\to j} - \Phi^{\mathrm{app}}_{j\leftarrow i})$ and sets $\Phi^{\mathrm{app}}_{j\leftarrow i} \gets \Phi_{i\to j}$.
+To guarantee exact diffusive transport conservation without global barriers, each canonical undirected edge $e = (i, j)$ ($i < j$) maintains a \textbf{sequence-guarded monotonic pairwise cumulative flux-ledger CRDT}. Owner $i$ computes flux $\delta_e$ from its local state and cached peer state, debits $U_i \gets U_i - \delta_e$, increments its strictly monotonic sequence counter $\mathrm{seq}_{i\to j} \gets \mathrm{seq}_{i\to j} + 1$ and cumulative ledger $\Phi_{i\to j} \gets \Phi_{i\to j} + \delta_e$, and sends $(\mathrm{seq}_{i\to j}, \Phi_{i\to j}, u_i^{\mathrm{new}}, v_i^{\mathrm{new}}, g_i^{\mathrm{new}})$ to $j$ (while $j$ periodically sends lightweight reverse \texttt{PeerStateAck} messages carrying $(\mathrm{seq}^{\mathrm{ack}}, u_j, v_j, g_j)$ back to $i$). Receiver $j$ ignores any ledger with $\mathrm{seq} \le \mathrm{seq}^{\mathrm{app}}_{j\leftarrow i}$; upon receiving any strictly newer ledger—even if arbitrary prior packets were dropped or reordered—$j$ credits $U_j \gets U_j + (\Phi_{i\to j} - \Phi^{\mathrm{app}}_{j\leftarrow i})$ and sets $(\mathrm{seq}^{\mathrm{app}}_{j\leftarrow i}, \Phi^{\mathrm{app}}_{j\leftarrow i}) \gets (\mathrm{seq}_{i\to j}, \Phi_{i\to j})$.
 
-Complementing metric expansion $g_i(t)$, when a single coarse atomic node grows beyond $m_i g_i(t) > \theta_{\mathrm{mit}}\lambda_0$, \textbf{conservative biological cell mitosis} divides vertex $i$ into daughter cells $(i_a, i_b)$ with $m_{i_a} + m_{i_b} = m_i$, $g_{i_a} = g_{i_b} = g_i$, inherited $(u_i, v_i)$, and a strong intra-cell bond $w_{i_a i_b} = 2.0$.
+Complementing continuous metric stretch $g_i(t)$, when a single coarse atomic vertex's \emph{current} grown volume exceeds $m_i g_i(t) > \theta_{\mathrm{mit}}\lambda_0$ mid-execution, \textbf{online conservative biological cell mitosis} divides vertex $i$ into daughter cells $(i_a, i_b)$ with $m_{i_a} + m_{i_b} = m_i$, $g_{i_a} = g_{i_b} = g_i$, inherited live fields $(u_i, v_i)$, and an intra-cell bond $w_{i_a i_b} = 2.0$.
 
-\begin{theorem}[Asynchronous Flux-Ledger Conservation \& Conservative Mitosis]
+\begin{theorem}[Asynchronous Diffusive Flux-Ledger Conservation \& Conservative Mitosis]
 \label{thm:async}
-Define the in-flight mass on canonical edge $e = (i < j)$ as $Q_e^{\mathrm{flight}}(t) = \Phi_{i\to j}(t) - \Phi^{\mathrm{app}}_{j\leftarrow i}(t)$. Under arbitrary asynchronous activation schedules, unbounded delivery delays, packet reordering, duplicate deliveries, and arbitrary transient packet drops:
+Assume pure diffusive transport and metric growth ($f = h = S^{\mathrm{ext}} = 0$) starting from zero edge ledgers $\Phi_{i\to j}(0) = \Phi^{\mathrm{app}}_{j\leftarrow i}(0) = 0$, with strictly increasing sequence counters $\mathrm{seq}_{i\to j}$ on canonical edges $e = (i < j)$. Define in-flight mass $Q_e^{\mathrm{flight}}(t) = \Phi_{i\to j}(t) - \Phi^{\mathrm{app}}_{j\leftarrow i}(t)$. Under arbitrary asynchronous activation schedules, unbounded delivery delays, packet reordering, duplicates, and arbitrary transient packet drops:
 \begin{enumerate}
-  \item Every send transition and every idempotent receive transition preserves total extensive + in-flight mass identically:
+  \item Every send transition, sequence-guarded receive transition, and local metric-dilution update $u_i \gets \frac{m_i g_i}{m_i g_i^{\mathrm{new}}} u_i$ preserves total vertex + in-flight extensive mass identically (and symmetrically for $V_i$ when $h = 0$):
   \begin{equation}
     \sum_{i \in V} M_i(t) u_i(t) \;+\; \sum_{e \in E} Q_e^{\mathrm{flight}}(t) \;\equiv\; Q(0).
     \label{eq:async_cons}
   \end{equation}
-  \item Upon eventual delivery of the latest ledger on each edge (quiescence), $Q_e^{\mathrm{flight}} = 0$ and $\sum_{i \in V} M_i u_i \equiv Q(0)$.
-  \item Conservative cell mitosis preserves extensive mass identically: $(m_{i_a} g_i) u_i + (m_{i_b} g_i) u_i \equiv (m_i g_i) u_i$.
+  \item Upon quiescence (no further sends on $e$) and eventual delivery of the latest ledger $(\mathrm{seq}_{i\to j}, \Phi_{i\to j})$ on every edge, $Q_e^{\mathrm{flight}} = 0$ and $\sum_{i \in V} M_i u_i \equiv Q(0)$.
+  \item Performed at edge quiescence (or migrating incident edge ledgers intact), conservative cell mitosis preserves extensive mass identically: $(m_{i_a} g_i) u_i + (m_{i_b} g_i) u_i \equiv (m_i g_i) u_i$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-On edge $e = (i, j)$, sending $\delta_e$ changes $U_i + U_j + (\Phi_{i\to j} - \Phi^{\mathrm{app}}_{j\leftarrow i})$ by $(-\delta_e) + 0 + (+\delta_e) = 0$. Receiving any ledger $\Phi_{\mathrm{rx}}$ with $\mathrm{seq} > \mathrm{seq}^{\mathrm{app}}$ changes the sum by $0 + (\Phi_{\mathrm{rx}} - \Phi^{\mathrm{app}}) - (\Phi_{\mathrm{rx}} - \Phi^{\mathrm{app}}) = 0$, regardless of how many earlier packets were dropped or reordered; stale/duplicate packets are no-ops. When $\Phi_{\mathrm{rx}} = \Phi_{i\to j}$, $Q_e^{\mathrm{flight}} = 0$. Mitosis conservation follows by distributivity of $g_i u_i$ over $m_{i_a} + m_{i_b} = m_i$.
+On edge $e = (i, j)$, sending $\delta_e$ shifts $U_i + U_j + (\Phi_{i\to j} - \Phi^{\mathrm{app}}_{j\leftarrow i})$ by $(-\delta_e) + 0 + (+\delta_e) = 0$. Receiving $(\mathrm{seq}_{\mathrm{rx}}, \Phi_{\mathrm{rx}})$ with $\mathrm{seq}_{\mathrm{rx}} \le \mathrm{seq}^{\mathrm{app}}$ is a no-op; with $\mathrm{seq}_{\mathrm{rx}} > \mathrm{seq}^{\mathrm{app}}$, it shifts the sum by $0 + (\Phi_{\mathrm{rx}} - \Phi^{\mathrm{app}}) - (\Phi_{\mathrm{rx}} - \Phi^{\mathrm{app}}) = 0$. Local metric dilution leaves $U_i = M_i u_i$ unchanged identically. At quiescence, when the latest packet arrives, either $\mathrm{seq}_{i\to j} > \mathrm{seq}^{\mathrm{app}}$ (setting $\Phi^{\mathrm{app}} = \Phi_{i\to j}$) or $\mathrm{seq}_{i\to j} = \mathrm{seq}^{\mathrm{app}}$ (already applied by sequence monotonicity), so $Q_e^{\mathrm{flight}} = 0$. Mitosis follows by distributivity of $g_i u_i$ over $m_{i_a} + m_{i_b} = m_i$.
 \end{proof}
 
-\subsection{Triple Independent Machine-Checked Verification}
+\begin{remark}[Algebraic Conservation vs.\ Asynchronous Stability]
+In the full reactive PDE ($f, h \neq 0$), diffusive transport transitions still inject zero conservation drift, so changes in $\sum_i U_i + \sum_e Q_e^{\mathrm{flight}}$ equal the exact discrete reaction-source sum. Moreover, while algebraic conservation \eqref{eq:async_cons} holds for unbounded delays, \emph{dynamical box invariance} (Theorem~\ref{thm:box}) under asynchrony requires bounded staleness (or a per-edge unacked credit window $W_{\max}$ with conservative $\Delta t$).
+\end{remark}
+
+\subsection{Machine-Checked Algebraic \& Real-Arithmetic Verification}
 \label{sec:formal}
 
-To guarantee zero algebraic or logical gaps, Theorems~\ref{thm:operator}--\ref{thm:async} are machine-checked across \textbf{three independent formal engines} (all executed automatically inside \texttt{pytest}: 18/18 passed; Table~\ref{tab:formal}):
+To guard core algebraic steps against sign, edge-case, and arithmetic mistakes while being completely transparent about mechanization boundaries, we verify the core lemmas of Theorems~\ref{thm:operator}--\ref{thm:async} and Proposition~\ref{prop:fork} across \textbf{three independent formal tools} executed automatically inside \texttt{pytest} (18/18 tests passing; Table~\ref{tab:formal}):
 \begin{enumerate}
-  \item \textbf{Lean~4.37.1 Proof Kernel} (\texttt{proofs/lean4/PomacanthusCore.lean}): Zero-Mathlib, zero-\texttt{sorry}, zero-custom-axiom constructive proofs of Theorems~1.2, 1.3, 1.4 (arbitrary $n$-vertex double-sum conservation), 4, 5 (structural-induction territory connectedness), and 6 (async send/recv/quiescence invariance + mitosis). \texttt{\#print axioms} confirms only Lean's standard core axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
-  \item \textbf{Z3~5.5.0 \texttt{nlsat} Complete Real-Arithmetic SMT} (\texttt{proofs/verify\_theorems\_z3.py}): Proves all 7 continuous real-valued theorems ($\forall \R_{>0}$) via \texttt{UNSAT} of their negations, including both necessity and sufficiency of Theorem~\ref{thm:passband}'s $\rho_{\mathrm{crit}}$, Courant--Fischer monotonicity, universal ceiling $\mu_{\max} \le 4/g_{\min}^2$, Theorem~\ref{thm:fork} forking threshold, and all four absorbing-box faces.
-  \item \textbf{SymPy~1.14 Symbolic Algebra} (\texttt{proofs/verify\_theorems\_symbolic.py}): Symbolically verifies unit-invariance, Jacobian $\kappa$-independence, and exact stationarity $\left.\frac{d\sigma}{d\mu}\right|_{\mu=\mu^*} \equiv 0$.
+  \item \textbf{Lean~4.37.1 Proof Kernel} (\texttt{proofs/lean4/PomacanthusCore.lean}): Zero-dependency, zero-\texttt{sorry} proofs of \textbf{11 theorems} using only Lean's standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). All arithmetic lemmas operate over exact integers ($\mathbb{Z}$, encoding the discrete algebraic cores of symmetry, 1-edge PSD, harmonic bound, Cauchy--Schwarz numerator, arbitrary $n$-vertex Reynolds double-sum, all 4 invariant-box reaction-drift faces, sequence-guarded single-edge async CRDT send/recv/quiescence, and mitosis), while \texttt{territory\_connected} proves path connectedness by strong induction on finite rank-decreasing predecessor trees.
+  \item \textbf{Z3~5.5.0 \texttt{nlsat} Complete Real-Arithmetic SMT} (\texttt{proofs/verify\_theorems\_z3.py}): Proves \textbf{11 real-valued ($\forall \R_{>0}$) algebraic, scalar, and per-edge/2-node lemmas} via \texttt{UNSAT} of their negations, including the sharp Cauchy--Schwarz $\le 2/g_{\min}^2$ edge bound, diagonal bound $b_{ii} < 2/g_{\min}^2$, 2-node Rayleigh monotonicity, continuous Turing passband necessity/sufficiency and peak inclusion $\mu^* \in (\mu_-, \mu_+)$, both Proposition~\ref{prop:fork} thresholds ($g_B^{-2}$ and $g_B^{-3/2}$), continuous 4-face inward drift, \emph{exact discrete explicit-Euler positive invariance} (Theorem~\ref{thm:box}.2), and single-edge async/dilution/mitosis conservation.
+  \item \textbf{SymPy~1.14 Symbolic Algebra} (\texttt{proofs/verify\_theorems\_symbolic.py}): Symbolically verifies unit-invariance, sharp $K_2$ ceiling tightness $\mu_1(K_2) \equiv 2$, 3-node Reynolds cancellation, Jacobian $\kappa$-independence, $\sigma'(\mu^*) \equiv 0$, strict concavity $\sigma''(\mu^*) < 0$, and all 4 invariant-box face identities for $S_{\max} \ge 0$.
 \end{enumerate}
+
+Full $n$-vertex spectral min--max theory, Nagumo ODE flow existence, and multi-node distributed state-machine mechanization in Mathlib4 remain outside the machine-checked core and are proved analytically above (see Sec.~\ref{sec:limits}).
 
 \begin{table}[t]
 \centering
-\caption{Triple independent machine-checked verification matrix across Theorems 1--6 (zero \texttt{sorry}, zero counterexamples).}
+\caption{Honest scope matrix of machine-checked lemmas (Lean~4 over $\mathbb{Z}$ / rank trees; Z3 \texttt{nlsat} over $\R_{>0}$; SymPy symbolic).}
 \label{tab:formal}
 \scriptsize
-\setlength{\tabcolsep}{3.0pt}
+\setlength{\tabcolsep}{2.6pt}
 \resizebox{\columnwidth}{!}{%
-\begin{tabular}{@{}lccc@{}}
+\begin{tabular}{@{}llll@{}}
 \toprule
-\textbf{Property / Theorem} & \textbf{Lean~4.37.1} & \textbf{Z3~5.5.0 (\texttt{nlsat})} & \textbf{SymPy~1.14} \\
+\textbf{Result} & \textbf{Lean~4.37.1 (0 \texttt{sorry})} & \textbf{Z3~5.5.0 (\texttt{nlsat}, $\R$)} & \textbf{SymPy~1.14} \\
 \midrule
-Thm.~1.1--1.2: Symmetry \& Ceiling $\le 4$ & \textbf{Proved} (0 \texttt{sorry}) & \textbf{UNSAT} ($\forall \R_{>0}$) & \textbf{Verified} \\
-Thm.~1.3: Courant--Fischer Monotonicity & \textbf{Proved} (Dirichlet) & \textbf{UNSAT} ($\forall \R_{>0}$) & \textbf{Verified} \\
-Thm.~1.4: Exact Reynolds Conservation & \textbf{Proved} ($\forall n : \mathbb{N}$) & — & \textbf{Verified} \\
-Thm.~2: $\rho_{\mathrm{crit}}$ Iff \& Peak $\mu^*$ & Mathlib4 spec & \textbf{UNSAT} (iff) & \textbf{Verified} \\
-Thm.~3: Forking Threshold $g_{\mathrm{split}}$ & — & \textbf{UNSAT} ($\forall \R_{>0}$) & \textbf{Verified} \\
-Thm.~4: 4-Face Absorbing Box & \textbf{Proved} (0 \texttt{sorry}) & \textbf{UNSAT} (4 faces) & \textbf{Verified} \\
-Thm.~5: 100\% Connected Territories & \textbf{Proved} (induction) & — & — \\
-Thm.~6: Async CRDT \& Cell Mitosis & \textbf{Proved} (3 thms) & \textbf{UNSAT} ($\forall \R$) & — \\
+Thm.~1.1--1.2 & Symm., 1-edge PSD, C--S ($\mathbb{Z}$) & Edge $\le 2/g_{\min}^2$, $b_{ii}$ ($\forall\R_{>0}$) & Unit-inv., $\mu_1(K_2)\equiv 2$ \\
+Thm.~1.3 & — (analytic min--max) & 2-node Rayleigh ($\forall\R_{>0}$) & 2-node $dR/dg_1 \le 0$ \\
+Thm.~1.4 & Double-sum ($\forall n:\mathbb{N}$, $\mathbb{Z}$) & — & 3-node $\mathbf{1}^\top L_c u \equiv 0$ \\
+Thm.~2 & — (analytic) & Cont.\ iff + $\mu^* \in (\mu_-,\mu_+)$ & Roots, $\sigma'=0$, $\sigma''<0$ \\
+Prop.~1 & — (analytic) & $g_B^{-2}$ \& $g_B^{-3/2}$ ($\forall\R_{>0}$) & Both thresholds \\
+Thm.~3 & All 4 box faces ($\mathbb{Z}$) & 4 faces + discrete Euler inv. & 4 faces ($S_{\max}\ge 0$) \\
+Thm.~4 & Rank-tree induction & — & — \\
+Thm.~5 & Seq-guarded 1-edge + mit. ($\mathbb{Z}$) & 1-edge + dil.\ + mit. ($\forall\R$) & — \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -349,212 +391,233 @@ Thm.~6: Async CRDT \& Cell Mitosis & \textbf{Proved} (3 thms) & \textbf{UNSAT} (
 \section{Empirical Evaluation}
 \label{sec:eval}
 
-We evaluate POMACANTHUS GDMO across five reproducible experiments (all code, seeds, and logs archived in \texttt{results/benchmark\_results.json}), comparing against five strong baselines: \textbf{Static Spectral} (recursive weighted Fiedler bisection), \textbf{Centralized Re-Sharder} (omniscient global spectral $K$-way re-partitioning), \textbf{Work-Stealing} (Cilk/Ray-style dynamic load balancer), \textbf{Static-Domain RD (NM10)} (Nakao--Mikhailov ablation with $g_i \equiv 1$ and source forcing only), and \textbf{Angelfish v0.1} (centralized heuristic Dijkstra penalty + $1.55\times$ split threshold). All kinetics use fixed universal defaults ($a=0.28, b=0.45, c=0.32, s=0.35, \kappa=0.18$, $\rho_{\mathrm{crit}} = 4.7885$, $\rho = 1.60\rho_{\mathrm{crit}} = 7.6615$).
+We evaluate POMACANTHUS GDMO across \textbf{six reproducible experiments} (archived in \texttt{results/benchmark\_results.json} and \texttt{results/exp6\_frontier\_results.json}) plus a live zero-dependency LLM integration case study (Sec.~\ref{sec:dogfood}). We compare against \textbf{six baselines}: \textbf{Static Spectral} (balanced recursive Fiedler bisection frozen at $t=0$; 0 runtime msgs), \textbf{Centralized Re-Sharder} (global recursive spectral $K$-way re-partitioning), \textbf{Incremental Local Split} (a strong low-churn centralized systems baseline that splits \emph{only} overloaded partitions $L_k > 1.35\,\lambda_0$ locally while keeping untouched territories frozen), \textbf{Work-Stealing} (decentralized Cilk/Ray-style random load balancer), \textbf{Static-Domain RD (NM10)} (Nakao--Mikhailov ablation with $g_i \equiv 1$ and source forcing only), and \textbf{Angelfish v0.1} (centralized heuristic Dijkstra penalty + $1.55\times$ split). Default kinetics are $a=0.28, b=0.45, c=0.32, s=0.35, \kappa=0.18$ ($\rho_{\mathrm{crit}} = 4.7885$), with $\rho = 1.60\rho_{\mathrm{crit}} = 7.6615$ in Experiments~2--6 ($\rho = 1.42\rho_{\mathrm{crit}}$ in the 1D ring spacetime demo, Exp.~1C).
+
+To avoid $K_1$ (agent-count) confounding, we report \textbf{both} raw Peak Overload ($\max_k L_k / \lambda_0$) and $K_1$-controlled \textbf{Peak-to-Mean Imbalance} ($\mathrm{P/M} = \max_k L_k / \bar{L}$) across every topology and repository.
 
 \subsection{Experiment 1: Theorem Verification \& Morphogenesis}
 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig1_morphogenesis_spacetime.pdf}
-  \caption{\textbf{Experiment 1 (Spacetime Morphogenesis on a 64-Node Ring).} (a) Adiabatic uniform domain growth ($g: 1.0 \to 2.4$) produces textbook \emph{Pomacanthus} stripe intercalations and peak-splitting forks. (b) Localized hotspot growth around $i=3$ splits the hotspot peak into three focused agents ($[0,3,7]$) while far-field stripes ($i=17, 30, 42, 55$) remain motionless (zero far-field churn). (c) Active agent count $K(g)$ climbs in discrete bifurcations ($5 \to 6 \to 7 \to 8 \to 10$) while the effective Riemannian wavelength $\bar{\lambda}(g) = gN/K(g)$ stays homeostatically regulated near $\lambda_0$.}
+  \caption{\textbf{Experiment 1 (Spacetime Morphogenesis on a 64-Node Ring).} (a) Adiabatic uniform domain growth ($g: 1.0 \to 2.4$) drives discrete \emph{Pomacanthus} stripe intercalations and peak-splitting forks. (b) Localized hotspot growth around $i=3$ splits the hotspot peak into three agents ($[0,3,7]$) while far-field stripes ($i=17, 30, 42$) remain stationary and peak $54$ shifts by just 1 node to $55$. (c) Active agent count $K(g)$ climbs in discrete steps ($5 \to 6 \to 7 \to 8 \to 10$) while effective Riemannian spacing $gN/K(g)$ (in nodes, target $16$) stays homeostatically regulated.}
   \label{fig:morphogenesis}
 \end{figure*}
 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=0.90\textwidth]{figures/fig2_spectral_theory.pdf}
-  \caption{\textbf{Experiment 1 (Spectral Theory Verification).} (a) Exact dispersion curve $\mathrm{Re}\,\sigma(\mu)$ on SBM-96 with passband $[0.15, 0.89]$ and $\mu^*=0.39$; hotspot growth compresses eigenvalues leftward into the passband (Theorem~\ref{thm:operator}.3). (b) Empirical $\mu_{\max}$ stays strictly below Theorem~\ref{thm:operator}'s universal ceiling $4.0$ across $10^6\times$ mass skew on hub-dominated scale-free graphs.}
+  \caption{\textbf{Experiment 1 (Spectral Theory Verification).} (a) Exact dispersion curve $\mathrm{Re}\,\sigma(\mu)$ on SBM-96 with passband $[0.15, 0.89]$ and $\mu^*=0.39$; hotspot growth compresses eigenvalues leftward into the passband (Theorem~\ref{thm:operator}.3). (b) Empirical $\mu_{\max}$ on an 80-node Barab\'asi--Albert graph stays strictly below Theorem~\ref{thm:operator}.2's \emph{sharp} universal ceiling $2.0$ across $10^6\times$ vertex mass skew.}
   \label{fig:spectral}
 \end{figure*}
 
-Every theoretical guarantee holds to machine precision in automated formal and numerical verification (\texttt{pytest}: 18/18 passed, combining Lean~4.37.1, Z3~5.5.0 \texttt{nlsat}, SymPy~1.14, and numerical solvers):
+Every numerical and formal assertion passes automated checks (\texttt{pytest}: 18/18 passed):
 \begin{itemize}
-  \item \textbf{Reynolds Conservation (Theorem~\ref{thm:operator}.4):} Across 10 random graphs with heterogeneous 50-step growth ramps, maximum relative conservation error is $\mathbf{7.99 \times 10^{-16}}$ (mean $2.47 \times 10^{-16}$), matching the symbolic proof $\mathbf{1}^\top L_{c} u \equiv 0$.
-  \item \textbf{Universal Spectral Ceiling (Theorem~\ref{thm:operator}.2):} On an 80-node Barab\'asi--Albert scale-free graph with vertex mass skew swept from $1\times$ to $10^6\times$, $\mu_{\max}$ stays strictly bounded in $[1.33, 1.89] \ll 4.0$ (Figure~\ref{fig:spectral}b).
-  \item \textbf{Spacetime Forking \& Wavelength Conservation (Theorem~\ref{thm:fork}):} On a 64-node ring, adiabatic uniform growth ($g: 1.0 \to 2.4$) drives discrete stripe intercalations ($5 \to 10$ peaks) holding Riemannian wavelength $\bar{\lambda}(g)$ near $\lambda_0$ (Figure~\ref{fig:morphogenesis}a,c), while localized hotspot growth at $i=3$ splits the hotspot into three peaks ($[0,3,7]$) with zero far-field stripe drift (Figure~\ref{fig:morphogenesis}b).
-  \item \textbf{Exact 1-Hop Equivalence (Theorem~\ref{thm:decentralized}):} The strictly decentralized \texttt{DecentralizedActorSwarm} matches vectorized $(u,v,g)$ to $<10^{-12}$ and produces identical peaks and territories with $\le \Delta_{\max}$ messages/node/round.
+  \item \textbf{Reynolds Conservation (Theorem~\ref{thm:operator}.4):} Across 10 random SBM graphs with 50-step heterogeneous growth ramps, maximum relative conservation error is $\mathbf{7.99 \times 10^{-16}}$ (mean $2.47 \times 10^{-16}$).
+  \item \textbf{Sharp Spectral Ceiling $\le 2$ (Theorem~\ref{thm:operator}.2):} On an 80-node Barab\'asi--Albert scale-free graph with mass skew swept from $1\times$ to $10^6\times$, $\mu_{\max}$ stays strictly bounded in $[1.33, 1.89] < 2.0$ (Figure~\ref{fig:spectral}b), while $K_2$ with $10^6\times$ mass skew attains $\mu_1 = 2.0000000000$ to machine precision.
+  \item \textbf{Spacetime Forking (Proposition~\ref{prop:fork}):} On a 64-node ring, adiabatic uniform growth ($g: 1.0 \to 2.4$) drives discrete stripe intercalations ($5 \to 6 \to 7 \to 8 \to 10$ peaks; Figure~\ref{fig:morphogenesis}a,c), while localized hotspot growth around $i=3$ splits the hotspot into three peaks ($[0,3,7]$) with stationary far-field peaks ($[17, 30, 42]$) and only a 1-node boundary shift ($54 \to 55$; Figure~\ref{fig:morphogenesis}b).
+  \item \textbf{Exact 1-Hop Equivalence (Theorem~\ref{thm:decentralized}):} Over 60 heterogeneous growth steps, the pure message-passing \texttt{DecentralizedActorSwarm} matches vectorized $(u,v,g)$ to $<10^{-12}$ (IEEE-754) and yields identical peaks and territories.
 \end{itemize}
 
 \subsection{Experiment 2: Dynamic Hotspot Stress Benchmark}
 
-We stress-test all six protocols across four diverse graph families (5 random seeds each, mean $\pm$ std reported in Table~\ref{tab:exp2} and Figure~\ref{fig:hotspots}): (A)~\textbf{SBM Single Hotspot} ($6\times 16=96$ nodes, 1 module grows $3.0\times$); (B)~\textbf{SBM Dual Hotspots} (2 non-adjacent modules grow $2.8\times$); (C)~\textbf{Scale-Free Hub Mesh} ($N=120$, top hub + neighborhood grows $3.0\times$); and (D)~\textbf{Hierarchical Tree DAG} ($N=121$, one main subtree grows $3.0\times$).
+We stress-test all seven protocols across four graph families (5 seeds each; Table~\ref{tab:exp2}, Figure~\ref{fig:hotspots}): (A)~\textbf{SBM Single Hotspot} ($6\times 16=96$, 1 module grows $3.0\times$); (B)~\textbf{SBM Dual Hotspots} ($96$, 2 non-adjacent modules grow $2.8\times$); (C)~\textbf{Hierarchical Tree DAG} ($N=121$, one branch grows $3.0\times$); and (D)~\textbf{Scale-Free Hub Mesh} ($N=120$, top hub + 1-hop neighborhood grows $3.0\times$).
 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig3_hotspot_benchmarks.pdf}
-  \caption{\textbf{Experiment 2 (Dynamic Hotspot Stress Benchmark, 5 Seeds Each).} (a) Quality--locality Pareto frontier on SBM Dual Hotspots: POMACANTHUS GDMO occupies the lower-left sweet spot, balancing overload ($1.40\times$) and low cut ($21.2\%$). (b) Context stability: GDMO achieves $5.5\text{--}13.5\times$ lower clean-region churn than Centralized Re-Sharding on modular and hierarchical graphs, and beats Centralized churn even on Scale-Free Hub Meshes ($0.302$ vs.\ $0.438$). (c) Peak overload across all topologies, reaching $1.02\times$ on Hierarchical Trees and reducing SBM overload $2.5\times$ vs.\ Static-Domain RD (NM10). (d) GDMO maintains $100\%$ connected territories across all topologies versus $49.6\%$ (Centralized) and $14.7\%$ (Work-Stealing).}
+  \caption{\textbf{Experiment 2 (Dynamic Hotspot Stress Benchmark, 7 Protocols $\times$ 5 Seeds).} (a) Quality--locality Pareto frontier on SBM Dual Hotspots: POMACANTHUS GDMO occupies the lower-left decentralized sweet spot ($1.40\times$ overload, $21.2\%$ cut). (b) Clean-region churn: GDMO achieves $5.5\text{--}13.5\times$ lower churn than Global Re-Sharding and even outperforms Incremental Local Split on SBM and Tree topologies ($4.2\text{--}6.2\%$ vs.\ $8.0\text{--}10.6\%$). (c) Peak overload across topologies. (d) GDMO maintains $100\%$ connected territories across all topologies versus $49.6\%$ (Global Re-Sharding), $49.8\%$ (Incremental Local Split), and $14.7\%$ (Work-Stealing).}
   \label{fig:hotspots}
 \end{figure*}
 
 \begin{table*}[t]
 \centering
-\caption{Experiment 2: Multi-topology dynamic hotspot results (5-seed mean $\pm$ std). Lower is better for Peak Overload, Cut\%, Clean Churn, and Msgs/Node; higher is better for Connected\%. Best decentralized values in \textbf{bold}.}
+\caption{Experiment 2: Multi-topology dynamic hotspot results (5-seed mean $\pm$ std). We report both raw Peak Overload ($\max L_k/\lambda_0$) and $K_1$-controlled Peak-to-Mean Imbalance (P/M). Per-round bottleneck \texttt{Msg/Nd} is max degree for RD protocols, $N$ for centralized adaptation ($0$ runtime for Static Spectral), and analytical $2\log_2 N$ fan-in proxy for Work-Stealing. Best \emph{decentralized} value(s) per metric in \textbf{bold}.}
 \label{tab:exp2}
 \scriptsize
-\setlength{\tabcolsep}{4.2pt}
+\setlength{\tabcolsep}{3.4pt}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}llccccccc@{}}
+\begin{tabular}{@{}llcccccccc@{}}
 \toprule
-\textbf{Topology} & \textbf{Protocol} & $K_0 \to K_1$ & \textbf{Peak Ov.} & \textbf{Cut (\%)} & \textbf{Conn. (\%)} & \textbf{Clean Churn} & \textbf{Hot Agents} & \textbf{Msg/Node} \\
+\textbf{Topology} & \textbf{Protocol} & $K_0 \to K_1$ & \textbf{Peak Ov.} & \textbf{P/M} & \textbf{Cut (\%)} & \textbf{Conn. (\%)} & \textbf{Clean Churn} & \textbf{Hot Ag.} & \textbf{Msg/Nd} \\
 \midrule
-\textbf{SBM Single} & \textbf{POMACANTHUS (GDMO)} & $8.0\to 10.0$ & $\mathbf{1.36 \pm 0.21}$ & $\mathbf{13.5 \pm 3.2}$ & \textbf{100.0} & $\mathbf{0.050 \pm 0.05}$ & 3.8 & \textbf{9.2} \\
-($N=96, 3.0\times$) & Static Spectral & $7.0\to 7.0$ & $2.80 \pm 0.53$ & $30.3 \pm 6.6$ & 57.1 & $0.000 \pm 0.00$ & 1.8 & 96.0 \\
-& Centralized Re-Sharder & $7.0\to 9.0$ & $1.18 \pm 0.01$ & $37.8 \pm 12.1$ & 57.8 & $0.403 \pm 0.07$ & 4.8 & 96.0 \\
-& Work-Stealing & $7.0\to 9.0$ & $1.12 \pm 0.01$ & $48.4 \pm 5.7$ & 13.3 & $0.107 \pm 0.04$ & 5.8 & 13.2 \\
-& Static-Domain RD (NM10) & $8.0\to 7.6$ & $3.21 \pm 0.52$ & $7.1 \pm 3.2$ & 100.0 & $0.050 \pm 0.05$ & 1.2 & 9.2 \\
-& Angelfish v0.1 (Heur.) & $7.0\to 8.0$ & $1.77 \pm 0.26$ & $9.6 \pm 1.6$ & 100.0 & $0.000 \pm 0.00$ & 2.6 & 96.0 \\
+\textbf{SBM Single} & \textbf{POMACANTHUS (GDMO)} & $8.0\to 10.0$ & $1.36 \pm 0.21$ & $1.52$ & $13.5 \pm 3.2$ & \textbf{100.0} & $\mathbf{0.050 \pm 0.05}$ & 3.8 & \textbf{9.2} \\
+($N=96, 3.0\times$) & Static Spectral & $7.0\to 7.0$ & $2.80 \pm 0.53$ & $2.19$ & $30.3 \pm 6.6$ & 57.1 & $0.000 \pm 0.00$ & 1.8 & 0.0 \\
+& Centralized Re-Sharder & $7.0\to 9.0$ & $1.18 \pm 0.01$ & $1.19$ & $37.8 \pm 12.1$ & 57.8 & $0.403 \pm 0.07$ & 4.8 & 96.0 \\
+& Incremental Local Split & $7.0\to 9.8$ & $1.27 \pm 0.07$ & $1.38$ & $37.8 \pm 5.6$ & 54.9 & $0.080 \pm 0.05$ & 4.0 & 96.0 \\
+& Work-Stealing (Decent.) & $7.0\to 9.0$ & $\mathbf{1.12 \pm 0.01}$ & \textbf{1.13} & $48.4 \pm 5.7$ & 13.3 & $0.107 \pm 0.04$ & 5.8 & 13.2 \\
+& Static-Domain RD (NM10) & $8.0\to 7.6$ & $3.21 \pm 0.52$ & $2.72$ & $\mathbf{7.1 \pm 3.2}$ & \textbf{100.0} & $\mathbf{0.050 \pm 0.05}$ & 1.2 & \textbf{9.2} \\
+& Angelfish v0.1 (Heur.) & $7.0\to 8.0$ & $1.77 \pm 0.26$ & $1.58$ & $9.6 \pm 1.6$ & 100.0 & $0.000 \pm 0.00$ & 2.6 & 96.0 \\
 \midrule
-\textbf{SBM Dual} & \textbf{POMACANTHUS (GDMO)} & $8.0\to 12.2$ & $\mathbf{1.40 \pm 0.18}$ & $\mathbf{21.2 \pm 4.2}$ & \textbf{100.0} & $\mathbf{0.062 \pm 0.06}$ & 7.2 & \textbf{9.2} \\
-($N=96, 2.8\times$) & Static Spectral & $7.0\to 7.0$ & $2.69 \pm 0.47$ & $30.3 \pm 6.6$ & 57.1 & $0.000 \pm 0.00$ & 4.2 & 96.0 \\
-& Centralized Re-Sharder & $7.0\to 10.8$ & $1.37 \pm 0.02$ & $36.3 \pm 6.9$ & 63.3 & $0.341 \pm 0.07$ & 8.6 & 96.0 \\
-& Work-Stealing & $7.0\to 10.8$ & $1.10 \pm 0.04$ & $59.6 \pm 6.6$ & 18.5 & $0.163 \pm 0.06$ & 8.8 & 13.2 \\
-& Static-Domain RD (NM10) & $8.0\to 6.6$ & $3.50 \pm 0.29$ & $4.9 \pm 2.1$ & 100.0 & $0.100 \pm 0.04$ & 2.0 & 9.2 \\
-& Angelfish v0.1 (Heur.) & $7.0\to 9.0$ & $1.89 \pm 0.16$ & $16.0 \pm 2.4$ & 100.0 & $0.000 \pm 0.00$ & 4.6 & 96.0 \\
+\textbf{SBM Dual} & \textbf{POMACANTHUS (GDMO)} & $8.0\to 12.2$ & $1.40 \pm 0.18$ & $1.58$ & $21.2 \pm 4.2$ & \textbf{100.0} & $\mathbf{0.062 \pm 0.06}$ & 7.2 & \textbf{9.2} \\
+($N=96, 2.8\times$) & Static Spectral & $7.0\to 7.0$ & $2.69 \pm 0.47$ & $1.77$ & $30.3 \pm 6.6$ & 57.1 & $0.000 \pm 0.00$ & 4.2 & 0.0 \\
+& Centralized Re-Sharder & $7.0\to 10.8$ & $1.37 \pm 0.02$ & $1.38$ & $36.3 \pm 6.9$ & 63.3 & $0.341 \pm 0.07$ & 8.6 & 96.0 \\
+& Incremental Local Split & $7.0\to 11.2$ & $1.24 \pm 0.09$ & $1.30$ & $41.4 \pm 6.0$ & 64.3 & $0.091 \pm 0.07$ & 7.8 & 96.0 \\
+& Work-Stealing (Decent.) & $7.0\to 10.8$ & $\mathbf{1.10 \pm 0.04}$ & \textbf{1.11} & $59.6 \pm 6.6$ & 18.5 & $0.163 \pm 0.06$ & 8.8 & 13.2 \\
+& Static-Domain RD (NM10) & $8.0\to 6.6$ & $3.50 \pm 0.29$ & $2.14$ & $\mathbf{4.9 \pm 2.1}$ & \textbf{100.0} & $0.100 \pm 0.04$ & 2.0 & \textbf{9.2} \\
+& Angelfish v0.1 (Heur.) & $7.0\to 9.0$ & $1.89 \pm 0.16$ & $1.59$ & $16.0 \pm 2.4$ & 100.0 & $0.000 \pm 0.00$ & 4.6 & 96.0 \\
 \midrule
-\textbf{Hierarchical} & \textbf{POMACANTHUS (GDMO)} & $9.2\to 21.6$ & $\mathbf{1.02 \pm 0.07}$ & $\mathbf{18.6 \pm 1.2}$ & \textbf{100.0} & $\mathbf{0.042 \pm 0.04}$ & 15.8 & \textbf{6.0} \\
-\textbf{Tree DAG} & Static Spectral & $7.0\to 7.0$ & $3.96 \pm 1.11$ & $44.6 \pm 1.4$ & 17.1 & $0.000 \pm 0.00$ & 3.0 & 121.0 \\
-($N=121, 3.0\times$) & Centralized Re-Sharder & $7.0\to 12.0$ & $1.51 \pm 0.03$ & $52.9 \pm 2.8$ & 28.3 & $0.566 \pm 0.03$ & 8.0 & 121.0 \\
-& Work-Stealing & $7.0\to 12.0$ & $1.13 \pm 0.03$ & $69.3 \pm 2.4$ & 3.3 & $0.116 \pm 0.02$ & 9.0 & 13.8 \\
-& Static-Domain RD (NM10) & $9.2\to 11.4$ & $2.13 \pm 0.56$ & $9.5 \pm 2.3$ & 100.0 & $0.069 \pm 0.07$ & 5.6 & 6.0 \\
-& Angelfish v0.1 (Heur.) & $7.0\to 9.0$ & $3.42 \pm 1.28$ & $7.4 \pm 0.9$ & 100.0 & $0.003 \pm 0.00$ & 4.4 & 121.0 \\
+\textbf{Hierarchical} & \textbf{POMACANTHUS (GDMO)} & $9.2\to 21.6$ & $\mathbf{1.02 \pm 0.07}$ & $1.82$ & $18.6 \pm 1.2$ & \textbf{100.0} & $\mathbf{0.042 \pm 0.04}$ & 15.8 & \textbf{6.0} \\
+\textbf{Tree DAG} & Static Spectral & $7.0\to 7.0$ & $3.96 \pm 1.11$ & $2.30$ & $44.6 \pm 1.4$ & 17.1 & $0.000 \pm 0.00$ & 3.0 & 0.0 \\
+($N=121, 3.0\times$) & Centralized Re-Sharder & $7.0\to 12.0$ & $1.51 \pm 0.03$ & $1.50$ & $52.9 \pm 2.8$ & 28.3 & $0.566 \pm 0.03$ & 8.0 & 121.0 \\
+& Incremental Local Split & $7.0\to 13.6$ & $1.30 \pm 0.04$ & $1.46$ & $61.0 \pm 3.7$ & 17.7 & $0.106 \pm 0.07$ & 9.6 & 121.0 \\
+& Work-Stealing (Decent.) & $7.0\to 12.0$ & $1.13 \pm 0.03$ & \textbf{1.13} & $69.3 \pm 2.4$ & 3.3 & $0.116 \pm 0.02$ & 9.0 & 13.8 \\
+& Static-Domain RD (NM10) & $9.2\to 11.4$ & $2.13 \pm 0.56$ & $1.90$ & $\mathbf{9.5 \pm 2.3}$ & \textbf{100.0} & $0.069 \pm 0.07$ & 5.6 & \textbf{6.0} \\
+& Angelfish v0.1 (Heur.) & $7.0\to 9.0$ & $3.42 \pm 1.28$ & $2.46$ & $7.4 \pm 0.9$ & 100.0 & $0.003 \pm 0.00$ & 4.4 & 121.0 \\
 \midrule
-\textbf{Scale-Free} & \textbf{POMACANTHUS (GDMO)} & $17.8\to 20.2$ & $\mathbf{1.66 \pm 0.52}$ & $53.6 \pm 2.4$ & \textbf{100.0} & $\mathbf{0.302 \pm 0.05}$ & 12.8 & 30.8 \\
-\textbf{Hub Mesh} & Static Spectral & $8.0\to 8.0$ & $1.85 \pm 0.20$ & $51.1 \pm 5.1$ & 65.0 & $0.000 \pm 0.00$ & 7.8 & 120.0 \\
-($N=120, 3.0\times$) & Centralized Re-Sharder & $8.0\to 11.0$ & $1.36 \pm 0.04$ & $61.5 \pm 3.3$ & 49.1 & $0.438 \pm 0.08$ & 10.0 & 120.0 \\
-& Work-Stealing & $8.0\to 11.0$ & $1.10 \pm 0.01$ & $67.7 \pm 3.6$ & 23.6 & $0.218 \pm 0.05$ & 10.2 & 13.8 \\
-& Static-Domain RD (NM10) & $17.8\to 16.8$ & $1.66 \pm 0.51$ & $52.6 \pm 1.7$ & 100.0 & $0.462 \pm 0.03$ & 12.6 & 30.8 \\
-& Angelfish v0.1 (Heur.) & $8.0\to 9.2$ & $2.40 \pm 0.29$ & $44.1 \pm 0.9$ & 100.0 & $0.206 \pm 0.04$ & 8.0 & 120.0 \\
+\textbf{Scale-Free} & \textbf{POMACANTHUS (GDMO)} & $17.8\to 20.2$ & $1.66 \pm 0.52$ & $2.98$ & $53.6 \pm 2.4$ & \textbf{100.0} & $0.302 \pm 0.05$ & 12.8 & 30.8 \\
+\textbf{Hub Mesh} & Static Spectral & $8.0\to 8.0$ & $1.85 \pm 0.20$ & $1.36$ & $51.1 \pm 5.1$ & 65.0 & $0.000 \pm 0.00$ & 7.8 & 0.0 \\
+($N=120, 3.0\times$) & Centralized Re-Sharder & $8.0\to 11.0$ & $1.36 \pm 0.04$ & $1.38$ & $61.5 \pm 3.3$ & 49.1 & $0.438 \pm 0.08$ & 10.0 & 120.0 \\
+& Incremental Local Split & $8.0\to 11.2$ & $1.32 \pm 0.03$ & $1.36$ & $57.0 \pm 3.3$ & 62.5 & $0.126 \pm 0.05$ & 10.8 & 120.0 \\
+& Work-Stealing (Decent.) & $8.0\to 11.0$ & $\mathbf{1.10 \pm 0.01}$ & \textbf{1.11} & $67.7 \pm 3.6$ & 23.6 & $\mathbf{0.218 \pm 0.05}$ & 10.2 & \textbf{13.8} \\
+& Static-Domain RD (NM10) & $17.8\to 16.8$ & $1.66 \pm 0.51$ & $2.48$ & $\mathbf{52.6 \pm 1.7}$ & \textbf{100.0} & $0.462 \pm 0.03$ & 12.6 & 30.8 \\
+& Angelfish v0.1 (Heur.) & $8.0\to 9.2$ & $2.40 \pm 0.29$ & $2.04$ & $44.1 \pm 0.9$ & 100.0 & $0.206 \pm 0.04$ & 8.0 & 120.0 \\
 \bottomrule
 \end{tabular}}
 \end{table*}
 
-Four findings stand out sharply:
+Four clear scientific conclusions emerge—including where GDMO wins decisively and where it trades off agent count:
 \begin{enumerate}
-  \item \textbf{Breaking the Orchestration Trilemma on Modular \& Tree Graphs:} On SBM Single/Dual Hotspots and Hierarchical Trees, GDMO simultaneously delivers near-optimal peak overload ($1.02\text{--}1.40\times$—beating even Work-Stealing's $1.13\times$ on trees), $3\text{--}4\times$ lower cross-agent edge cuts than Work-Stealing ($13.5\text{--}21.2\%$ vs.\ $48.4\text{--}69.3\%$), $100\%$ connected territories (vs.\ $3.3\text{--}18.5\%$ for Work-Stealing and $28.3\text{--}63.3\%$ for Centralized Re-Sharding), and only $4.2\text{--}6.2\%$ clean-region churn ($5.5\text{--}13.5\times$ less context thrashing than Centralized Re-Sharding's $34.1\text{--}56.6\%$).
-  \item \textbf{Causal Value of Growing-Domain Metric ($g_i$):} Ablating metric growth in Static-Domain RD (NM10) causes peak overload to surge from $1.36\times \to 3.21\times$ (SBM Single), $1.40\times \to 3.50\times$ (SBM Dual), and $1.02\times \to 2.13\times$ (Trees) because static diffusion cannot compress local eigenvalues to fork new agents ($1.2$ vs.\ $3.8$ hotspot agents on SBM Single).
-  \item \textbf{Upgrade Over Angelfish v0.1:} On Hierarchical Trees, GDMO cuts peak overload from $3.42\times$ (v0.1) down to $1.02\times$ while eliminating v0.1's centralized Dijkstra coordinator ($6.0$ vs.\ $121.0$ msgs/node).
-  \item \textbf{Hub Resilience via Unified $\tilde{a}_{ij}$ Metric:} Using the unified hub-debiased affinity $\tilde{a}_{ij}$ across both the PDE and recruitment distance cuts Scale-Free Hub Mesh overload to $1.66\times$ (beating Static Spectral's $1.85\times$ and v0.1's $2.40\times$), lowers clean churn to $0.302$ (beating Centralized's $0.438$ and NM10's $0.462$), and preserves $100\%$ connectedness with lower cut than Centralized ($61.5\%$) and Work-Stealing ($67.7\%$).
+  \item \textbf{Strong Decentralized Pareto Niche on Modular Graphs:} On SBM Single and Dual Hotspots, GDMO uses only $11\text{--}13\%$ more agents than centralized baselines ($K_1 = 10.0$ vs.\ $9.0$; $12.2$ vs.\ $10.8$), yet achieves $1.36\text{--}1.40\times$ peak overload ($1.52\text{--}1.58\times$ P/M), $100\%$ connected territories, $2.8\text{--}3.6\times$ lower edge cuts than Work-Stealing ($13.5\text{--}21.2\%$ vs.\ $48.4\text{--}59.6\%$), and lower clean churn ($5.0\text{--}6.2\%$) than \emph{both} Global Re-Sharding ($34.1\text{--}40.3\%$) and Incremental Local Split ($8.0\text{--}9.1\%$, which still incurs $37.8\text{--}41.4\%$ cuts and $55\text{--}64\%$ connectedness because initial spectral partitions cross module seams).
+  \item \textbf{Causal Value of Metric Growth ($g_i$):} Ablating metric growth in Static-Domain RD (NM10) surges peak overload from $1.36\times \to 3.21\times$ (SBM Single), $1.40\times \to 3.50\times$ (SBM Dual), and $1.02\times \to 2.13\times$ (Trees) because static diffusion cannot compress local eigenvalues to fork daughter agents ($1.2$ vs.\ $3.8$ hotspot agents on SBM Single).
+  \item \textbf{$K_1$ Transparency on Hierarchical Trees:} GDMO attains $1.02\times$ raw peak overload with $18.6\%$ cut, $100\%$ connectedness, and $4.2\%$ clean churn, but does so by spawning $K_1 = 21.6$ agents ($1.8\times$ the baseline $K_1 = 12.0$); controlling for $K_1$, its Peak-to-Mean imbalance is $1.82\times$ (vs.\ $1.50\times$ Global Re-Sharding and $1.13\times$ Work-Stealing).
+  \item \textbf{Hub-Dominated Operating Boundary:} On Scale-Free Hub Meshes, GDMO maintains $100\%$ connectedness and lower clean churn than Global Re-Sharding ($0.302$ vs.\ $0.438$), but overspawns agents ($17.8 \to 20.2$ vs.\ $11.0$, $\mathrm{P/M} = 2.98\times$), loses to Work-Stealing on churn ($0.218$) and hub bottleneck ($30.8$ vs.\ $13.8$), and gains no raw overload advantage over NM10 ($1.66\times$). We examine this boundary explicitly in Sec.~\ref{sec:limits}.
 \end{enumerate}
 
 \subsection{Experiment 3: Crash Fault Tolerance \& Self-Healing}
 
-We kill $25\%$ and $40\%$ of active agent peaks simultaneously mid-execution on SBM-96 and Grid-120 (Table~\ref{tab:healing} and Figure~\ref{fig:scale}a). While Static Spectral permanently loses $26\text{--}50\%$ of task coverage and Centralized Re-Sharding suffers total collapse ($0\%$ recovery) if the coordinator fails, GDMO executes a two-stage autonomous recovery: (i) surviving neighbor boundaries immediately glide across orphaned nodes to restore $100\%$ alive task coverage in Epoch~1, while (ii) localized unserved demand $S^{\mathrm{ext}}_{\mathrm{heal}}$ nucleates $3\text{--}9$ brand-new Turing peaks inside the orphaned subgraphs, restoring full swarm capacity ($K: 8 \xrightarrow{\text{kill }3} 5 \xrightarrow{\text{heal}} 9$ on SBM-96).
+We kill $25\%$ and $40\%$ of active agent peaks simultaneously mid-execution on SBM-96 and Grid-120 (Table~\ref{tab:healing} and Figure~\ref{fig:scale}a), masking dead incident edges as homogeneous Neumann boundaries and clearing $S_i^{\mathrm{ext}}$ once orphan territories recover. Static Spectral permanently loses $26\text{--}50\%$ of task coverage and an unreplicated coordinator loses $100\%$ on coordinator crash. Decentralized \textbf{Work-Stealing} also recovers $100\%$ coverage without an SPOF, \textbf{but shatters territory connectedness to $0.0\%$} and spikes edge cuts to $37.2\text{--}57.2\%$. In contrast, GDMO restores $100\%$ alive task coverage in Epoch~1 via neighbor boundary glides, nucleates $3\text{--}9$ fresh peaks in orphaned zones (settling cleanly back to $K=8$ on both SBM-96 drills with $1.16\times$ overload), and preserves \textbf{$100\%$ connected territories} with $13.7\text{--}36.2\%$ cuts.
 
 \begin{table}[t]
 \centering
-\caption{Experiment 3: Mid-flight agent crash self-healing results.}
+\caption{Experiment 3: Mid-flight agent crash self-healing (GDMO vs.\ Static Spectral and decentralized Work-Stealing).}
 \label{tab:healing}
 \scriptsize
-\setlength{\tabcolsep}{3.5pt}
+\setlength{\tabcolsep}{2.8pt}
 \resizebox{\columnwidth}{!}{%
-\begin{tabular}{@{}lccccc@{}}
+\begin{tabular}{@{}lcccccc@{}}
 \toprule
-\textbf{Scenario} & $K_0 \xrightarrow{\text{kill}} K_{\mathrm{heal}}$ & \textbf{New Nuc.} & \textbf{GDMO Cov.} & \textbf{Static Stuck} & \textbf{Coord Crash} \\
+\textbf{Scenario} & $K_0 \xrightarrow{\text{kill}} K_{\mathrm{end}}$ & \textbf{GDMO Cov / Conn} & \textbf{GDMO Cut / Ov} & \textbf{WS Conn / Cut} & \textbf{Static Cov} \\
 \midrule
-SBM-96 (25\%) & $8 \xrightarrow{-2} 9$ & 3 & $68.1\% \to \mathbf{100\%}$ & $64.6\%$ & $0\%$ \\
-SBM-96 (40\%) & $8 \xrightarrow{-3} 9$ & 4 & $51.6\% \to \mathbf{100\%}$ & $50.0\%$ & $0\%$ \\
-Grid-120 (25\%) & $9 \xrightarrow{-2} 12$ & 6 & $80.5\% \to \mathbf{100\%}$ & $74.2\%$ & $0\%$ \\
-Grid-120 (40\%) & $9 \xrightarrow{-4} 14$ & 9 & $53.4\% \to \mathbf{100\%}$ & $62.5\%$ & $0\%$ \\
+SBM-96 (25\%) & $8 \xrightarrow{-2} 8$ & $68.1\% \to \mathbf{100\%} / \mathbf{100\%}$ & $13.7\% / 1.16\times$ & $0.0\% / 44.7\%$ & $64.6\%$ \\
+SBM-96 (40\%) & $8 \xrightarrow{-3} 8$ & $51.6\% \to \mathbf{100\%} / \mathbf{100\%}$ & $15.7\% / 1.16\times$ & $0.0\% / 57.2\%$ & $50.0\%$ \\
+Grid-120 (25\%) & $9 \xrightarrow{-2} 11$ & $80.5\% \to \mathbf{100\%} / \mathbf{100\%}$ & $29.8\% / 1.53\times$ & $0.0\% / 37.2\%$ & $74.2\%$ \\
+Grid-120 (40\%) & $9 \xrightarrow{-4} 14$ & $53.4\% \to \mathbf{100\%} / \mathbf{100\%}$ & $36.2\% / 1.47\times$ & $0.0\% / 41.3\%$ & $62.5\%$ \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
 \subsection{Experiment 4: Scaling to \texorpdfstring{$N = 1{,}600$}{N = 1,600} Nodes}
 
-Scaling modular SBM workloads from $N=48$ to $N=1{,}600$ (Figure~\ref{fig:scale}b,c) confirms Theorem~\ref{thm:decentralized}: GDMO's maximum per-node coordination traffic remains flat at $8\text{--}12$ messages/round ($O(\Delta_{\max})$) while a centralized supervisor scales linearly to $1{,}600$ messages/round—a $\mathbf{133\times}$ bottleneck reduction at $N=1{,}600$. Meanwhile, our $O(s_0)$-local Dirichlet calibration organically spawns $K_0 = 67 \to K_1 = 70$ agents on the 64-module $N=1{,}600$ graph in $1.84\,$s ($0.30\,$ms/round), overtaking cubic $O(N^3)$ dense spectral re-sharding ($2.17\,$s at $N=1{,}000$) around $N \approx 750$.
+Scaling bounded-degree modular SBM graphs from $N=48$ to $N=1{,}600$ (Figure~\ref{fig:scale}b,c) confirms Theorem~\ref{thm:decentralized}: GDMO's maximum per-node fan-in remains flat at $8\text{--}12$ messages/round (mean $4.8\text{--}6.4$) versus $1{,}600$ for a centralized coordinator—a $133\times$ per-round bottleneck reduction at $N=1{,}600$. Thanks to Theorem~\ref{thm:operator}.2's sharp $\mu_{\max} \le 2$ step bound, GDMO adapts $N=1{,}600$ ($K_0=67 \to K_1=70$) in $1.09\,$s ($0.30\,$ms/round), outperforming dense $O(N^3)$ spectral re-sharding ($2.12\,$s at $N=1{,}000$) beyond $N \approx 620$. Importantly, we also account for the \textbf{iteration tax} of explicit-Euler PDEs: each adaptation takes $3{,}600$ PDE rounds ($36.8\,$M total local edge messages at $N=1{,}600$), and centralized sparse Lanczos/METIS partitioners are faster in wall-clock time whenever a single coordinator is architecturally acceptable (Sec.~\ref{sec:limits}).
 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig4_healing_and_scaling.pdf}
-  \caption{\textbf{Experiments 3 \& 4 (Crash Self-Healing and $O(\Delta)$ Decentralization Scaling).} (a) After killing $40\%$ of active agents on SBM-96 ($K: 8\to 5$), GDMO autonomously restores $100\%$ coverage and regenerates 4 fresh Turing peaks to $K=9$. (b) Per-node coordination traffic stays flat at $8\text{--}12$ msgs/round for GDMO vs.\ $O(N)$ explosion for centralized orchestration ($133\times$ lower at $N=1{,}600$). (c) Sparse $O(|E|)$ GDMO adaptation ($1.27\,$s at $N=1{,}000$) overtakes dense $O(N^3)$ spectral re-sharding ($2.17\,$s) near $N\approx 750$.}
+  \caption{\textbf{Experiments 3 \& 4 (Crash Self-Healing and $O(\Delta)$ Per-Round Scaling).} (a) After killing $40\%$ of active agents on SBM-96 ($K: 8\to 5$), GDMO restores $100\%$ alive coverage immediately and settles cleanly back to $K=8$ across the full 40-epoch horizon. (b) Per-node fan-in remains flat at $8\text{--}12$ msgs/round on bounded-degree SBMs vs.\ $O(N)$ coordinator fan-in ($133\times$ lower per round at $N=1{,}600$). (c) Sparse $O(|E|)$ GDMO runtime ($0.77\,$s at $N=1{,}000$; $1.09\,$s at $N=1{,}600$) vs.\ dense $O(N^3)$ spectral reference ($2.12\,$s at $N=1{,}000$).}
   \label{fig:scale}
 \end{figure*}
 
 \subsection{Experiment 5: Real Python Repository AST Graphs}
 
-Finally, we run all six protocols strictly read-only on AST/import dependency graphs extracted from four real Python repositories (\texttt{angelfish-swarm}, \texttt{verievolve}, \texttt{patty}, and \texttt{trajectorygate}), expanding the heaviest security/core module by $2.8\times$ (Table~\ref{tab:repos} and Figure~\ref{fig:repos}). With Dirichlet ball calibration, GDMO achieves $1.87\times$ peak overload and $10.5\%$ clean churn on \texttt{verievolve} (beating Static Spectral $2.06\times$, NM10 $4.13\times$, and Centralized churn $31.6\%$, while covering all $3/3$ slices of \texttt{verifier.py}), lowers \texttt{patty} overload to $2.82\times$ with $51.4\%$ cut (vs.\ $73.3\%$ Centralized and $82.0\%$ Work-Stealing), and maintains $100\%$ connected coherent territories across every repository (vs.\ $16.7\text{--}33.3\%$ for Work-Stealing and $50.0\text{--}58.3\%$ for Centralized on the larger repos). On the tiny 20-node \texttt{angelfish-swarm} graph where the hotspot consists of only two directly adjacent AST slices of \texttt{pde.py}, strict 1-hop peak separation limits internal splitting to 1 peak ($5.19\times$ overload vs.\ the $2.95\times$ single-slice atomic floor).
+We run all seven protocols strictly read-only on the largest connected AST/import components of four real Python repositories (\texttt{angelfish-swarm} v0.2, \texttt{verievolve}, \texttt{patty}, and \texttt{trajectorygate}), expanding a target module cluster by $2.8\times$ (complete baseline table in Table~\ref{tab:repos}; Figure~\ref{fig:repos}). Reporting all baselines uniformly exposes both strengths and limitations honestly:
+\begin{itemize}
+  \item \textbf{Connectedness \& Edge Cuts:} GDMO maintains \textbf{$100\%$ connected territories} on all four repositories (vs.\ $17\text{--}57\%$ for Work-Stealing and $50\text{--}86\%$ for Centralized Re-Sharding on the three larger repos), achieving the lowest dependency cut on \texttt{patty} ($51.4\%$ vs.\ $73.3\%$ Centralized / $82.0\%$ Work-Stealing) and \texttt{angelfish-swarm} ($22.8\%$ vs.\ $53.4\% / 55.4\%$).
+  \item \textbf{Load Imbalance \& Coarse-Atomic Floor:} On \texttt{verievolve}, GDMO improves overload over Static Spectral ($1.87\times$ vs.\ $2.06\times$) and NM10 ($4.13\times$) with lower clean churn ($0.105$) than Centralized ($0.316$) and Work-Stealing ($0.263$), though centralized baselines achieve tighter P/M ($1.44\text{--}1.45\times$ vs.\ $2.12\times$). On hub-heavy \texttt{trajectorygate} ($4.25\times$, $\mathrm{P/M}=4.91\times$) and tiny \texttt{angelfish-swarm} ($N=21$, hotspot = unsplit \texttt{pde.py} + \texttt{test\_pde.py\#s0,\#s1}, where GDMO contracts $K: 3 \to 2$ at $5.49\times$ overload vs.\ the $3.19\times$ single-file atomic floor), coarse atomic nodes and hub coupling expose the exact motivation for online cell mitosis (Experiment~6B).
+\end{itemize}
 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig5_real_repos.pdf}
-  \caption{\textbf{Experiment 5 (Real Python Codebase AST Graphs, Read-Only).} Comparison across four real software dependency graphs (\texttt{angelfish-swarm}, \texttt{verievolve}, \texttt{patty}, \texttt{trajectorygate}). GDMO achieves $100\%$ connected territories and lower dependency cuts on \texttt{patty} and \texttt{trajectorygate}, beats Static Spectral and NM10 overload on \texttt{verievolve} and \texttt{patty}, and illustrates the 2-node adjacent-slice boundary condition on tiny \texttt{angelfish-swarm}.}
+  \caption{\textbf{Experiment 5 (Real Python Codebase AST Graphs, Read-Only).} Uniform comparison across four real dependency graphs (\texttt{angelfish-swarm} v0.2 $N=21$, \texttt{verievolve} $N=22$, \texttt{patty} $N=64$, \texttt{trajectorygate} $N=68$). GDMO preserves $100\%$ connectedness and low cuts on \texttt{patty} and \texttt{angelfish-swarm}, while exposing coarse-atomic overload floors addressed by online mitosis in Experiment~6B.}
   \label{fig:repos}
 \end{figure*}
 
 \begin{table}[t]
 \centering
-\caption{Experiment 5: Real Python codebase AST benchmarks (read-only).}
+\caption{Experiment 5: Complete real Python repository AST benchmark (all 7 protocols, read-only, exact same repo snapshots as Exp.~6B).}
 \label{tab:repos}
 \scriptsize
-\setlength{\tabcolsep}{3.0pt}
+\setlength{\tabcolsep}{2.2pt}
 \resizebox{\columnwidth}{!}{%
-\begin{tabular}{@{}llcccc@{}}
+\begin{tabular}{@{}llcccccc@{}}
 \toprule
-\textbf{Repository} & \textbf{Protocol} & $K_0\to K_1$ & \textbf{Peak Ov.} & \textbf{Cut\%} & \textbf{Conn\%} \\
+\textbf{Repo} & \textbf{Protocol} & $K_0\to K_1$ & \textbf{Ov.} & \textbf{P/M} & \textbf{Cut\%} & \textbf{Conn\%} & \textbf{Churn} \\
 \midrule
-\texttt{verievolve} & \textbf{GDMO} & $5\to 7$ & \textbf{1.87} & 65.4 & \textbf{100} \\
-($N=22, E=62$) & Central Re-Shard & $5\to 6$ & 1.50 & 60.0 & 100 \\
-& Work-Stealing & $5\to 6$ & 1.09 & 77.8 & 33 \\
-& Static RD (NM10) & $5\to 4$ & 4.13 & 49.8 & 100 \\
+\texttt{verievolve} & \textbf{GDMO} & $5\to 7$ & $1.87$ & $2.12$ & $65.4$ & \textbf{100} & $\mathbf{0.105}$ \\
+($N=22,$ & Static Spectral & $5\to 5$ & $2.06$ & $1.66$ & $56.8$ & 100 & $0.000$ \\
+$E=62$) & Central Re-Shard & $5\to 6$ & $1.50$ & $1.45$ & $60.0$ & 100 & $0.316$ \\
+& Incr.\ Local Split & $5\to 8$ & $1.11$ & $1.44$ & $64.1$ & 100 & $0.053$ \\
+& Work-Stealing & $5\to 6$ & $\mathbf{1.09}$ & \textbf{1.06} & $77.8$ & 33 & $0.263$ \\
+& Static RD (NM10) & $5\to 4$ & $4.13$ & $2.67$ & $\mathbf{49.8}$ & \textbf{100} & $0.263$ \\
+& Angelfish v0.1 & $5\to 6$ & $1.54$ & $1.49$ & $67.3$ & 100 & $0.316$ \\
 \midrule
-\texttt{patty} & \textbf{GDMO} & $7\to 8$ & \textbf{2.82} & \textbf{51.4} & \textbf{100} \\
-($N=64, E=228$) & Central Re-Shard & $9\to 12$ & 1.57 & 73.3 & 58 \\
-& Work-Stealing & $9\to 12$ & 1.10 & 82.0 & 17 \\
-& Angelfish v0.1 & $9\to 10$ & 4.47 & 57.5 & 100 \\
+\texttt{patty} & \textbf{GDMO} & $7\to 8$ & $2.82$ & $1.82$ & $\mathbf{51.4}$ & \textbf{100} & $0.417$ \\
+($N=64,$ & Static Spectral & $9\to 9$ & $3.14$ & $2.28$ & $68.2$ & 56 & $0.000$ \\
+$E=228$) & Central Re-Shard & $9\to 12$ & $1.57$ & $1.52$ & $73.3$ & 58 & $0.375$ \\
+& Incr.\ Local Split & $9\to 15$ & $1.19$ & $1.44$ & $76.9$ & 60 & $0.146$ \\
+& Work-Stealing & $9\to 12$ & $\mathbf{1.10}$ & \textbf{1.07} & $82.0$ & 17 & $\mathbf{0.208}$ \\
+& Static RD (NM10) & $7\to 8$ & $3.05$ & $1.96$ & $60.4$ & \textbf{100} & $0.479$ \\
+& Angelfish v0.1 & $9\to 10$ & $4.47$ & $3.60$ & $57.5$ & 100 & $0.167$ \\
 \midrule
-\texttt{trajectorygate} & \textbf{GDMO} & $11\to 16$ & 4.25 & \textbf{53.3} & \textbf{100} \\
-($N=68, E=168$) & Central Re-Shard & $9\to 14$ & 1.53 & 76.9 & 50 \\
-& Work-Stealing & $9\to 14$ & 1.34 & 80.5 & 29 \\
-& Static RD (NM10) & $11\to 7$ & 6.22 & 41.1 & 100 \\
+\texttt{traj.gate} & \textbf{GDMO} & $11\to 16$ & $4.25$ & $4.91$ & $53.3$ & \textbf{100} & $0.392$ \\
+($N=68,$ & Static Spectral & $9\to 9$ & $2.75$ & $1.79$ & $73.8$ & 22 & $0.000$ \\
+$E=168$) & Central Re-Shard & $9\to 14$ & $1.53$ & $1.54$ & $76.9$ & 50 & $0.490$ \\
+& Incr.\ Local Split & $9\to 17$ & $1.35$ & $1.65$ & $78.2$ & 35 & $0.059$ \\
+& Work-Stealing & $9\to 14$ & $\mathbf{1.34}$ & \textbf{1.35} & $80.5$ & 29 & $\mathbf{0.118}$ \\
+& Static RD (NM10) & $11\to 7$ & $6.22$ & $3.14$ & $\mathbf{41.1}$ & \textbf{100} & $0.412$ \\
+& Angelfish v0.1 & $9\to 11$ & $6.62$ & $5.26$ & $39.8$ & 100 & $0.353$ \\
 \midrule
-\texttt{angelfish-swarm} & \textbf{GDMO} & $3\to 2$ & 5.19 & 24.0 & 100 \\
-($N=20, E=37$) & Central Re-Shard & $5\to 7$ & 2.95 & 47.5 & 100 \\
+\texttt{angelfish} & \textbf{GDMO} & $3\to 2$ & $5.49$ & \textbf{1.47} & $\mathbf{22.8}$ & \textbf{100} & $0.167$ \\
+($N=21,$ & Static Spectral & $5\to 5$ & $4.01$ & $2.69$ & $48.7$ & 40 & $0.000$ \\
+$E=38$) & Central Re-Shard & $5\to 7$ & $3.19$ & $3.00$ & $53.4$ & 86 & $0.444$ \\
+& Incr.\ Local Split & $5\to 6$ & $3.19$ & $2.57$ & $48.7$ & 67 & $0.000$ \\
+& Work-Stealing & $5\to 7$ & $\mathbf{3.19}$ & $3.00$ & $55.4$ & 57 & $\mathbf{0.056}$ \\
+& Static RD (NM10) & $3\to 5$ & $4.31$ & $2.89$ & $44.6$ & \textbf{100} & $0.333$ \\
+& Angelfish v0.1 & $5\to 5$ & $4.92$ & $3.30$ & $34.2$ & 100 & $0.222$ \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
-\subsection{Experiment 6: Asynchronous Imperfect Networks, Cell Mitosis \& 3,200-Node Monorepo}
+\subsection{Experiment 6: Asynchronous Imperfect Networks, Online Mitosis \& 3,200-Node Monorepo}
 \label{sec:exp6}
 
-We push GDMO into three frontier regimes (Figure~\ref{fig:frontier}, archived in \texttt{results/exp6\_frontier\_results.json}):
+We test three frontier regimes (Figure~\ref{fig:frontier}; \texttt{results/exp6\_frontier\_results.json}):
 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig6_async_and_mitosis.pdf}
-  \caption{\textbf{Experiment 6 (Asynchronous Packet-Loss CRDT \& Conservative Cell Mitosis).} (a) Across $0\%\text{--}45\%$ transient packet drops + $10\%$ duplicates + out-of-order delays on SBM-96, Theorem~\ref{thm:async}'s Flux-Ledger CRDT holds relative conservation error at $1.52 \times 10^{-16}$ (12 orders of magnitude cleaner than a naive asynchronous PDE stencil). (b) Asynchronous reactive morphogenesis maintains $100\%$ connected territories and steady $1.59\times$ peak overload even at $45\%$ packet loss. (c) Conservative biological cell mitosis slashes peak overload on coarse-atomic real repos from $5.49\times \to 2.22\times$ (\texttt{angelfish-swarm}) and $4.25\times \to 1.81\times$ (\texttt{trajectorygate}) at $100\%$ connectedness and zero mass error.}
+  \caption{\textbf{Experiment 6 (Asynchronous Flux-Ledger CRDT \& Online Conservative Cell Mitosis).} (a) Across $0\%\text{--}45\%$ transient packet drops + $10\%$ duplicates + out-of-order jitter on SBM-96, Theorem~\ref{thm:async}'s Flux-Ledger CRDT holds diffusive mass conservation error at $1.52 \times 10^{-16}$ vs.\ $0.14\text{--}0.21\%$ cumulative drift for a naive async stencil. (b) Live asynchronous reactive morphogenesis (evaluated \emph{without} forced quiescence flush via 1-hop decentralized recruitment) maintains $100\%$ connected territories and steady $1.59\times$ overload up to $45\%$ packet loss. (c) Online dynamic cell mitosis (triggered mid-growth, inheriting live $(u,v,g)$ with $<4\times 10^{-16}$ mass error) reduces GDMO peak overload from $5.49\times \to 4.21\times$ (\texttt{angelfish-swarm}) and $4.25\times \to 2.89\times$ (\texttt{trajectorygate}) at $100\%$ connectedness.}
   \label{fig:frontier}
 \end{figure*}
 
 \begin{enumerate}
-  \item \textbf{Asynchronous WAN Jitter \& Up to 45\% Packet Loss:} Running \texttt{AsyncFluxLedgerSwarm} on SBM-96 with random out-of-order latency ($1\text{--}5$ ticks), $10\%$ duplicate packets, and $0\%, 15\%, 30\%, 45\%$ transient packet drops locks instantaneous vertex + in-flight conservation error at $\mathbf{1.52 \times 10^{-16}}$ across every drop rate (vs.\ $0.06\text{--}0.09\%$ cumulative mass drift for naive asynchronous stencils, a $12$-order-of-magnitude separation), while preserving $100\%$ connected territories, $1.59\times$ peak overload, and $17.2\%$ edge cut even at $45\%$ loss. A live concurrent Python \texttt{asyncio} run of 96 independent node coroutines with random \texttt{asyncio.sleep} jitter and $25\%$ drops achieves $\mathbf{0.00 \times 10^{0}}$ mid-flight and post-quiescence error.
-  \item \textbf{Conservative Biological Cell Mitosis:} Applying \texttt{apply\_conservative\_mitosis} ($\theta_{\mathrm{mit}} = 0.55$) to the two coarse-atomic repositories from Experiment~5 subdivides heavy slices with $<10^{-15}$ mass error, slashing \texttt{angelfish-swarm} peak overload from $5.49\times \to \mathbf{2.22\times}$ (breaking even the $2.95\times$ single-slice atomic floor of Centralized/Work-Stealing, increasing hotspot focus $1 \to 4$ agents) and \texttt{trajectorygate} from $4.25\times \to \mathbf{1.81\times}$ ($6 \to 11$ hotspot agents, $53.1\%$ cut vs.\ $76.9\%$ Centralized / $80.5\%$ Work-Stealing), both at $100\%$ connectedness.
-  \item \textbf{Real 3,200-Node Python Monorepo (\texttt{openai\_bounty\_lab}):} Parsed strictly read-only into its largest connected AST component ($N = 3{,}200$ nodes, $|E| = 9{,}086$ weighted edges), POMACANTHUS GDMO completes full initial equilibration plus $2.8\times$ hotspot adaptation in $\mathbf{6.13\,\mathrm{s}}$—organically scaling from $K_0 = 222 \to K_1 = 268$ emergent agents ($38$ focused on the hotspot module), achieving $100\%$ connected territories, $46.6\%$ weighted cut, $26.7\%$ clean churn, and a mean per-node degree of $\mathbf{5.7}$ messages/round versus $3{,}200$ for a centralized supervisor ($\mathbf{561\times}$ lower mean coordination traffic).
+  \item \textbf{Asynchronous Jitter \& Up to 45\% Packet Loss:} Running \texttt{AsyncFluxLedgerSwarm} on SBM-96 under random latency ($1\text{--}5$ ticks), $10\%$ duplicates, and $0\%, 15\%, 30\%, 45\%$ transient drops ($1.83\,$M total ledger/ack packets across 96 nodes) holds pure-diffusion vertex + in-flight conservation error at $\mathbf{1.52 \times 10^{-16}}$ across every drop rate (vs.\ $0.14\text{--}0.21\%$ drift for naive async stencils). An in-process concurrent Python \texttt{asyncio} simulation of 96 node coroutines at $25\%$ drops achieves $\mathbf{1.93 \times 10^{-16}}$ mid-flight and post-quiescence error. Under full reactive morphogenesis evaluated \emph{without} a forced quiescence flush via decentralized 1-hop recruitment, GDMO retains $100\%$ connected territories, $1.59\times$ peak overload, and $17.2\%$ cut across all drop rates—and interestingly, a full reactive \texttt{NaiveAsyncPDESwarm} also settles into the same discrete Turing attractor ($1.59\times$, $17.2\%$), showing that while the CRDT ledger guarantees exact diffusive conservation, cubic saturation provides strong intrinsic noise resilience under bounded jitter.
+  \item \textbf{True Online Dynamic Cell Mitosis (Same-Graph Comparison):} Equilibrating first on the unsplit graph (zero future oracle at $t=0$) and triggering mitosis mid-growth on \emph{current} $m_i g_i(t) > 0.55\lambda_0$ preserves live extensive field mass $(M u)$ to $3.11\times 10^{-16}$ (\texttt{angelfish-swarm}) and $3.59\times 10^{-16}$ (\texttt{trajectorygate}), lowering GDMO peak overload from $5.49\times \to \mathbf{4.21\times}$ (\texttt{angelfish-swarm}, $N:21\to 28$, simultaneously \emph{improving} cut $22.8\% \to 18.6\%$ and P/M $1.47\times \to 1.13\times$!) and $4.25\times \to \mathbf{2.89\times}$ (\texttt{trajectorygate}, $N:68\to 71$, $100\%$ connected). Evaluating baselines on the \emph{exact same subdivided graphs} confirms the structural trade-off: Centralized Re-Sharding ($1.62\times / 1.60\times$) and Work-Stealing ($1.14\times / 1.10\times$) achieve lower overload on the split graphs, but degrade connectedness to $71.4\% / 21.4\%$ (Centralized) and $14.3\% / 7.1\%$ (Work-Stealing) with $58.9\text{--}85.7\%$ cuts.
+  \item \textbf{Real 3,200-Node Python Monorepo (\texttt{openai\_bounty\_lab}):} Parsed centrally ($49.75\,$s AST extraction) into its largest connected component ($N=3{,}200$, $|E|=9{,}086$, target $\lambda_0 = M_{\mathrm{tot}}/64$), GDMO runs $3{,}821$ PDE rounds ($69.4\,$M local edge messages) in $\mathbf{2.02\,\mathrm{s}}$ ($0.53\,$ms/step), maintaining $100\%$ connected territories, $46.6\%$ cut, and $27.1\%$ clean churn. Crucially, this stress test surfaces two real-world monorepo limits transparently: (a)~mean degree is $5.68$ ($563\times$ below $3{,}200$), but the heaviest hub has degree $\mathbf{508}$ ($6.3\times$ worst-case bottleneck reduction); and (b)~unconstrained local calibration overspawns $K: 221 \to 268$ (vs.\ target $64$), yielding $2.17\times$ peak overload but a low median load ratio of $0.18\times$ ($\mathrm{P/M} = 8.37\times$), motivating a concurrency budget governor in Sec.~\ref{sec:limits}.
 \end{enumerate}
 
-\subsection{Live End-to-End LLM Multi-Agent Case Study}
+\subsection{Qualitative End-to-End LLM Integration Case Study}
 \label{sec:dogfood}
 
-To validate GDMO beyond graph simulations, we ported the pure-stdlib Riemannian kernel into our production Antigravity plugin (\texttt{angelfish-swarm} v0.2, 27/27 tests, zero third-party dependencies) and executed a live, strictly read-only dogfood review against \texttt{angelfish-swarm} itself ($N=24$ AST slices, $|E|=39$ dependency edges, $\lambda_0 = 900$, 3\,min\,45\,s end-to-end):
-\begin{itemize}
-  \item \textbf{Wave~1 (5 Parallel Read-Only LLM Reviewers):} Discovered \textbf{30 deduplicated real findings} across the codebase without mutating a single byte of the target repository.
-  \item \textbf{Organic PDE Bifurcation:} Feeding Wave~1 findings into the conservative Riemannian PDE triggered \textbf{3 organic \texttt{bimodal\_activator\_peaks} splits} (\texttt{S01}$\to$\texttt{S01a,b}; \texttt{S02}$\to$\texttt{S02a,b}; \texttt{S04}$\to$\texttt{S04a,b}), expanding active territories from $5 \to 8$ purely through PDE mode-doubling (all below the fallback mass-threshold trigger).
-  \item \textbf{Wave~2 (Isolated Verified Patch Synthesis):} All \textbf{3/3 drafted patches} (\texttt{P01} hardening symlink/path/process safety in \texttt{verify.py}, +5 regression tests; \texttt{P02} quoting/validating \texttt{RunConfig} in \texttt{orchestrator.py}, +3 tests; \texttt{P03} fixing basename collisions, +1 test) passed independent isolated \texttt{pytest} gates ($32/32$, $30/30$, $28/28$) and \texttt{git apply --check}, with the pairwise conflict matrix automatically flagging \texttt{P02}$\leftrightarrow$\texttt{P03} and jointly verifying the combined low-risk \texttt{safe} preset (\texttt{P01+P02}) end-to-end.
-\end{itemize}
+As a practical integration sanity check (rather than a controlled multi-trial LLM benchmark), we ported the conservative Riemannian PDE kernel into our zero-dependency Antigravity plugin (\texttt{angelfish-swarm} v0.2, 27/27 unit tests) and executed a strictly read-only self-review on \texttt{angelfish-swarm} itself ($N=24$ total AST slices including 3 disconnected scripts, $|E|=39$, $\lambda_0=900$). For simplicity in a single-host CLI plugin, v0.2 fixes $(D_u, D_v) = (0.09, 0.72)$, couples finding density to a mild positive source $S_i^{\mathrm{ext}} \le 0.06$, and performs centralized Dijkstra partitioning and bimodal valley splitting. In Wave~1, 5 parallel read-only reviewers discovered 30 deduplicated findings; feeding finding density into the Riemannian PDE triggered 3 organic \texttt{bimodal\_activator\_peaks} splits (\texttt{S01}, \texttt{S02}, \texttt{S04}), expanding $5 \to 8$ territories (0 Y-junction glides, 20 findings deferred to stay within Wave~2 budget). Wave~2 synthesized 3/3 patches (\texttt{P01} hardening \texttt{verify.py}, +5 tests; \texttt{P02} hardening \texttt{orchestrator.py}, +3 tests; \texttt{P03} basename collision fix, +1 test) passing isolated \texttt{pytest} ($32/32, 30/30, 28/28$) and \texttt{git apply --check}; notably, the pairwise conflict matrix caught a same-file overlap between \texttt{P02} and \texttt{P03} and jointly verified the non-conflicting \texttt{P01+P02} bundle without mutating the target repository.
 
-\section{Limitations \& Open Frontiers}
+\section{Limitations \& Operating Envelope}
 \label{sec:limits}
 
-A rigorous systems evaluation must surface remaining boundaries:
+Our evaluation delineates both GDMO's Pareto sweet spot (modular/community-structured, bounded-degree task graphs) and five concrete boundaries requiring future work:
 \begin{enumerate}
-  \item \textbf{Adiabatic Growth Rate Condition:} As shown in continuous growing-domain theory \cite{crampin1999}, if the metric expansion rate $r = \dot{g}/g$ exceeds the linear Turing growth rate $\sigma(\mu^*)$, dilution temporarily damps the pattern until growth slows. Production orchestrators should rate-limit metric updates to $\dot{g}/g \le 0.25\,\sigma(\mu^*)$.
-  \item \textbf{Full Spectral Mechanization in Mathlib4:} While \texttt{PomacanthusCore.lean} compiles cleanly in Lean~4.37.1 with zero \texttt{sorry} for discrete graph conservation, Dirichlet energy, invariant-box signs, territory connectedness, async CRDT invariance, and mitosis—and Z3~5.5.0 \texttt{nlsat} covers the continuous real-arithmetic spectral inequalities—lifting full Courant--Fischer min--max eigenvalue proofs into Mathlib4's finite-dimensional Hilbert space library remains rewarding future work.
-  \item \textbf{Byzantine Faults:} Theorem~\ref{thm:async} tolerates crash faults, packet drops, reordering, and duplicates, assuming honest nodes do not forge arbitrary negative flux ledgers. Pairing signed edge ledgers with bounded-flux plausibility checks is a natural extension for untrusted multi-org swarms.
+  \item \textbf{Hub-Dominated Graphs \& Concurrency Budget Control:} On scale-free meshes and heavy-hub monorepos (\texttt{openai\_bounty\_lab}, $\Delta_{\max}=508$), high-degree hubs degrade per-round fan-in from $O(1)$ to $O(\Delta_{\max})$, and unconstrained local-ball calibration overspawns micro-agents ($K=221\to 268$ vs.\ target $64$, median load $0.18\times$). Adding a smooth lateral-inhibition schedule and a gossip-regulated nucleation threshold $\theta_{\mathrm{nuc}}(t)$ to enforce a hard concurrency cap $K \le K_{\max}$ is an immediate systems priority.
+  \item \textbf{Explicit-Euler Iteration Tax vs.\ Centralized Solvers:} While each Phase~1 round is $O(\deg(i))$ per vertex, reaching PDE equilibrium requires $10^3\text{--}10^4$ explicit steps ($3{,}600\text{--}3{,}821$ in Exps.~4 and 6C). Over real network RTTs, synchronous explicit stepping incurs high total message volume compared to sparse centralized partitioners (e.g., Lanczos or METIS \cite{karypis1998}); GDMO is best suited to continuous background territory maintenance where SPOF-free decentralization and subgraph connectedness outweigh one-shot batch speed, or accelerated with Chebyshev/semi-implicit local integrators.
+  \item \textbf{Adiabatic Growth Rate \& Task Completion ($\dot{g}_i < 0$):} Following \cite{crampin1999}, rapid expansion ($\dot{g}/g > \sigma(\mu^*)$) temporarily damps peaks until growth slows, so orchestrators should rate-limit $\dot{g}/g \le 0.25\,\sigma(\mu^*)$. Moreover, Theorem~\ref{thm:box} assumes $\dot{g}_i \ge 0$; shrinking $g_i$ upon task completion flips the sign of $-\frac{\dot{g}_i}{g_i} u_i$, so completed regions should either be retired via negative $S_i^{\mathrm{ext}}$ (keeping $g_i$ non-decreasing) or bounded by $\dot{g}_i / g_i \ge -r_{\mathrm{shrink}}$ absorbed into $a$.
+  \item \textbf{Same-File Write Locks \& Peak-ID Continuity:} Sub-file AST slicing and cell mitosis improve read/review load balance while keeping subgraphs connected, but two agents owning sibling slices of one file can still produce textual merge conflicts (as seen in \texttt{P02}$\leftrightarrow$\texttt{P03}); write phases should pair GDMO with file-level lease locks and explicit peak-ID state handoff when a nucleus shifts by one hop.
+  \item \textbf{Full Mathlib4 Mechanization \& Byzantine Faults:} Lifting full $n$-vertex Courant--Fischer spectral proofs, Nagumo ODE invariance, and multi-node asynchronous transition systems from our Lean~4 integer cores and Z3 real-arithmetic lemmas into Mathlib4 remains open work. Likewise, Theorem~\ref{thm:async} tolerates crash faults, delays, reordering, duplicates, and drops assuming honest nodes; Byzantine-resilient deployments require signed cumulative ledgers with bounded-flux plausibility checks.
 \end{enumerate}
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-We have shown that the growing-domain morphogenesis of \emph{Pomacanthus imperator}—combining metric expansion $g_i(t)$ with conservative biological cell mitosis—yields a provably conservative, universally bounded, barrier-free decentralized orchestration protocol. Backed by six theorems independently machine-checked in Lean~4.37.1, Z3~5.5.0 (\texttt{nlsat}), and SymPy~1.14, POMACANTHUS GDMO breaks the classical multi-agent orchestration trilemma across synthetic topologies, $45\%$ packet-loss asynchronous networks, $40\%$ crash-healing drills, and real software repositories up to $3{,}200$ AST nodes. All source code, formal proofs, benchmarks, a pure-stdlib production plugin (\texttt{angelfish-swarm} v0.2), and an interactive browser simulator (\texttt{demo/pomacanthus\_explorer.html}) are included for complete reproducibility.
+We introduced \textbf{POMACANTHUS (GDMO)}, translating the growing-domain morphogenesis of \emph{Pomacanthus imperator} into a mathematically rigorous, decentralized territory allocation protocol. Its hub-debiased harmonic Laplace--Beltrami operator satisfies a sharp universal spectral ceiling $\mu_{\max}(t) \le 2/g_{\min}(t)^2 \le 2$, Courant--Fischer monotone compression, exact discrete Reynolds transport conservation, an exact graph-independent discrete positive-invariance step bound, connected lexicographic territories at quiescence, and barrier-free asynchronous diffusive conservation via sequence-guarded flux-ledger CRDTs—with core algebraic and real-arithmetic lemmas verified in Lean~4.37.1, Z3~5.5.0 (\texttt{nlsat}), and SymPy~1.14. Empirically, GDMO establishes a compelling decentralized Pareto niche on modular and hierarchical task graphs while candidly characterizing hub, concurrency-budget, and iteration-tax boundaries. All source code, formal proofs, benchmark scripts, the \texttt{angelfish-swarm} v0.2 plugin, and an interactive browser simulator (\texttt{demo/pomacanthus\_explorer.html}) are released openly for full reproducibility.
 
 \begin{thebibliography}{10}
 \small

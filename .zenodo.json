@@ -1,0 +1,36 @@
+{
+  "title": "POMACANTHUS: Growing-Domain Morphogenetic Orchestration for Decentralized Multi-Agent Systems (v0.2.0 Artifact & Preprint)",
+  "upload_type": "software",
+  "version": "0.2.0",
+  "publication_date": "2026-12-29",
+  "description": "<p>Reproducible research artifact, formal verification suite (Lean 4.37.1, Z3 5.5.0 nlsat, SymPy 1.14), six-experiment benchmark harness, interactive browser simulator, and LaTeX preprint for <strong>POMACANTHUS: Growing-Domain Morphogenetic Orchestration (GDMO)</strong>.</p><p><strong>Dual Licensing:</strong> All source code, formal proof scripts, and benchmark harnesses are licensed under the <strong>Apache License 2.0</strong> (<code>LICENSE</code>). The manuscript and figures in <code>paper/</code> are licensed under <strong>Creative Commons Attribution 4.0 International (CC BY 4.0)</strong> (<code>paper/LICENSE-CC-BY-4.0.txt</code>).</p>",
+  "creators": [
+    {
+      "name": "Dishongh, Jacob",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "license": "Apache-2.0",
+  "access_right": "open",
+  "keywords": [
+    "multi-agent orchestration",
+    "decentralized systems",
+    "Turing morphogenesis",
+    "growing domains",
+    "Riemannian graph Laplacian",
+    "CRDT",
+    "Lean 4",
+    "Z3",
+    "formal verification",
+    "Pomacanthus imperator"
+  ],
+  "related_identifiers": [
+    {
+      "scheme": "url",
+      "identifier": "https://github.com/jdishongh3/pomacanthus-protocol",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    }
+  ],
+  "notes": "Manuscript and figures in paper/ are licensed under CC BY 4.0; code and proofs are licensed under Apache-2.0."
+}

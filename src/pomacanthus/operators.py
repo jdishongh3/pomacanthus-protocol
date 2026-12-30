@@ -77,6 +77,27 @@ class FitzHughNagumoKinetics:
                 break
         return u
 
+    def discrete_invariance_dt(
+        self, du: float, dv: float, s_max: float = 0.0, g_min: float = 1.0
+    ) -> float:
+        """Exact graph-independent discrete positive-invariance step bound (Theorem 4).
+
+        Using the sharp universal bound b_ii < 2 / g_min^2 (Theorem 1.2):
+            dt <= min(1 / (2*Dv/g_min^2 + c), 1 / (2*Du/g_min^2 + 3*s*U_max^2 + 2*kappa*U_max - a))
+        guarantees |u^{k+1}| <= U_max and |v^{k+1}| <= U_max for every simple graph G.
+        """
+        u_max = self.invariant_box_radius(s_max=s_max)
+        g2 = max(g_min, 1.0) ** 2
+        rate_v = 2.0 * dv / g2 + self.c
+        rate_u = 2.0 * du / g2 + 3.0 * self.s * (u_max**2) + 2.0 * self.kappa * u_max - self.a
+        return 1.0 / max(rate_v, rate_u, 1e-12)
+
+    def linear_zero_mode_dt(self) -> float:
+        """Exact explicit-Euler stability bound for the homogeneous (mu_0 = 0) mode at (0,0):
+            dt < (c - a) / (c * (b - a)).
+        """
+        return (self.c - self.a) / (self.c * (self.b - self.a))
+
     def dispersion_growth_rate(self, mu: float | np.ndarray, du: float, dv: float) -> np.ndarray:
         """Principal eigenvalue Re(sigma(mu)) of J - mu * diag(Du, Dv)."""
         mu_arr = np.asarray(mu, dtype=np.float64)
@@ -147,14 +168,15 @@ class RiemannianLaplaceBeltrami:
 
     Key Theorems:
       - Strictly self-adjoint in <., .>_{M(t)} with real non-negative spectrum.
-      - Universal graph-independent spectral ceiling: mu_max(t) <= 4 / g_min(t)^2 <= 4.
+      - Sharp universal graph-independent spectral ceiling: mu_max(t) <= 2 / g_min(t)^2 <= 2
+        (attained with equality on K_2 for arbitrary vertex mass ratio m_1 / m_2).
       - Unit-invariant under global rescaling of masses m or edge weights w.
       - Exact uniform scaling mu_k(t) = mu_k(0) / g^2 and Courant-Fischer monotone
-        compression mu_k(t2) <= mu_k(t1) for arbitrary heterogeneous g(t2) >= g(t1).
+        compression mu_k(t2) <= mu_k(t1) for arbitrary heterogeneous g(t2) >= g(t1) (given g(0)=1).
       - Exact discrete Reynolds transport conservation under pure diffusion + growth.
     """
 
-    UNIVERSAL_SPECTRAL_CEILING: float = 4.0
+    UNIVERSAL_SPECTRAL_CEILING: float = 2.0
 
     def __init__(self, graph: TaskGraph) -> None:
         self.graph = graph
@@ -196,12 +218,21 @@ class RiemannianLaplaceBeltrami:
         diag = np.asarray(C.sum(axis=1)).ravel()
         return sparse.diags(diag, format="csr") - C
 
-    def apply_flux(self, f: np.ndarray, g: np.ndarray) -> np.ndarray:
-        """Compute extensive diffusion flux (L_{c(t)} f)_i = sum_{j~i} c_ij(t)(f_i - f_j) in O(|E|)."""
+    def apply_flux(
+        self, f: np.ndarray, g: np.ndarray, alive_mask: np.ndarray | None = None
+    ) -> np.ndarray:
+        """Compute extensive diffusion flux (L_{c(t)} f)_i = sum_{j~i} c_ij(t)(f_i - f_j) in O(|E|).
+
+        When alive_mask is provided, edges incident to crashed nodes have zero conductance
+        (homogeneous Neumann boundary), preventing morphogen mass leakage into dead nodes.
+        """
         if self._c0_vals.size == 0:
             return np.zeros(self.n, dtype=np.float64)
         g_arr = np.asarray(g, dtype=np.float64)
         c_vals = self._c0_vals / np.sqrt(g_arr[self._rows] * g_arr[self._cols])
+        if alive_mask is not None:
+            active_e = alive_mask[self._rows] & alive_mask[self._cols]
+            c_vals = np.where(active_e, c_vals, 0.0)
         edge_flux = c_vals * (f[self._rows] - f[self._cols])
         out = np.zeros(self.n, dtype=np.float64)
         np.add.at(out, self._rows, edge_flux)
@@ -231,13 +262,24 @@ class RiemannianLaplaceBeltrami:
         return np.maximum(evals, 0.0)
 
     def predict_split_threshold(
-        self, basin_nodes: list[int], passband: TuringPassband
+        self,
+        basin_nodes: list[int],
+        passband: TuringPassband,
+        mode: str = "closed_neighborhood",
     ) -> float:
-        """Predict critical uniform growth g_split(B) = sqrt(nu_2(B,0) / mu_plus) (Theorem 3)."""
+        """Predict quasi-static Dirichlet second-harmonic mode-entry threshold (Proposition 1).
+
+        - mode='closed_neighborhood': g_i >= g_B on B U partial_ext(B) => sqrt(nu_2(B,0) / mu_plus).
+        - mode='localized': g_i >= g_B on B only (unstretched exterior g_j >= 1, boundary scales as
+          g_B^{-3/2}) => (nu_2(B,0) / mu_plus)^(2/3).
+        """
         evals = self.local_dirichlet_eigenvalues(basin_nodes, g=None)
         if evals.size < 2:
             return math.inf
-        return float(math.sqrt(max(evals[1], 1e-12) / passband.mu_plus))
+        ratio = max(evals[1], 1e-12) / passband.mu_plus
+        if mode == "localized":
+            return float(ratio ** (2.0 / 3.0))
+        return float(math.sqrt(ratio))
 
 
 def calibrate_diffusion(
