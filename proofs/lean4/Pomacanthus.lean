@@ -1,5 +1,6 @@
 /-!
 # POMACANTHUS GDMO — Formal Lean 4 Mechanization of Theorems 1–5
+Author: Jacob Dishongh
 
 NOTE: Lean 4 / Mathlib4 was not preinstalled in the authoring sandbox, so this file
 was authored as a Mathlib4-ready formal specification & proof suite to be checked with

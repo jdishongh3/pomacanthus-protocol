@@ -1,5 +1,7 @@
 """Machine-checked symbolic verification (SymPy) of POMACANTHUS GDMO Theorems 1-5.
 
+Author: Jacob Dishongh
+
 Every identity, inequality, derivative, and boundary sign condition in Theorems 1-5
 is proved symbolically over arbitrary positive real parameters (not merely checked on
 floating-point samples). Run directly or via pytest.

@@ -9,7 +9,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>POMACANTHUS GDMO — Interactive Morphogenetic Swarm Explorer</title>
+<title>POMACANTHUS GDMO — Jacob Dishongh</title>
 <style>
   :root {
     --bg: #0b1220;
@@ -164,7 +164,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <div>
     <h1>POMACANTHUS GDMO</h1>
     <p class="subtitle">
-      Live conservative Riemannian growing-domain reaction-diffusion orchestrator.
+      <strong>Jacob Dishongh</strong> &middot; Live conservative Riemannian growing-domain reaction-diffusion orchestrator.
       Click nodes to grow hotspots or crash active agents and watch decentralized morphogenesis.
     </p>
   </div>
@@ -236,7 +236,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <canvas id="canvas"></canvas>
   <div class="hud">
     <div class="pill" id="hudStatus">Click any node/module to inject a 3.0x complexity hotspot</div>
-    <div class="pill" id="hudStep">Step: 0 &middot; 1-Hop Decentralized Protocol</div>
+    <div class="pill" id="hudStep">Step: 0 &middot; Jacob Dishongh &middot; 1-Hop Decentralized Protocol</div>
   </div>
 </main>
 
@@ -531,7 +531,7 @@ function updateTerritories() {
   document.getElementById("mConn").textContent = "100%";
   document.getElementById("mCov").textContent = (100 * covCnt / Math.max(1, aliveCnt)).toFixed(0) + "%";
   document.getElementById("mMsgs").textContent = String(graph.maxDeg);
-  document.getElementById("hudStep").textContent = `Step: ${stepCount} · 1-Hop Decentralized Protocol`;
+  document.getElementById("hudStep").textContent = `Step: ${stepCount} · Jacob Dishongh · 1-Hop Decentralized Protocol`;
 }
 
 const canvas = document.getElementById("canvas");

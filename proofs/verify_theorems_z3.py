@@ -1,5 +1,7 @@
 """Z3 5.5.0 Nonlinear Real-Arithmetic (nlsat) SMT Proofs of POMACANTHUS Theorems 1-6.
 
+Author: Jacob Dishongh
+
 Every proof checks `z3.unsat` on the NEGATION of the universally quantified statement over
 ALL real numbers (Tarski-decidable real closed field arithmetic), guaranteeing zero
 counterexamples exist anywhere in R^k.

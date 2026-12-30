@@ -1,5 +1,6 @@
 # POMACANTHUS: Growing-Domain Morphogenetic Orchestration (GDMO)
 
+**Author:** Jacob Dishongh  
 **Decentralized Reaction-Diffusion Task Allocation on Dynamically Expanding Computational Graphs**
 
 > Six formal theorems — **triple machine-checked via Lean 4.37.1 (zero `sorry`), Z3 5.5.0 (`nlsat`), and SymPy 1.14** — plus asynchronous packet-loss-safe CRDT flux ledgers, conservative biological cell mitosis, a real 3,200-node codebase benchmark, a pure-stdlib production plugin (`angelfish-swarm` v0.2), an interactive 60fps browser explorer, and a compiled LaTeX manuscript.

@@ -1,5 +1,6 @@
 /-!
 # POMACANTHUS GDMO — Zero-Sorry, Zero-Mathlib Lean 4 Kernel Proofs (Theorems 1, 4, 5, 6)
+Author: Jacob Dishongh
 
 Compiled and machine-checked directly by Lean 4 (`~/.elan/bin/lean proofs/lean4/PomacanthusCore.lean`)
 using ONLY Lean 4's built-in `Init` library (zero external dependencies, zero `sorry`, zero custom axioms).

@@ -1,5 +1,7 @@
 # Upgrading `angelfish-swarm` v0.1 to POMACANTHUS GDMO (v0.2 Blueprint)
 
+**Author:** Jacob Dishongh
+
 This document specifies the exact drop-in replacement path from the v0.1 heuristic PDE engine (`angelfish_swarm/pde.py`) to the theorem-backed **POMACANTHUS GDMO** kernel (`pomacanthus/operators.py` + `pomacanthus/engine.py`).
 
 ## Side-by-Side Comparison
